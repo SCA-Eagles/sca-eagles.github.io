@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-11-29T15:01:12.130Z",
+  "fetchedAt": "2026-11-29T15:31:09.529Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -396,7 +396,7 @@
           "6:00pm-7:30pm",
           "3:00PM-4:30PM",
           "3:00PM-4:30PM",
-          "",
+          "6:00PM-7:30PM",
           "3:00PM-5:00PM",
           "3:00PM-5:00PM",
           "vs. GC Greenfield\r\n3:30pm",
