@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-11-29T17:31:09.181Z",
+  "fetchedAt": "2026-11-29T18:01:09.654Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -374,7 +374,7 @@
           "Monday, November 30, 2026",
           "6:00pm-7:30pm",
           "3:00PM-4:30PM",
-          "3:00PM-4:00PM (Cages)",
+          "3:00PM-4:15PM (Cages)",
           "3:00PM-4:30PM",
           "3:00PM-5:00PM",
           "3:00PM-5:00PM",
