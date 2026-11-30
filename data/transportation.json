@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-11-30T17:01:13.252Z",
+  "fetchedAt": "2026-11-30T17:31:12.997Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2003,7 +2003,7 @@
         [
           "Tuesday, December 08, 2026",
           "MS Softball",
-          "",
+          "1:15PM",
           "3:30PM",
           "Northwest Christian",
           "A",
@@ -2413,7 +2413,7 @@
         [
           "Wednesday, January 06, 2027",
           "MS Softball",
-          "",
+          "2:30PM",
           "4:00PM",
           "Paradise Valley Christian Prep",
           "A",
@@ -2593,7 +2593,7 @@
         [
           "Tuesday, January 12, 2027",
           "MS Softball",
-          "",
+          "1:03PM",
           "3:30PM",
           "Christ Greenfield",
           "A",
@@ -2703,7 +2703,7 @@
         [
           "Thursday, January 14, 2027",
           "MS Softball",
-          "",
+          "1:15PM",
           "3:30PM",
           "North Valley Christian",
           "A",
