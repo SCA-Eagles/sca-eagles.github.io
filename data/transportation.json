@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-11-30T05:01:14.057Z",
+  "fetchedAt": "2026-11-30T05:31:12.199Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -1859,16 +1859,6 @@
           "H",
           "SCA",
           "x"
-        ],
-        [
-          "Wednesday, December 02, 2026",
-          "MS Cross-Country",
-          "2:20PM",
-          "4:00PM",
-          "Fountain Hills Meet",
-          "A",
-          "McDowell Mountain Elementary School",
-          ""
         ],
         [
           "Thursday, December 03, 2026",
