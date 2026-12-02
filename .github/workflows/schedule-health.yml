@@ -1,0 +1,24 @@
+name: Monitor published schedule freshness
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check published schedule and latest refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCA_REPOSITORY: ${{ github.repository }}
+        run: node scripts/check-health.mjs
