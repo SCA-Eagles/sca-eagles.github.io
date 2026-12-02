@@ -9157,20 +9157,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "c8ac5709291f@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-15",
-        "start": 900,
-        "end": 990,
-        "title": "HS Girls Soccer — Practice",
-        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "HS|soccer|-|G|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T22:31:13.434Z"
-    },
     "221c0d7ba50d@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9283,20 +9269,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "eea7d360389e@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-16",
-        "start": 900,
-        "end": 990,
-        "title": "HS Girls Soccer — Practice",
-        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "HS|soccer|-|G|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T22:31:13.434Z"
-    },
     "12b796d25af7@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9310,20 +9282,6 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
-    },
-    "4038766078d4@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-16",
-        "start": 900,
-        "end": 990,
-        "title": "MS Flag Football — Practice",
-        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "MS|flag football|-|-|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T22:31:13.434Z"
     },
     "5f0fa00820ec@sca-eagles.github.io": {
       "active": true,
@@ -10136,6 +10094,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "19fb99497a16@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-12",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T23:01:12.072Z"
     },
     "c949626a91e7@sca-eagles.github.io": {
       "active": true,
@@ -11677,6 +11649,51 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "c8ac5709291f@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-15",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T22:31:13.434Z",
+      "removedAt": "2026-12-02T23:01:12.072Z"
+    },
+    "eea7d360389e@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-16",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T22:31:13.434Z",
+      "removedAt": "2026-12-02T23:01:12.072Z"
+    },
+    "4038766078d4@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-16",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T22:31:13.434Z",
+      "removedAt": "2026-12-02T23:01:12.072Z"
+    },
     "da7d4d8b24fa@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11694,6 +11711,66 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-02T23:01:12.072Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-12",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-02T23:01:12.072Z",
+      "before": {
+        "date": "2026-12-15",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "after": null
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-02T23:01:12.072Z",
+      "before": {
+        "date": "2026-12-16",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Soccer — Practice",
+        "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "after": null
+    },
+    {
+      "kind": "removed",
+      "teamKey": "MS|flag football|-|-|-",
+      "detectedAt": "2026-12-02T23:01:12.072Z",
+      "before": {
+        "date": "2026-12-16",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      },
+      "after": null
+    },
     {
       "kind": "updated",
       "teamKey": "MS|baseball|VARSITY|-|-",

@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-12-02T22:31:13.434Z",
+  "fetchedAt": "2026-12-02T23:01:12.072Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -688,7 +688,7 @@
         [
           "Tuesday, December 15, 2026",
           "6:00pm-7:30pm",
-          "3:00PM-4:30PM",
+          "",
           "At Fountain Hills\r\n3:30pm",
           "",
           "",
@@ -709,9 +709,9 @@
         [
           "Wednesday, December 16, 2026",
           "6:00pm-7:30pm",
-          "3:00PM-4:30PM",
           "",
-          "3:00PM-4:30PM",
+          "",
+          "",
           "vs. North Valley Christian\r\n3:30pm",
           "",
           "",
@@ -1276,7 +1276,7 @@
         [
           "Tuesday, January 12, 2027",
           "6:00pm-7:30pm",
-          "",
+          "3:00PM-4:30PM",
           "at Christ Greenfield\r\n3:30pm",
           "3:00PM-4:30PM",
           "at Gilbert Christian Val Vista\r\n4pm",
