@@ -8205,20 +8205,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "da7d4d8b24fa@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-02",
-        "start": 930,
-        "end": null,
-        "title": "MS Softball @ Fountain Hills",
-        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
-        "location": "McDowell Mountain Elementary School",
-        "teamKey": "MS|softball|-|-|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
     "f0c6d5a5bc68@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9170,6 +9156,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "ea2f6614644e@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-15",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Fountain Hills",
+        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
+        "location": "McDowell Mountain Elementary School",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T16:01:14.343Z"
     },
     "19c17050af49@sca-eagles.github.io": {
       "active": true,
@@ -11312,7 +11312,53 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "da7d4d8b24fa@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-02",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Fountain Hills",
+        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
+        "location": "McDowell Mountain Elementary School",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-02T16:01:14.343Z"
     }
   },
-  "entries": []
+  "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-02T16:01:14.343Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-15",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Fountain Hills",
+        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
+        "location": "McDowell Mountain Elementary School",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-02T16:01:14.343Z",
+      "before": {
+        "date": "2026-12-02",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Fountain Hills",
+        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
+        "location": "McDowell Mountain Elementary School",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": null
+    }
+  ]
 }
