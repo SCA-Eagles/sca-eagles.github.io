@@ -8,12 +8,13 @@ import {phoenixDate,readPreferences,savePreferences,linkState,scheduleLink,visib
 const $ = id => document.getElementById(id);
 const todayIso=phoenixDate;
 const mondayOf=d=>mondayFor(new Date(d+'T12:00:00'));
-let prefs=readPreferences(localStorage),initial=linkState(location.href,prefs);
+let storage;try{storage=window.localStorage;}catch{}
+let prefs=readPreferences(storage),initial=linkState(location.href,prefs);
 let selected=initial.date||todayIso(),monday=mondayOf(selected);
 let followToday=!initial.date;
 let mode=initial.mode,filter=initial.school;
 let favorites=prefs.favorites,shared=initial.shared,myTeams=initial.myTeams;
-let pendingGame=initial.game, snapshot=readSnapshot(localStorage), allChoices=[],upcoming=[],recentChanges=[];
+let pendingGame=initial.game, snapshot=readSnapshot(storage), allChoices=[],upcoming=[],recentChanges=[];
 let model={events:[]};
 let monthFocus=monthStart(selected),monthModel={events:[]};
 let teamFilter=initial.team,teamChoices=[],lastTeamOptions='';
@@ -27,8 +28,8 @@ function formatWeek(){
 }
 function activeFavorites(){return shared.length?shared:favorites;}
 function visible(e){return visibleFor(e,filter,teamFilter,myTeams,activeFavorites(),filtered);}
-function persist(){savePreferences(localStorage,{favorites,myTeams:myTeams&&!shared.length,school:filter,team:teamFilter});}
-function syncUrl(){try{history.replaceState(null,'',scheduleLink(location.href,{mode,date:followToday?null:selected,school:filter,team:teamFilter,teams:myTeams?activeFavorites():[]}));}catch{}}
+function persist(){savePreferences(storage,{favorites,myTeams:myTeams&&!shared.length,school:filter,team:teamFilter});}
+function syncUrl(){try{history.replaceState(null,'',scheduleLink(location.href,{mode,date:followToday?null:selected,school:filter,team:teamFilter,teams:myTeams?shared:[],my:myTeams&&!shared.length}));}catch{}}
 function chosenLink(){return scheduleLink(location.href,{mode,date:selected,school:filter,team:teamFilter,teams:myTeams?activeFavorites():[]});}
 function syncTeamDropdown(){
   const control=$('teamFilter');if(!control)return;
@@ -93,7 +94,7 @@ async function load(){
     const next={fac,tran,status};
     if(!validSnapshot(next))throw Error('Incomplete or mismatched published schedules');
     try{const r=await fetch('./schedule-changes.json?v='+ts,{cache:'no-store'});if(r.ok){const c=await r.json();if(c.fetchedAt===status.fetchedAt)next.changes=c;}}catch{}
-    snapshot=next;rebuild();saveSnapshot(localStorage,next);setFreshness();
+    snapshot=next;rebuild();saveSnapshot(storage,next);setFreshness();
   }catch(err){
     if(snapshot){rebuild();setFreshness(true);}
     else{setNotice('Schedules could not be loaded. Please reconnect and reload.');$('freshness').textContent='Refresh unavailable';$('freshness').classList.add('stale');}
@@ -343,6 +344,7 @@ function renderChanges(){
   section.hidden=false;
   $('changesSummary').textContent='Recent schedule changes'+(entries.length?' ('+entries.length+')':'');
   list.replaceChildren();
+  if(!snapshot?.changes){list.append(el('p','timeline-intro','Schedule change history is unavailable until a successful upgraded refresh is published.'));return;}
   if(!entries.length){list.append(el('p','timeline-intro','No recorded changes for this selection in the last 7 days. History starts with the first upgraded refresh.'));return;}
   for(const c of entries){
     const item=el('div','schedule-change'),title=c.after?.title||c.before?.title||'Schedule entry';
@@ -364,8 +366,8 @@ function render(){
   const activeTeamPlaces=new Set(candidateEvents.filter(e=>!e.syntheticSafety).map(e=>e.date+'|'+e.location));
   const events=candidateEvents.filter(e=>!e.syntheticSafety||activeTeamPlaces.has(e.date+'|'+e.location));
   $('todayBtn').textContent=mode==='games'?'Next 14 days':mode==='month'?'This month':'This week';
-  $('prev').setAttribute('aria-label',mode==='month'?'Previous month':'Previous week');
-  $('next').setAttribute('aria-label',mode==='month'?'Next month':'Next week');
+  $('prev').setAttribute('aria-label',mode==='games'?'Previous 14 days':mode==='month'?'Previous month':'Previous week');
+  $('next').setAttribute('aria-label',mode==='games'?'Next 14 days':mode==='month'?'Next month':'Next week');
   const stats=[['Games',events.filter(e=>e.type==='game').length],
     ['Practices',events.filter(e=>e.type==='practice').length],
     ['Other activities',events.filter(e=>!['game','practice'].includes(e.type)).length]];
@@ -379,8 +381,8 @@ function render(){
   if(mode==='month')renderMonth(events);
   if(mode==='timeline')renderTimeline(events);
   if(mode==='games')renderGames(events);
-  if(snapshot&&pendingGame&&!loading&&$('freshness').textContent.startsWith('Updated ')){const matches=model.events.filter(e=>e.type==='game'&&gameKey(e)===pendingGame);pendingGame='';if(matches.length===1)showGame(matches[0],model.events);else $('shareFeedback').textContent='The shared game no longer matches the published schedule. Showing its date instead.';}
-  syncUrl();
+  if(snapshot&&pendingGame&&!loading){const matches=model.events.filter(e=>e.type==='game'&&gameKey(e)===pendingGame);pendingGame='';if(matches.length===1)showGame(matches[0],model.events);else $('shareFeedback').textContent='The shared game no longer matches the published schedule. Showing its date instead.';}
+  if(!pendingGame)syncUrl();
 }
 function setMode(next){
   const target=next;
@@ -422,7 +424,7 @@ $('teamFilter').onchange=e=>{teamFilter=e.target.value;myTeams=false;shared=[];p
 $('myTeamsToggle').onclick=()=>{
   if(myTeams){myTeams=false;shared=[];}
   else if(favorites.length){myTeams=true;shared=[];filter='all';teamFilter='all';$('filter').value='all';}
-  else $('favoritesPanel').hidden=false;
+  else{$('favoritesPanel').hidden=false;$('editFavorites').setAttribute('aria-expanded','true');}
   persist();render();
 };
 $('editFavorites').onclick=()=>{$('favoritesPanel').hidden=!$('favoritesPanel').hidden;$('editFavorites').setAttribute('aria-expanded',String(!$('favoritesPanel').hidden));};

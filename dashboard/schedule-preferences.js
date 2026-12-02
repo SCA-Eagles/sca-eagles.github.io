@@ -27,25 +27,26 @@ export function savePreferences(storage,p){
 }
 export function linkState(url,p){
   const q=new URL(url).searchParams;
-  const explicit=q.has('school')||q.has('team')||q.has('teams')||q.has('view')||q.has('date')||q.has('game');
+  const explicit=q.has('school')||q.has('team')||q.has('teams')||q.has('view')||q.has('date')||q.has('game')||q.has('my');
   const shared=cleanTeams(q.getAll('teams'));
   return {mode:VIEWS.includes(q.get('view'))?q.get('view'):'overview',
     date:validDate(q.get('date'))?q.get('date'):null,
     school:explicit?cleanSchool(q.get('school')):p.school,
     team:explicit?(validTeam(q.get('team'))?q.get('team'):'all'):p.team,
-    myTeams:explicit?shared.length>0:p.myTeams&&p.favorites.length>0,
+    myTeams:explicit?(shared.length>0||q.get('my')==='1'&&p.favorites.length>0):p.myTeams&&p.favorites.length>0,
     shared,game:(q.get('game')||'').slice(0,1000)};
 }
 export function gameKey(e){
   return JSON.stringify([e.date,e.teamId||e.team,e.opponent||e.detail,e.start??null,e.side||'',e.location||'']);
 }
-export function scheduleLink(base,{mode='overview',date,school='all',team='all',teams=[],game}={}){
+export function scheduleLink(base,{mode='overview',date,school='all',team='all',teams=[],game,my=false}={}){
   const u=new URL(base);u.search='';u.hash='';
   if(VIEWS.includes(mode))u.searchParams.set('view',mode);
   if(validDate(date))u.searchParams.set('date',date);
   if(school!=='all')u.searchParams.set('school',cleanSchool(school));
   if(validTeam(team))u.searchParams.set('team',team);
   for(const t of cleanTeams(teams))u.searchParams.append('teams',t);
+  if(my)u.searchParams.set('my','1');
   if(game)u.searchParams.set('game',game);
   return u.href;
 }

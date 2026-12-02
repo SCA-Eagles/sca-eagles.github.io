@@ -3,6 +3,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import {isTransportationTab} from '../dashboard/school-year.js';
+import {reviseCalendar} from './calendar-revisions.mjs';
 import { processSchedules, mondayFor, dayOffset, isoFromCell, parseRanges, parseTime, clock, FACILITY_COLS } from '../dashboard/logic.js';
 import { buildCatalog, tagEvents, resolveTeam, isHostSiteNote } from '../dashboard/month-team.js';
 
@@ -159,7 +161,7 @@ function programEvent(e, team, index) {
 function allDates(fac,tran){
   const dates=[];
   for(const sheet of [...(fac.sheets||[]),...(tran.sheets||[])]) {
-    if(!['Fall','Winter','Spring','Summer','2026-2027 Transportation'].includes(sheet.name)) continue;
+    if(!['Fall','Winter','Spring','Summer'].includes(sheet.name)&&!isTransportationTab(sheet.name)) continue;
     for(const row of sheet.rows||[]) {
       const d=isoFromCell(row[0]);if(d)dates.push(d);
     }
@@ -277,10 +279,11 @@ function calendarICS(name,items,fetchedAt) {
     'END:STANDARD','END:VTIMEZONE'
   ];
   for(const e of items.sort((a,b)=>a.date.localeCompare(b.date)||(a.start??9999)-(b.start??9999))) {
-    rows.push('BEGIN:VEVENT',property('UID',e.uid),property('DTSTAMP',stamp),
-      property('LAST-MODIFIED',stamp),property('SUMMARY',escapeICS(e.title)),
+    const modified=e.modified?new Date(e.modified).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/g,''):stamp;
+    rows.push('BEGIN:VEVENT',property('UID',e.uid),property('DTSTAMP',modified),
+      property('LAST-MODIFIED',modified),property('SUMMARY',escapeICS(e.title)),
       property('DESCRIPTION',escapeICS(e.description)),property('URL',BASE),
-      'SEQUENCE:0');
+      'SEQUENCE:'+(e.sequence||0));
     if(e.start===null) {
       rows.push('DTSTART;VALUE=DATE:'+dateNum(e.date),'DTEND;VALUE=DATE:'+dateNum(tomorrow(e.date)),
         'STATUS:TENTATIVE');
@@ -294,8 +297,9 @@ function calendarICS(name,items,fetchedAt) {
   rows.push('END:VCALENDAR');
   return rows.join('\r\n')+'\r\n';
 }
-export async function generateCalendars(fac,tran,siteDir,fetchedAt) {
-  const {events,teams}=collectEvents(fac,tran);
+export async function generateCalendars(fac,tran,siteDir,fetchedAt,previousState=null) {
+  const collected=collectEvents(fac,tran),teams=collected.teams;
+  const {events,state,history}=reviseCalendar(collected.events,previousState,fetchedAt);
   const folder=path.join(siteDir,'calendars');await fs.mkdir(folder,{recursive:true});
   // All Athletics includes named all-day items (e.g. Playoff), too.
   const all=events;
@@ -309,5 +313,6 @@ export async function generateCalendars(fac,tran,siteDir,fetchedAt) {
   }
   await fs.writeFile(path.join(folder,'index.json'),JSON.stringify(manifest,null,2));
   console.log(`Published ${manifest.teams.length} team calendar subscriptions and ${all.length} athletics events`);
-  return manifest;
+  await fs.writeFile(path.join(siteDir,'schedule-changes.json'),JSON.stringify({fetchedAt,entries:history,teams:teams.map(({key,label,traits})=>({key,label,traits}))},null,2));
+  return {manifest,state};
 }
