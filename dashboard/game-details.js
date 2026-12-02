@@ -1,3 +1,4 @@
+import {gameKey,scheduleLink,shareLink} from './schedule-preferences.js';
 import {matchGame} from './game-match.js?v=20261127-schedule-fixes';
 let dataPromise;
 function loadLocations(){
@@ -39,6 +40,7 @@ export async function showGame(e,scheduleEvents){
   content.append(node('p',!data||stale?'Official game details are temporarily unavailable.':'No unique official listing matched this game.'));
   const a=node('a',/\bHS\b/i.test(e.team)?'Check AZPreps365':'Check QuickScores');a.href=/\bHS\b/i.test(e.team)?'https://azpreps365.com/schools/scottsdalechristian':'https://www.quickscores.com/ccsl';a.target='_blank';a.rel='noopener noreferrer';content.append(a);
  }
+ const share=node('button','Share game');share.type='button';share.className='small-button';share.onclick=async()=>{feedback.textContent=await shareLink(scheduleLink(location.href,{date:e.date,game:gameKey(e)}),'SCA Athletics game');};const feedback=node('p','');feedback.setAttribute('role','status');content.append(share,feedback);
  const note=node('p','Game venues come from official schedules. Addresses come from official venue or AIA school listings.');note.className='game-source-note';content.append(note);
 }
 export function enableGameDetails(element,event,{hint=true,scheduleEvents}={}){

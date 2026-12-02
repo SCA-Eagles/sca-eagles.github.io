@@ -1,4 +1,5 @@
 import {fieldLane} from './lanes.js';
+import {phoenixDate} from './schedule-preferences.js';
 import {enableGameDetails} from './game-details.js?v=20261127-schedule-fixes';
 import {displayTeam,displayDetail,displayTimeRange,badgeFor} from './display.js?v=20261127-named-tournament';
 // SCA Master Schedule: month calendar and season-aware team categories.
@@ -180,7 +181,7 @@ export function drawMonth(container,{focus,selected,events,scheduleEvents,onDay,
     const dateNum=cell-dow+1;
     if(dateNum<1||dateNum>count){grid.append(create('div','month-blank'));continue;}
     const date=`${focus.slice(0,7)}-${String(dateNum).padStart(2,'0')}`,dayEvents=events.filter(e=>e.date===date);
-    const button=create('button',`month-day ${date===selected?'is-selected':''} ${date===iso(new Date())?'is-today':''}`);
+    const button=create('button',`month-day ${date===selected?'is-selected':''} ${date===phoenixDate()?'is-today':''}`);
     button.type='button';button.setAttribute('aria-label',`${niceDate(date,{weekday:'long',month:'long',day:'numeric'})}, ${dayEvents.length} activities`);
     button.setAttribute('aria-pressed',String(date===selected));button.append(create('span','month-date',dateNum));
     if(dayEvents.length){

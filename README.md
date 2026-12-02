@@ -25,7 +25,7 @@ The workflow publishes the site to the organization root: `https://sca-eagles.gi
 - `data/`: latest successful copies of normalized schedule JSON; updated by Actions.
 - `.github/workflows/refresh.yml`: updates the website approximately twice hourly.
 
-Only athletics transportation rows from the current 2026–2027 sheet are included in the published transport JSON. Event names like field trips, teacher surnames, or grade-only labels are excluded. Middle school golf, swimming, cross-country, and spiritline are included.
+Only athletics transportation rows from the active academic-year sheet are included in the published transport JSON. Event names like field trips, teacher surnames, or grade-only labels are excluded. Middle school golf, swimming, cross-country, and spiritline are included.
 
 ## Operations
 
@@ -50,3 +50,18 @@ location data older than 36 hours. A missing address never gets a directions lin
 
 Validation: `node --test tests/game-locations.test.mjs`. To inspect a standalone
 refresh without spreadsheet credentials: `node scripts/game-locations.mjs /tmp/sca-locations`.
+
+
+## Family features and schedule reliability
+
+My Teams saves multiple favorites on the device. Individual team/school selections survive reloads. Shared URLs carry the view, date, and selection; they do not overwrite another family's saved favorites. The Games view lists a 14-day range of competitions. Game links match the exact published event and fall back to its date if it no longer matches.
+
+Recent schedule changes start with the first successful upgraded refresh. Each later successful refresh compares normalized public calendar events by their existing UID, retaining up to seven days of changes (maximum 1,000 entries). A removed entry is not proof of cancellation. Date or identity changes may appear as a removal and addition. The calendar state in data/calendar-state.json preserves revisions and does not change existing calendar URLs or UIDs. Calendar providers control their own sync intervals.
+
+The browser stores a validated complete published schedule snapshot, and a service worker caches the website shell for later offline visits. Offline data is labeled with the last successful Arizona update; it cannot provide live official locations. The site must first be opened successfully online.
+
+The transportation worksheet defaults to the academic year starting July 1 in Arizona. Set the repository Actions variable SCA_SCHOOL_YEAR (for example 2026-2027) if a different rollover date is needed. The refresh refuses a missing expected sheet or changed transportation columns; it never silently selects an older year.
+
+The hourly Schedule Health workflow checks the public status timestamp and the latest completed refresh. GitHub failure notification delivery depends on user/repository notification settings. It does not change the external Cloudflare trigger.
+
+Run npm test for logic regressions; run npx playwright install chromium and npm run test:browser for desktop and iPhone-sized Chromium tests. Browser tests use existing published repository data through a local fixture server, not the live Excel sources.

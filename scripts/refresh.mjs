@@ -5,6 +5,9 @@ import XLSX from 'xlsx';
 import makeFetchCookie from 'fetch-cookie';
 import { CookieJar } from 'tough-cookie';
 import { generateCalendars } from './calendars.mjs';
+import {academicYear,sourceTransportationSheet} from '../dashboard/school-year.js';
+const schoolYear=academicYear(new Date(),process.env.SCA_SCHOOL_YEAR||'');
+const transportTab=schoolYear+' Transportation';
 
 // SharePoint links are stored as GitHub Actions repository secrets, not in code.
 const sources = {
@@ -39,14 +42,13 @@ function workbookToData(bytes){
   return sheets;
 }
 function athleticsOnly(sheets){
-  const t=sheets.find(s=>s.name==='2026-2027 Transportation');
-  if(!t)throw new Error('Current-year 2026-2027 Transportation tab is missing');
+  const t=sourceTransportationSheet(sheets,schoolYear);
   const [head,...rows]=t.rows;
   return [{name:t.name,rows:[head,...rows.filter(row=>sports.test(String(row[1]||'')))]}];
 }
 // Sanity guard: refuse to publish a workbook that downloaded but looks gutted
 // (wrong file, renamed/missing tab, mostly emptied). Keeps the last good data instead.
-const REQUIRED_TABS={facilities:['Fall','Winter','Spring','Summer'],transportation:['2026-2027 Transportation']};
+const REQUIRED_TABS={facilities:['Fall','Winter','Spring','Summer'],transportation:[transportTab]};
 function filledRows(sheets){return sheets.reduce((n,s)=>n+s.rows.filter(r=>r.some(c=>String(c).trim()!=='')).length,0);}
 async function sanityCheck(key,sheets){
   const names=sheets.map(s=>s.name);
@@ -56,7 +58,8 @@ async function sanityCheck(key,sheets){
   if(now<10)throw new Error(`Only ${now} filled rows found; workbook looks empty`);
   try{
     const prev=JSON.parse(await fs.readFile(path.join(dataDir,`${key}.json`),'utf8'));
-    const before=prev?.ok&&Array.isArray(prev.sheets)?filledRows(prev.sheets):0;
+    const sameYear=key!=='transportation'||prev?.sheets?.some(s=>s.name===transportTab);
+    const before=prev?.ok&&Array.isArray(prev.sheets)&&sameYear?filledRows(prev.sheets):0;
     if(before>=40&&now<before*0.5)throw new Error(`Filled rows dropped from ${before} to ${now} (over 50%); not publishing`);
   }catch(err){if(err?.code!=='ENOENT'&&!(err instanceof SyntaxError))throw err;}
 }
@@ -92,6 +95,8 @@ await fs.writeFile(path.join(siteDir,'.nojekyll'),'');
 if(statuses.some(s=>!s.ok))throw new Error('One or more athletic workbooks could not be refreshed');
 const fac=JSON.parse(await fs.readFile(path.join(dataDir,'facilities.json'),'utf8'));
 const tran=JSON.parse(await fs.readFile(path.join(dataDir,'transportation.json'),'utf8'));
-await generateCalendars(fac,tran,siteDir,fetchedAt);
-
+let previousState=null;
+try{previousState=JSON.parse(await fs.readFile(path.join(dataDir,'calendar-state.json'),'utf8'));}catch(err){if(err.code!=='ENOENT')throw err;}
+const {state}=await generateCalendars(fac,tran,siteDir,fetchedAt,previousState);
 await generateGameLocations(siteDir);
+await fs.writeFile(path.join(dataDir,'calendar-state.json'),JSON.stringify(state,null,2));

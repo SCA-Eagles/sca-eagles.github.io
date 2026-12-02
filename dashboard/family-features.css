@@ -1,0 +1,17 @@
+/* Compact additions, using the existing SCA visual language. */
+.family-actions{order:4;display:grid;gap:8px;margin:0 0 12px;min-width:0}
+.family-buttons,.favorite-controls,.favorite-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.family-buttons .small-button,.favorite-controls .small-button{min-height:42px;font-size:12px}
+#myTeamsToggle[aria-pressed=true]{background:#102e51;color:#fff;border-color:#102e51}
+#favoritesPanel,.recent-changes{border:1px solid #d5e0ec;background:white;border-radius:12px;padding:12px;color:#102e51}
+#favoriteHint,#shareFeedback,.favorite-controls label{font-size:12px;margin:0}
+#shareFeedback:empty{display:none}
+.favorite-list{margin:8px 0}.favorite-chip{display:inline-flex;align-items:center;gap:6px;border-radius:12px;background:#e8eff7;padding:5px 8px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.favorite-chip button{border:0;background:transparent;min-width:32px;min-height:32px;color:#102e51;font-size:18px}
+.favorite-controls select{min-width:0;max-width:100%;flex:1;padding:8px;border:1px solid #b8cbdc;border-radius:8px}
+.recent-changes{order:4;margin:0 0 14px}.recent-changes summary{font-weight:800;cursor:pointer;min-height:30px}
+.schedule-change{border-top:1px solid #d5e0ec;padding:10px 0;overflow-wrap:anywhere}
+.schedule-change strong,.schedule-change small{display:block}.schedule-change small,.schedule-change p{font-size:12px;margin:4px 0;white-space:pre-line}
+#gamesView{order:5;min-width:0}.upcoming-day{margin:0 0 20px;display:grid;gap:8px}
+#gamesView .event{background:#fff;border:1px solid #d5e0ec;border-radius:12px;padding:12px;min-width:0}
+@media(max-width:650px){.family-buttons{gap:5px}.family-buttons .small-button{padding:8px 9px}.toolbar .tabs .tab{font-size:10px;padding:10px 3px}.toolbar .tabs{gap:2px}}

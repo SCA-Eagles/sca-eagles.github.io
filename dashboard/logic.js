@@ -1,4 +1,5 @@
 // Pure calendar and validation logic. No spreadsheet or exception records are changed.
+import {publishedTransportationSheet} from './school-year.js';
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 // Rebuilt from the headers on each workbook refresh. The older fixed column
 // numbers could assign teams incorrectly after Excel columns were deleted.
@@ -250,8 +251,7 @@ export function processSchedules(facilities,transportation,monday){
     }
   }
   // The current-year transportation tab is authoritative for game details. Ignore historical/other tabs.
-  const tSheet=(transportation.sheets||[]).find(s=>s.name==='2026-2027 Transportation');
-  if(!tSheet)throw new Error('Current-year transportation tab is missing');
+  const tSheet=publishedTransportationSheet(transportation.sheets);
   for(const row of (tSheet.rows||[]).slice(1)){
     const date=isoFromCell(row[0]);if(!dates.has(date))continue;
     const team=norm(row[1]),opponent=norm(row[4]),side=norm(row[5]).toUpperCase();
