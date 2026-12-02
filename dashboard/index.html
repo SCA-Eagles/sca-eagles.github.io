@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./month-team.css?v=20261127-schedule-fixes">
 <link rel="stylesheet" href="./sca-homepage.css?v=20261110-hark">
 <link rel="stylesheet" href="./ux.css?v=20261115-baseball">
+<link rel="stylesheet" href="./family-features.css?v=20261201">
 <style>
 .calendar-subscribe{margin:5px 0 17px;background:linear-gradient(125deg,#f2f6fb,#fff);border:1px solid #cbd9e7;border-radius:14px;padding:15px 18px;display:grid;gap:11px;color:#102e51}
 .subscribe-heading{font-size:10px;letter-spacing:.09em;font-weight:850;color:#516982;text-transform:uppercase}
@@ -40,10 +41,19 @@
     <button id="overviewTab" class="tab active" role="tab" aria-selected="true">Today</button>
     <button id="monthTab" class="tab" role="tab" aria-selected="false">Month</button>
     <button id="timelineTab" class="tab" role="tab" aria-selected="false">Timeline</button>
+    <button id="gamesTab" class="tab" role="tab" aria-selected="false">Games</button>
   </div><button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="teamFilters">Filters</button><div class="team-filters" id="teamFilters">
     <label class="filterlabel">School <select id="filter"><option value="all">All levels</option><option value="HS">High school</option><option value="MS">Middle / 5th</option></select></label>
     <label class="filterlabel">Team <select id="teamFilter"><option value="all">All teams</option></select></label>
   </div></div>
+  <section id="familyActions" class="family-actions" aria-label="Personalize and share schedule">
+    <div class="family-buttons"><button id="myTeamsToggle" class="small-button" type="button" aria-pressed="false">My Teams</button><button id="editFavorites" class="small-button" type="button" aria-expanded="false" aria-controls="favoritesPanel">Edit favorites</button><button id="shareSchedule" class="small-button" type="button">Share schedule</button></div>
+    <div id="favoritesPanel" hidden><p id="favoriteHint"></p><div id="favoriteList" class="favorite-list"></div><div class="favorite-controls"><label for="favoritePicker">Add a team</label><select id="favoritePicker"></select><button id="addFavorite" class="small-button" type="button">Add</button></div></div>
+    <p id="favoriteFilterNote" class="timeline-intro" hidden>Showing My Teams. Calendar subscriptions remain individual-team or all-athletics feeds.</p>
+    <p id="shareFeedback" role="status" aria-live="polite"></p>
+  </section>
+  <details id="recentChanges" class="recent-changes" hidden><summary id="changesSummary">Recent schedule changes</summary><p class="timeline-intro">Changes compared between successful published schedules; removals are not confirmed cancellations.</p><div id="changeList"></div></details>
+  <section id="gamesView" aria-label="Upcoming games" hidden></section>
   <section class="calendar-subscribe" id="calendarSubscribe" aria-label="Subscribe to an athletics calendar">
     <div><div class="subscribe-heading">Stay in sync</div><div id="subscribeLabel" class="subscribe-label">All SCA Athletics</div><p class="subscribe-description">Choose a team above to follow its games and practices as the schedule changes.</p></div>
     <div class="subscribe-actions"><a id="subscribeApple" class="subscribe-main" aria-disabled="true">Subscribe in Apple Calendar</a><button id="subscribeCopy" type="button" class="subscribe-secondary" disabled>Copy link for Google Calendar</button></div>
@@ -56,7 +66,7 @@
 <footer><div>Read-only view of SCA's existing Excel schedules.</div><div>Schedules generally update after each successful 30-minute GitHub refresh.</div></footer>
 </div>
 
-<script type="module" src="./app.js?v=20261127-named-tournament"></script>
+<script type="module" src="./app.js?v=20261201-family"></script>
 <script type="module" src="./calendar-subscribe.js?v=20261110-hark"></script>
 <script src="./sca-dashboard-actions.js?v=20261115-baseball" defer></script>
 </body></html>
