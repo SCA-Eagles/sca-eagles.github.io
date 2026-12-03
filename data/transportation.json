@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-03T17:31:14.387Z",
+  "fetchedAt": "2026-12-03T18:01:14.361Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -1859,16 +1859,6 @@
           "H",
           "SCA",
           "x"
-        ],
-        [
-          "Thursday, December 03, 2026",
-          "MS JV Red Baseball",
-          "1:45PM",
-          "3:30PM",
-          "Northwest Christian",
-          "A",
-          "Victory Lanes",
-          "Bus 5"
         ],
         [
           "Friday, December 04, 2026",

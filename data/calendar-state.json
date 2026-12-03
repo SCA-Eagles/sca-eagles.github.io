@@ -8275,20 +8275,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "f69296976297@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-03",
-        "start": 930,
-        "end": null,
-        "title": "MS JV Red Baseball — JV @ Northwest Christian",
-        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian\nDismissal: 1:45PM\nTransportation: Bus 5\nGame time: 3:30PM\nMaster schedule: at Northwest Christian 3:30pm",
-        "location": "Victory Lanes",
-        "teamKey": "MS|baseball|JV|-|RED"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
     "bb9a2f66df5b@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11649,6 +11635,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "f69296976297@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-03",
+        "start": 930,
+        "end": null,
+        "title": "MS JV Red Baseball — JV @ Northwest Christian",
+        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian\nDismissal: 1:45PM\nTransportation: Bus 5\nGame time: 3:30PM\nMaster schedule: at Northwest Christian 3:30pm",
+        "location": "Victory Lanes",
+        "teamKey": "MS|baseball|JV|-|RED"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-03T18:01:14.361Z"
+    },
     "c8ac5709291f@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11711,6 +11712,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "removed",
+      "teamKey": "MS|baseball|JV|-|RED",
+      "detectedAt": "2026-12-03T18:01:14.361Z",
+      "before": {
+        "date": "2026-12-03",
+        "start": 930,
+        "end": null,
+        "title": "MS JV Red Baseball — JV @ Northwest Christian",
+        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian\nDismissal: 1:45PM\nTransportation: Bus 5\nGame time: 3:30PM\nMaster schedule: at Northwest Christian 3:30pm",
+        "location": "Victory Lanes",
+        "teamKey": "MS|baseball|JV|-|RED"
+      },
+      "after": null
+    },
     {
       "kind": "added",
       "teamKey": "HS|soccer|-|G|-",
