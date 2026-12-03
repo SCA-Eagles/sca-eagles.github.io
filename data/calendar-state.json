@@ -9185,6 +9185,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "63481c38f603@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-15",
+        "start": 930,
+        "end": null,
+        "title": "MS Varsity Baseball — Varsity Game",
+        "description": "MS Varsity Baseball game\nVarsity team\nHome game",
+        "location": "Field",
+        "teamKey": "MS|baseball|VARSITY|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-03T20:01:12.159Z"
+    },
     "ea2f6614644e@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11726,6 +11740,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|baseball|VARSITY|-|-",
+      "detectedAt": "2026-12-03T20:01:12.159Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-15",
+        "start": 930,
+        "end": null,
+        "title": "MS Varsity Baseball — Varsity Game",
+        "description": "MS Varsity Baseball game\nVarsity team\nHome game",
+        "location": "Field",
+        "teamKey": "MS|baseball|VARSITY|-|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "MS|baseball|JV|-|RED",
