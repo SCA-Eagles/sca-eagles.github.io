@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-03T21:01:13.931Z",
+  "fetchedAt": "2026-12-03T21:31:15.407Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2159,6 +2159,16 @@
           "H ",
           "SCA",
           "x"
+        ],
+        [
+          "Saturday, December 12, 2026",
+          "HS Spiritline",
+          "",
+          "",
+          "USA Spirit Regionals ",
+          "",
+          "Deer Valley High School",
+          "Van K, Van D"
         ],
         [
           "Monday, December 14, 2026",
