@@ -9059,6 +9059,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "bc99d15f5c57@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-14",
+        "start": 930,
+        "end": null,
+        "title": "MS JV Red Baseball — JV @ Northwest Christian",
+        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian",
+        "location": "Field",
+        "teamKey": "MS|baseball|JV|-|RED"
+      },
+      "sequence": 0,
+      "modified": "2026-12-03T18:31:24.661Z"
+    },
     "e1f0b022fc0e@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11712,6 +11726,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|baseball|JV|-|RED",
+      "detectedAt": "2026-12-03T18:31:24.661Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-14",
+        "start": 930,
+        "end": null,
+        "title": "MS JV Red Baseball — JV @ Northwest Christian",
+        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian",
+        "location": "Field",
+        "teamKey": "MS|baseball|JV|-|RED"
+      }
+    },
     {
       "kind": "removed",
       "teamKey": "MS|baseball|JV|-|RED",
