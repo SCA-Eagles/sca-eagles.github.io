@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-03T20:01:12.159Z",
+  "fetchedAt": "2026-12-03T20:31:17.026Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -1841,16 +1841,6 @@
           "x"
         ],
         [
-          "Wednesday, December 02, 2026",
-          "MS Varsity Baseball",
-          "2:20PM",
-          "3:30PM",
-          "Fountain Hills",
-          "H",
-          "SCA",
-          "x"
-        ],
-        [
           "Thursday, December 03, 2026",
           "MS Varsity Baseball",
           "2:20PM",
@@ -2172,6 +2162,16 @@
         ],
         [
           "Monday, December 14, 2026",
+          "MS JV Red Baseball",
+          "1:45PM",
+          "3:30PM",
+          "Northwest Christian",
+          "A",
+          "Victory Lanes",
+          "Bus 1"
+        ],
+        [
+          "Monday, December 14, 2026",
           "MS Cross-Country",
           "",
           "3:00PM",
@@ -2222,6 +2222,16 @@
         ],
         [
           "Tuesday, December 15, 2026",
+          "MS Varsity Baseball",
+          "2:20PM",
+          "3:30PM",
+          "Fountain Hills",
+          "H",
+          "SCA",
+          "x"
+        ],
+        [
+          "Tuesday, December 15, 2026",
           "MS Softball",
           "1:15PM",
           "3:30PM",
@@ -2229,26 +2239,6 @@
           "A",
           "McDowell Mountain Elementary School",
           "Bus 2"
-        ],
-        [
-          "Tuesday, December 15, 2026",
-          "MS JV Red Baseball",
-          "2:20PM",
-          "3:30PM",
-          "SCA JV Blue",
-          "H",
-          "SCA",
-          "x"
-        ],
-        [
-          "Tuesday, December 15, 2026",
-          "MS JV Blue Baseball",
-          "2:20PM",
-          "3:30PM",
-          "SCA JV Red",
-          "H",
-          "SCA",
-          "x"
         ],
         [
           "Wednesday, December 16, 2026",
@@ -2289,6 +2279,26 @@
           "A",
           "ALA Ironwood",
           "Van K"
+        ],
+        [
+          "Thursday, December 17, 2026",
+          "MS JV Red Baseball",
+          "2:20PM",
+          "3:30PM",
+          "SCA JV Blue",
+          "H",
+          "SCA",
+          "x"
+        ],
+        [
+          "Thursday, December 17, 2026",
+          "MS JV Blue Baseball",
+          "2:20PM",
+          "3:30PM",
+          "SCA JV Red",
+          "H",
+          "SCA",
+          "x"
         ],
         [
           "Tuesday, December 29, 2026",
