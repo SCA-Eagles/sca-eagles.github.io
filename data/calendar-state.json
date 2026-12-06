@@ -8541,6 +8541,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "09ad66a388b7@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-07",
+        "start": 900,
+        "end": 975,
+        "title": "MS Softball — Practice (cages)",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00pm-4:15 (cages)",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-06T18:01:11.743Z"
+    },
     "97f6486a735f@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -8800,12 +8814,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball vs Gilbert Christian Val Vista",
-        "description": "MS Softball game\nHome game\nOpponent: Gilbert Christian Val Vista\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. Val Vista 3:30pm",
+        "description": "MS Softball game\nHome game\nOpponent: Gilbert Christian Val Vista\nDismissal: 2:25PM\nGame time: 3:30PM\nMaster schedule: vs. Val Vista 3:30pm",
         "location": "SCA",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-06T18:01:11.743Z"
     },
     "26965ff04f47@sca-eagles.github.io": {
       "active": true,
@@ -8873,20 +8887,6 @@
         "description": "HS Girls Soccer practice\nMaster Schedule entry: 3:00PM-4:30PM",
         "location": "Field",
         "teamKey": "HS|soccer|-|G|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
-    "69a414bb548b@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-10",
-        "start": 900,
-        "end": 990,
-        "title": "MS Softball — Practice",
-        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "MS|softball|-|-|-"
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
@@ -11649,6 +11649,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "69a414bb548b@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-10",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-06T18:01:11.743Z"
+    },
     "60ea390a9c7f@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11786,6 +11801,59 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-06T18:01:11.743Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-07",
+        "start": 900,
+        "end": 975,
+        "title": "MS Softball — Practice (cages)",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00pm-4:15 (cages)",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-06T18:01:11.743Z",
+      "before": {
+        "date": "2026-12-09",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball vs Gilbert Christian Val Vista",
+        "description": "MS Softball game\nHome game\nOpponent: Gilbert Christian Val Vista\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. Val Vista 3:30pm",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": {
+        "date": "2026-12-09",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball vs Gilbert Christian Val Vista",
+        "description": "MS Softball game\nHome game\nOpponent: Gilbert Christian Val Vista\nDismissal: 2:25PM\nGame time: 3:30PM\nMaster schedule: vs. Val Vista 3:30pm",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-06T18:01:11.743Z",
+      "before": {
+        "date": "2026-12-10",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": null
+    },
     {
       "kind": "updated",
       "teamKey": "MS|baseball|JV|-|RED",
