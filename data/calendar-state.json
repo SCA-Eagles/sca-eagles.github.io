@@ -8793,20 +8793,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "8971c11917a6@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-09",
-        "start": 900,
-        "end": 990,
-        "title": "MS Flag Football — Practice",
-        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "MS|flag football|-|-|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
     "c972d016bb74@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -8890,6 +8876,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "7bf873cf4d80@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-10",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-06T21:31:14.441Z"
     },
     "30a11eb8eef3@sca-eagles.github.io": {
       "active": true,
@@ -11649,6 +11649,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "8971c11917a6@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-09",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-06T21:31:14.441Z"
+    },
     "69a414bb548b@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11801,6 +11816,36 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|flag football|-|-|-",
+      "detectedAt": "2026-12-06T21:31:14.441Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-10",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "MS|flag football|-|-|-",
+      "detectedAt": "2026-12-06T21:31:14.441Z",
+      "before": {
+        "date": "2026-12-09",
+        "start": 900,
+        "end": 990,
+        "title": "MS Flag Football — Practice",
+        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|flag football|-|-|-"
+      },
+      "after": null
+    },
     {
       "kind": "added",
       "teamKey": "MS|softball|-|-|-",
