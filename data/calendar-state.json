@@ -8889,7 +8889,7 @@
         "teamKey": "MS|flag football|-|-|-"
       },
       "sequence": 0,
-      "modified": "2026-12-06T21:31:14.441Z"
+      "modified": "2026-12-06T21:32:00.304Z"
     },
     "30a11eb8eef3@sca-eagles.github.io": {
       "active": true,
@@ -11662,7 +11662,7 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z",
-      "removedAt": "2026-12-06T21:31:14.441Z"
+      "removedAt": "2026-12-06T21:32:00.304Z"
     },
     "69a414bb548b@sca-eagles.github.io": {
       "active": false,
@@ -11819,7 +11819,7 @@
     {
       "kind": "added",
       "teamKey": "MS|flag football|-|-|-",
-      "detectedAt": "2026-12-06T21:31:14.441Z",
+      "detectedAt": "2026-12-06T21:32:00.304Z",
       "before": null,
       "after": {
         "date": "2026-12-10",
@@ -11834,7 +11834,7 @@
     {
       "kind": "removed",
       "teamKey": "MS|flag football|-|-|-",
-      "detectedAt": "2026-12-06T21:31:14.441Z",
+      "detectedAt": "2026-12-06T21:32:00.304Z",
       "before": {
         "date": "2026-12-09",
         "start": 900,
