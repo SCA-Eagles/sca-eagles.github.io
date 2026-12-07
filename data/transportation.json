@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-07T20:31:14.509Z",
+  "fetchedAt": "2026-12-07T21:01:14.055Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -1978,7 +1978,7 @@
           "Northwest Christian",
           "A",
           "Northwest Christian",
-          "Bus 3"
+          "Bus 2"
         ],
         [
           "Tuesday, December 08, 2026",

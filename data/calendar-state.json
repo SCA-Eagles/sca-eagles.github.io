@@ -8688,12 +8688,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball @ Northwest Christian",
-        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 3\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
         "location": "Northwest Christian",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-07T21:01:14.055Z"
     },
     "085b7b632f64@sca-eagles.github.io": {
       "active": true,
@@ -11816,6 +11816,29 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-07T21:01:14.055Z",
+      "before": {
+        "date": "2026-12-08",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Northwest Christian",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 3\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
+        "location": "Northwest Christian",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": {
+        "date": "2026-12-08",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Northwest Christian",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
+        "location": "Northwest Christian",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "MS|flag football|-|-|-",
