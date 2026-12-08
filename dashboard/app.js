@@ -333,9 +333,15 @@ function changeText(value){
   const end=value.end==null?'':'–'+clock(value.end);
   return [value.date,start+end,value.location,value.title].filter(Boolean).join(' · ');
 }
+const CHANGE_HISTORY_MS=72*3600000;
 function renderChanges(){
   const section=$('recentChanges'),list=$('changeList');
+  const now=Date.now(),today=phoenixDate();
   const entries=recentChanges.filter(c=>{
+    const detected=Date.parse(c.detectedAt);
+    if(!Number.isFinite(detected)||now-detected>CHANGE_HISTORY_MS)return false;
+    const eventDate=c.after?.date||c.before?.date;
+    if(eventDate&&eventDate<today)return false;
     const id=c.teamKey;
     if(myTeams)return activeFavorites().includes(id);
     if(teamFilter!=='all')return id===teamFilter;
@@ -345,7 +351,7 @@ function renderChanges(){
   $('changesSummary').textContent='Recent schedule changes'+(entries.length?' ('+entries.length+')':'');
   list.replaceChildren();
   if(!snapshot?.changes){list.append(el('p','timeline-intro','Schedule change history is unavailable until a successful upgraded refresh is published.'));return;}
-  if(!entries.length){list.append(el('p','timeline-intro','No recorded changes for this selection in the last 7 days. History starts with the first upgraded refresh.'));return;}
+  if(!entries.length){list.append(el('p','timeline-intro','No recorded changes for this selection in the last 72 hours. History starts with the first upgraded refresh.'));return;}
   for(const c of entries){
     const item=el('div','schedule-change'),title=c.after?.title||c.before?.title||'Schedule entry';
     item.append(el('strong','',({added:'Added',removed:'Removed from schedule',updated:'Updated'}[c.kind]||'Changed')+' · '+title),

@@ -1,10 +1,11 @@
 import {phoenixDate} from '../dashboard/schedule-preferences.js';
 const fields=['date','start','end','title','description','location','teamKey'];
+export const CHANGE_HISTORY_MS=72*3600000;
 function publicEvent(e){return Object.fromEntries(fields.map(k=>[k,e[k]??null]));}
 function equal(a,b){return fields.every(k=>a[k]===b[k]);}
 // Stable UIDs remain untouched. Changes increment revisions; removals are not cancellations.
 export function reviseCalendar(events,previous,fetchedAt){
-  const now=Date.parse(fetchedAt),today=phoenixDate(new Date(now)),cutoff=now-7*86400000;
+  const now=Date.parse(fetchedAt),today=phoenixDate(new Date(now)),cutoff=now-CHANGE_HISTORY_MS;
   const old=previous?.version===1?previous.records||{}:null;
   const records={},entries=(previous?.version===1?previous.entries||[]:[]).filter(c=>Date.parse(c.detectedAt)>=cutoff);
   const changes=[];
