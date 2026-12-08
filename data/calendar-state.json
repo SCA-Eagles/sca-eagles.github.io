@@ -8898,12 +8898,12 @@
         "start": 810,
         "end": null,
         "title": "HS Boys Frosh Basketball — Frosh vs Arizona Lutheran",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: Arizona Lutheran\nGame time: 1:30pm\nMaster schedule: Vs.Arizona Lutheran 1:30pm",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: Arizona Lutheran\nDismissal: 12:30PM\nGame time: 1:30pm\nMaster schedule: Vs.Arizona Lutheran 1:30pm",
         "location": "SCA",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-08T14:01:17.092Z"
     },
     "f5db54fceca5@sca-eagles.github.io": {
       "active": true,
@@ -8926,12 +8926,12 @@
         "start": 900,
         "end": null,
         "title": "HS Girls JV Basketball — JV vs Arizona Lutheran",
-        "description": "HS Girls JV Basketball game\nJV team\nHome game\nOpponent: Arizona Lutheran\nGame time: 3:00pm\nMaster schedule: Vs. Arizona Lutheran 3pm",
+        "description": "HS Girls JV Basketball game\nJV team\nHome game\nOpponent: Arizona Lutheran\nDismissal: 2:00PM\nGame time: 3:00pm\nMaster schedule: Vs. Arizona Lutheran 3pm",
         "location": "SCA",
         "teamKey": "HS|basketball|JV|G|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-08T14:01:17.092Z"
     },
     "9019ea06e577@sca-eagles.github.io": {
       "active": true,
@@ -11816,6 +11816,52 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|FROSH|B|-",
+      "detectedAt": "2026-12-08T14:01:17.092Z",
+      "before": {
+        "date": "2026-12-11",
+        "start": 810,
+        "end": null,
+        "title": "HS Boys Frosh Basketball — Frosh vs Arizona Lutheran",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: Arizona Lutheran\nGame time: 1:30pm\nMaster schedule: Vs.Arizona Lutheran 1:30pm",
+        "location": "SCA",
+        "teamKey": "HS|basketball|FROSH|B|-"
+      },
+      "after": {
+        "date": "2026-12-11",
+        "start": 810,
+        "end": null,
+        "title": "HS Boys Frosh Basketball — Frosh vs Arizona Lutheran",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: Arizona Lutheran\nDismissal: 12:30PM\nGame time: 1:30pm\nMaster schedule: Vs.Arizona Lutheran 1:30pm",
+        "location": "SCA",
+        "teamKey": "HS|basketball|FROSH|B|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|JV|G|-",
+      "detectedAt": "2026-12-08T14:01:17.092Z",
+      "before": {
+        "date": "2026-12-11",
+        "start": 900,
+        "end": null,
+        "title": "HS Girls JV Basketball — JV vs Arizona Lutheran",
+        "description": "HS Girls JV Basketball game\nJV team\nHome game\nOpponent: Arizona Lutheran\nGame time: 3:00pm\nMaster schedule: Vs. Arizona Lutheran 3pm",
+        "location": "SCA",
+        "teamKey": "HS|basketball|JV|G|-"
+      },
+      "after": {
+        "date": "2026-12-11",
+        "start": 900,
+        "end": null,
+        "title": "HS Girls JV Basketball — JV vs Arizona Lutheran",
+        "description": "HS Girls JV Basketball game\nJV team\nHome game\nOpponent: Arizona Lutheran\nDismissal: 2:00PM\nGame time: 3:00pm\nMaster schedule: Vs. Arizona Lutheran 3pm",
+        "location": "SCA",
+        "teamKey": "HS|basketball|JV|G|-"
+      }
+    },
     {
       "kind": "updated",
       "teamKey": "MS|softball|-|-|-",
