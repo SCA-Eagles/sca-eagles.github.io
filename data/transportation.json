@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-08T15:01:13.203Z",
+  "fetchedAt": "2026-12-08T15:31:22.405Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2183,7 +2183,7 @@
         [
           "Monday, December 14, 2026",
           "MS Cross-Country",
-          "",
+          "1:30PM",
           "3:00PM",
           "North Valley Christian Meet",
           "A",
