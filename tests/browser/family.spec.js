@@ -26,7 +26,7 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await page.locator('#myTeamsToggle').click();
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','false');
   await page.locator('#recentChanges summary').click();
-  await expect(page.locator('#changeList')).toContainText('No recorded changes');
+  await expect(page.locator('#changeList')).toContainText('No recorded changes for this selection in the last 72 hours');
   await expect(page.locator('#gamesView')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.evaluate(()=>navigator.serviceWorker.ready);
@@ -35,4 +35,55 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await expect(page.locator('#freshness')).toContainText('Offline / saved schedule');
   await expect(page.locator('#gamesView')).toBeVisible();
   await context.setOffline(false);
+});
+test('recent changes hide entries older than 72 hours and events before today',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#freshness')).toContainText('Updated');
+  const teamKeys=await page.locator('#teamFilter option').evaluateAll(xs=>xs.map(x=>x.value).filter(v=>v&&v!=='all'));
+  expect(teamKeys.length).toBeGreaterThan(1);
+  const [teamA,teamB]=teamKeys;
+  const {fetchedAt}=await (await page.request.get('/status.json')).json();
+  const now=Date.now();
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
+  const [year,month,day]=today.split('-').map(Number);
+  const yesterday=new Date(Date.UTC(year,month-1,day-1)).toISOString().slice(0,10);
+  const entry=(kind,teamKey,hoursAgo,date,title)=>({
+    kind,teamKey,detectedAt:new Date(now-hoursAgo*3600000).toISOString(),
+    before:kind==='added'?null:{date,start:600,end:660,title,description:'',location:'Field'},
+    after:kind==='removed'?null:{date,start:720,end:780,title,description:'',location:'Field'}
+  });
+  await page.route('**/schedule-changes.json**',route=>route.fulfill({
+    contentType:'application/json',
+    body:JSON.stringify({fetchedAt,teams:[],entries:[
+      entry('updated',teamA,1,today,'Alpha practice window'),
+      entry('added',teamA,73,today,'Old alpha change'),
+      entry('added',teamB,2,yesterday,'Yesterday soccer game'),
+      entry('added',teamB,3,today,'Beta soccer practice'),
+      entry('removed',teamA,0.5,today,'Removed today item')
+    ]})
+  }));
+  await page.reload();
+  await expect(page.locator('#freshness')).toContainText('Updated');
+  await page.locator('#recentChanges summary').click();
+  const list=page.locator('#changeList');
+  await expect(list).toContainText('Alpha practice window');
+  await expect(list).toContainText('Beta soccer practice');
+  await expect(list).toContainText('Removed today item');
+  await expect(list).not.toContainText('Old alpha change');
+  await expect(list).not.toContainText('Yesterday soccer game');
+  await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (3)');
+  if(!(await page.locator('#teamFilter').isVisible()))await page.locator('#filterToggle').click();
+  await page.locator('#teamFilter').selectOption(teamA);
+  await expect(list).toContainText('Alpha practice window');
+  await expect(list).toContainText('Removed today item');
+  await expect(list).not.toContainText('Beta soccer practice');
+  await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (2)');
+  await page.locator('#editFavorites').click();
+  await page.locator('#favoritePicker').selectOption(teamB);
+  await page.locator('#addFavorite').click();
+  await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','true');
+  await expect(list).toContainText('Beta soccer practice');
+  await expect(list).not.toContainText('Alpha practice window');
+  await expect(list).not.toContainText('Removed today item');
+  await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (1)');
 });
