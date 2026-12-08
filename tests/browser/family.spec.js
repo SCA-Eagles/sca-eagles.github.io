@@ -87,3 +87,42 @@ test('recent changes hide entries older than 72 hours and events before today',a
   await expect(list).not.toContainText('Removed today item');
   await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (1)');
 });
+test('recent changes hide description-only updates and keep time or location changes',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#freshness')).toContainText('Updated');
+  const teamKeys=await page.locator('#teamFilter option').evaluateAll(xs=>xs.map(x=>x.value).filter(v=>v&&v!=='all'));
+  expect(teamKeys.length).toBeGreaterThan(1);
+  const [teamA,teamB]=teamKeys;
+  const {fetchedAt}=await (await page.request.get('/status.json')).json();
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const value=(teamKey,title,extra)=>({date:today,start:600,end:660,title,description:'Dismissal: 2:15pm',location:'Field',teamKey,...extra});
+  await page.route('**/schedule-changes.json**',route=>route.fulfill({
+    contentType:'application/json',
+    body:JSON.stringify({fetchedAt,teams:[],entries:[
+      {kind:'updated',teamKey:teamA,detectedAt:fetchedAt,before:value(teamA,'Dismissal only basketball'),after:value(teamA,'Dismissal only basketball',{description:'Dismissal: 1:45pm · Transportation: Bus 4'})},
+      {kind:'updated',teamKey:teamA,detectedAt:fetchedAt,before:value(teamA,'Title only label'),after:value(teamA,'Renamed title only')},
+      {kind:'updated',teamKey:teamA,detectedAt:fetchedAt,before:value(teamA,'Timed practice window'),after:value(teamA,'Timed practice window',{start:720,end:780,description:'Transportation: Bus 9'})},
+      {kind:'updated',teamKey:teamB,detectedAt:fetchedAt,before:value(teamB,'Moved to the gym'),after:value(teamB,'Moved to the gym',{location:'Away gym'})},
+      {kind:'added',teamKey:teamB,detectedAt:fetchedAt,before:null,after:value(teamB,'Added soccer contest')},
+      {kind:'removed',teamKey:teamA,detectedAt:fetchedAt,before:value(teamA,'Removed soccer contest'),after:null}
+    ]})
+  }));
+  await page.reload();
+  await expect(page.locator('#freshness')).toContainText('Updated');
+  await page.locator('#recentChanges summary').click();
+  await expect(page.locator('#recentChanges .timeline-intro').first()).toContainText('date, time, or location');
+  const list=page.locator('#changeList');
+  await expect(list).toContainText('Timed practice window');
+  await expect(list).toContainText('Moved to the gym');
+  await expect(list).toContainText('Away gym');
+  await expect(list).toContainText('Added soccer contest');
+  await expect(list).toContainText('Removed soccer contest');
+  await expect(list).not.toContainText('Dismissal only basketball');
+  await expect(list).not.toContainText('Title only label');
+  await expect(list).not.toContainText('Renamed title only');
+  await expect(list).not.toContainText('Bus 4');
+  await expect(list).not.toContainText('Bus 9');
+  await expect(list).not.toContainText('Previous details');
+  await expect(list).not.toContainText('Updated details');
+  await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (4)');
+});

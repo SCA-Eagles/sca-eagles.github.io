@@ -334,6 +334,8 @@ function changeText(value){
   return [value.date,start+end,value.location,value.title].filter(Boolean).join(' · ');
 }
 const CHANGE_HISTORY_MS=72*3600000;
+const CHANGE_FIELDS=['date','start','end','location'];
+function whenWhereChanged(before,after){return CHANGE_FIELDS.some(k=>(before?.[k]??null)!==(after?.[k]??null));}
 function renderChanges(){
   const section=$('recentChanges'),list=$('changeList');
   const now=Date.now(),today=phoenixDate();
@@ -342,6 +344,7 @@ function renderChanges(){
     if(!Number.isFinite(detected)||now-detected>CHANGE_HISTORY_MS)return false;
     const eventDate=c.after?.date||c.before?.date;
     if(eventDate&&eventDate<today)return false;
+    if(c.kind==='updated'&&!whenWhereChanged(c.before,c.after))return false;
     const id=c.teamKey;
     if(myTeams)return activeFavorites().includes(id);
     if(teamFilter!=='all')return id===teamFilter;
@@ -358,9 +361,6 @@ function renderChanges(){
       el('small','',new Date(c.detectedAt).toLocaleString('en-US',{timeZone:'America/Phoenix',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' AZ'));
     if(c.before)item.append(el('p','','Before: '+changeText(c.before)));
     if(c.after)item.append(el('p','','Now: '+changeText(c.after)));
-    if(c.kind==='updated'&&c.before?.description!==c.after?.description){
-      item.append(el('p','','Previous details: '+(c.before?.description||'Not listed')),el('p','','Updated details: '+(c.after?.description||'Not listed')));
-    }
     list.append(item);
   }
 }

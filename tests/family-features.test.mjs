@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {phoenixDate,validDate,readPreferences,savePreferences,linkState,scheduleLink,visibleFor,gameKey,validSnapshot} from '../dashboard/schedule-preferences.js';
 import {academicYear,sourceTransportationSheet,publishedTransportationSheet} from '../dashboard/school-year.js';
-import {CHANGE_HISTORY_MS,reviseCalendar} from '../scripts/calendar-revisions.mjs';
+import {CHANGE_FIELDS,CHANGE_HISTORY_MS,reviseCalendar} from '../scripts/calendar-revisions.mjs';
 const a='HS|basketball|JV|B|-',b='MS|soccer|-|G|-';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};};
 test('Arizona date remains correct after UTC midnight and at DST boundaries',()=>{
@@ -89,6 +89,47 @@ test('change history drops entries older than 72 hours and keeps newer ones with
   assert.equal(retained.state.records['uid-72'].sequence,2);
   assert.equal(retained.state.records['uid-72'].removedAt,secondAt);
   assert.equal(Object.keys(retained.state.records).length,1);
+});
+test('description-only and title-only edits revise the calendar without a public history entry',()=>{
+  assert.deepEqual(CHANGE_FIELDS,['date','start','end','location']);
+  const e={uid:'uid-desc',date:'2026-12-15',start:600,end:660,title:'Varsity vs Opponent',description:'Dismissal: 2:15pm',location:'Field',teamKey:a};
+  const first=reviseCalendar([e],null,'2026-12-01T12:00:00Z');
+  assert.equal(first.events[0].uid,'uid-desc');assert.equal(first.events[0].sequence,0);assert.equal(first.history.length,0);
+  const described=reviseCalendar([{...e,description:'Dismissal: 1:45pm · Bus 4'}],first.state,'2026-12-01T13:00:00Z');
+  assert.equal(described.history.length,0);assert.equal(described.state.entries.length,0);
+  assert.equal(described.events[0].uid,'uid-desc');assert.equal(described.events[0].sequence,1);
+  assert.equal(described.events[0].modified,'2026-12-01T13:00:00Z');
+  assert.equal(described.state.records['uid-desc'].sequence,1);
+  assert.equal(described.state.records['uid-desc'].value.description,'Dismissal: 1:45pm · Bus 4');
+  assert.equal(described.state.records['uid-desc'].modified,'2026-12-01T13:00:00Z');
+  const titled=reviseCalendar([{...e,description:'Dismissal: 1:45pm · Bus 4',title:'Renamed contest'}],described.state,'2026-12-01T13:30:00Z');
+  assert.equal(titled.history.length,0);assert.equal(titled.events[0].uid,'uid-desc');assert.equal(titled.events[0].sequence,2);
+  assert.equal(titled.events[0].modified,'2026-12-01T13:30:00Z');
+  const same=reviseCalendar([{...e,description:'Dismissal: 1:45pm · Bus 4',title:'Renamed contest'}],titled.state,'2026-12-01T13:45:00Z');
+  assert.equal(same.events[0].sequence,2);assert.equal(same.events[0].modified,titled.events[0].modified);
+});
+test('time, date, end, and location changes are published while added and removed entries stay',()=>{
+  const e={uid:'uid-when',date:'2026-12-15',start:600,end:660,title:'Practice',description:'Master schedule',location:'Field',teamKey:a};
+  const first=reviseCalendar([e],null,'2026-12-01T12:00:00Z');
+  const timed=reviseCalendar([{...e,start:720,end:780,description:'Bus 2'}],first.state,'2026-12-01T13:00:00Z');
+  assert.equal(timed.history.length,1);assert.equal(timed.history[0].kind,'updated');
+  assert.equal(timed.history[0].before.start,600);assert.equal(timed.history[0].after.start,720);
+  assert.equal(timed.history[0].before.end,660);assert.equal(timed.history[0].after.end,780);
+  assert.equal(timed.events[0].uid,'uid-when');assert.equal(timed.events[0].sequence,1);
+  const located=reviseCalendar([{...e,start:720,end:780,description:'Bus 2',location:'Away gym'}],timed.state,'2026-12-01T14:00:00Z');
+  assert.equal(located.history[0].kind,'updated');assert.equal(located.history[0].before.location,'Field');assert.equal(located.history[0].after.location,'Away gym');
+  assert.equal(located.events[0].sequence,2);assert.equal(located.events[0].uid,'uid-when');
+  const dated=reviseCalendar([{...e,date:'2026-12-16',start:720,end:780,description:'Bus 2',location:'Away gym'}],located.state,'2026-12-01T15:00:00Z');
+  assert.equal(dated.history[0].kind,'updated');assert.equal(dated.history[0].before.date,'2026-12-15');assert.equal(dated.history[0].after.date,'2026-12-16');
+  assert.equal(dated.events[0].sequence,3);
+  const ended=reviseCalendar([{...e,date:'2026-12-16',start:720,end:null,description:'Bus 2',location:'Away gym'}],dated.state,'2026-12-01T16:00:00Z');
+  assert.equal(ended.history[0].kind,'updated');assert.equal(ended.history[0].before.end,780);assert.equal(ended.history[0].after.end,null);
+  assert.equal(ended.events[0].sequence,4);
+  const removed=reviseCalendar([],ended.state,'2026-12-01T17:00:00Z');
+  assert.equal(removed.history[0].kind,'removed');assert.equal(removed.events.length,0);
+  assert.equal(removed.state.records['uid-when'].sequence,4);assert.equal(removed.state.records['uid-when'].active,false);
+  const added=reviseCalendar([e],removed.state,'2026-12-01T18:00:00Z');
+  assert.equal(added.history[0].kind,'added');assert.equal(added.events[0].uid,'uid-when');assert.equal(added.events[0].sequence,5);
 });
 test('offline fallback accepts only matching successful source snapshots',()=>{
   const fetchedAt='2026-12-01T12:00:00Z',fac={ok:true,fetchedAt},tran={ok:true,fetchedAt},status={fetchedAt,schedules:[{ok:true},{ok:true}]};
