@@ -1,8 +1,11 @@
 import {phoenixDate} from '../dashboard/schedule-preferences.js';
 const fields=['date','start','end','title','description','location','teamKey'];
 export const CHANGE_HISTORY_MS=72*3600000;
+// Public history lists when or where an event moved. Title and description edits still revise the calendar record.
+export const CHANGE_FIELDS=['date','start','end','location'];
 function publicEvent(e){return Object.fromEntries(fields.map(k=>[k,e[k]??null]));}
 function equal(a,b){return fields.every(k=>a[k]===b[k]);}
+function whenWhereChanged(before,after){return CHANGE_FIELDS.some(k=>(before?.[k]??null)!==(after?.[k]??null));}
 // Stable UIDs remain untouched. Changes increment revisions; removals are not cancellations.
 export function reviseCalendar(events,previous,fetchedAt){
   const now=Date.parse(fetchedAt),today=phoenixDate(new Date(now)),cutoff=now-CHANGE_HISTORY_MS;
@@ -11,6 +14,7 @@ export function reviseCalendar(events,previous,fetchedAt){
   const changes=[];
   function change(kind,before,after){
     const event=after||before;if(event.date<today)return;
+    if(kind==='updated'&&!whenWhereChanged(before,after))return;
     changes.push({kind,teamKey:event.teamKey,detectedAt:fetchedAt,before,after});
   }
   const revised=events.map(e=>{
