@@ -8688,12 +8688,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball @ Northwest Christian",
-        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Northwest Christian 3:30pm",
         "location": "Northwest Christian",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 1,
-      "modified": "2026-12-07T21:01:14.055Z"
+      "sequence": 2,
+      "modified": "2026-12-08T17:01:15.691Z"
     },
     "085b7b632f64@sca-eagles.github.io": {
       "active": true,
@@ -8807,33 +8807,33 @@
       "sequence": 1,
       "modified": "2026-12-06T18:01:11.743Z"
     },
-    "26965ff04f47@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-10",
-        "start": 1110,
-        "end": 1200,
-        "title": "HS Boys JV Basketball — Practice",
-        "description": "HS Boys JV Basketball practice\nMaster Schedule entry: 6:30pm-8:00pm",
-        "location": "Gym",
-        "teamKey": "HS|basketball|JV|B|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
     "b7cf52fc2c20@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2026-12-10",
-        "start": 990,
-        "end": 1110,
+        "start": 1080,
+        "end": 1200,
         "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 6:00pm-8:00pm",
         "location": "Gym",
         "teamKey": "HS|basketball|VARSITY|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-08T17:01:15.691Z"
+    },
+    "41e26b9a0848@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-10",
+        "start": 960,
+        "end": 1080,
+        "title": "HS Girls Varsity Basketball — Practice",
+        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 4:00pm-6:000pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      },
+      "sequence": 1,
+      "modified": "2026-12-08T17:01:15.691Z"
     },
     "8f7cb22d1d69@sca-eagles.github.io": {
       "active": true,
@@ -11635,20 +11635,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "41e26b9a0848@sca-eagles.github.io": {
+    "26965ff04f47@sca-eagles.github.io": {
       "active": false,
       "value": {
         "date": "2026-12-10",
-        "start": 900,
-        "end": 990,
-        "title": "HS Girls Varsity Basketball — Practice",
-        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "start": 1110,
+        "end": 1200,
+        "title": "HS Boys JV Basketball — Practice",
+        "description": "HS Boys JV Basketball practice\nMaster Schedule entry: 6:30pm-8:00pm",
         "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|G|-"
+        "teamKey": "HS|basketball|JV|B|-"
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z",
-      "removedAt": "2026-12-08T16:01:12.262Z"
+      "removedAt": "2026-12-08T17:01:15.691Z"
     },
     "8971c11917a6@sca-eagles.github.io": {
       "active": false,
@@ -11817,6 +11817,82 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-08T17:01:15.691Z",
+      "before": {
+        "date": "2026-12-08",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Northwest Christian",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
+        "location": "Northwest Christian",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": {
+        "date": "2026-12-08",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball @ Northwest Christian",
+        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Northwest Christian 3:30pm",
+        "location": "Northwest Christian",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-08T17:01:15.691Z",
+      "before": {
+        "date": "2026-12-10",
+        "start": 990,
+        "end": 1110,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "after": {
+        "date": "2026-12-10",
+        "start": 1080,
+        "end": 1200,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 6:00pm-8:00pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|G|-",
+      "detectedAt": "2026-12-08T17:01:15.691Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-10",
+        "start": 960,
+        "end": 1080,
+        "title": "HS Girls Varsity Basketball — Practice",
+        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 4:00pm-6:000pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|basketball|JV|B|-",
+      "detectedAt": "2026-12-08T17:01:15.691Z",
+      "before": {
+        "date": "2026-12-10",
+        "start": 1110,
+        "end": 1200,
+        "title": "HS Boys JV Basketball — Practice",
+        "description": "HS Boys JV Basketball practice\nMaster Schedule entry: 6:30pm-8:00pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|JV|B|-"
+      },
+      "after": null
+    },
     {
       "kind": "removed",
       "teamKey": "HS|basketball|VARSITY|G|-",
