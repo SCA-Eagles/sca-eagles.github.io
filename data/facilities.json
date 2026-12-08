@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-12-08T15:31:22.405Z",
+  "fetchedAt": "2026-12-08T16:01:12.262Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -591,12 +591,12 @@
           "",
           "",
           "",
-          "3:00PM-4:30PM",
+          "",
           "",
           "4:30pm-6:30pm",
           "6:30pm-8:00pm",
           "",
-          "",
+          "Chapel Tear Down\r\n2:40PM-4:00PM",
           "Thursday, December 10, 2026",
           "",
           ""
