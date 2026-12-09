@@ -11976,36 +11976,6 @@
         "location": "Northwest Christian",
         "teamKey": "MS|softball|-|-|-"
       }
-    },
-    {
-      "kind": "added",
-      "teamKey": "MS|flag football|-|-|-",
-      "detectedAt": "2026-12-06T21:32:00.304Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-10",
-        "start": 900,
-        "end": 990,
-        "title": "MS Flag Football — Practice",
-        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "MS|flag football|-|-|-"
-      }
-    },
-    {
-      "kind": "removed",
-      "teamKey": "MS|flag football|-|-|-",
-      "detectedAt": "2026-12-06T21:32:00.304Z",
-      "before": {
-        "date": "2026-12-09",
-        "start": 900,
-        "end": 990,
-        "title": "MS Flag Football — Practice",
-        "description": "MS Flag Football practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Field",
-        "teamKey": "MS|flag football|-|-|-"
-      },
-      "after": null
     }
   ]
 }
