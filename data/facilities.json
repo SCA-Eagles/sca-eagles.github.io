@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-12-10T21:01:14.010Z",
+  "fetchedAt": "2026-12-10T21:31:12.605Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -584,7 +584,7 @@
           "Thursday, December 10, 2026",
           "6:00pm-7:30pm",
           "3:00PM-4:30PM",
-          "x",
+          "",
           "3:00PM-4:30PM",
           "",
           "",

@@ -11953,29 +11953,6 @@
         "location": "SCA",
         "teamKey": "HS|basketball|JV|G|-"
       }
-    },
-    {
-      "kind": "updated",
-      "teamKey": "MS|softball|-|-|-",
-      "detectedAt": "2026-12-07T21:01:14.055Z",
-      "before": {
-        "date": "2026-12-08",
-        "start": 930,
-        "end": null,
-        "title": "MS Softball @ Northwest Christian",
-        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 3\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
-        "location": "Northwest Christian",
-        "teamKey": "MS|softball|-|-|-"
-      },
-      "after": {
-        "date": "2026-12-08",
-        "start": 930,
-        "end": null,
-        "title": "MS Softball @ Northwest Christian",
-        "description": "MS Softball game\nAway game\nOpponent: Northwest Christian\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: at Northwest 3:30pm",
-        "location": "Northwest Christian",
-        "teamKey": "MS|softball|-|-|-"
-      }
     }
   ]
 }
