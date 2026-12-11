@@ -11892,21 +11892,6 @@
         "teamKey": "HS|basketball|JV|B|-"
       },
       "after": null
-    },
-    {
-      "kind": "removed",
-      "teamKey": "HS|basketball|VARSITY|G|-",
-      "detectedAt": "2026-12-08T16:01:12.262Z",
-      "before": {
-        "date": "2026-12-10",
-        "start": 900,
-        "end": 990,
-        "title": "HS Girls Varsity Basketball — Practice",
-        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-4:30PM",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|G|-"
-      },
-      "after": null
     }
   ]
 }
