@@ -9164,12 +9164,12 @@
         "start": 960,
         "end": null,
         "title": "HS Boys Frosh Basketball — Frosh @ ALA-Ironwood",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: ALA-Ironwood\nDismissal: 1:53PM\nGame time: 4:00pm\nMaster schedule: At ALA-Ironwood 4:00pm",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: ALA-Ironwood\nDismissal: 1:53PM\nTransportation: Bus 2\nGame time: 4:00pm\nMaster schedule: At ALA-Ironwood 4:00pm",
         "location": "ALA-Ironwood",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-11T16:31:24.192Z"
     },
     "5dea97a4f14b@sca-eagles.github.io": {
       "active": true,
@@ -9178,12 +9178,12 @@
         "start": 1050,
         "end": null,
         "title": "HS Boys JV Basketball — JV @ ALA-Ironwood",
-        "description": "HS Boys JV Basketball game\nJV team\nAway game\nOpponent: ALA-Ironwood\nGame time: 5:30pm\nMaster schedule: At ALA-Ironwood 5:30pm",
+        "description": "HS Boys JV Basketball game\nJV team\nAway game\nOpponent: ALA-Ironwood\nTransportation: Bus 3\nGame time: 5:30pm\nMaster schedule: At ALA-Ironwood 5:30pm",
         "location": "ALA-Ironwood",
         "teamKey": "HS|basketball|JV|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-11T16:31:24.192Z"
     },
     "73b4bf693317@sca-eagles.github.io": {
       "active": true,
