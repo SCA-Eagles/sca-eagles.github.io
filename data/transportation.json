@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-12T02:01:12.844Z",
+  "fetchedAt": "2026-12-12T02:31:16.049Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2268,7 +2268,7 @@
           "ALA-Ironwood ",
           "A",
           "ALA-Ironwood",
-          "Bus 2"
+          "Bus 3"
         ],
         [
           "Wednesday, December 16, 2026",
@@ -2278,7 +2278,7 @@
           "ALA-Ironwood",
           "A",
           "ALA-Ironwood",
-          "Bus 3"
+          "x"
         ],
         [
           "Wednesday, December 16, 2026",
