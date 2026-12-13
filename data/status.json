@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-13T12:31:10.392Z",
+  "fetchedAt": "2026-12-13T13:01:14.177Z",
   "schedules": [
     {
       "key": "facilities",
       "label": "Field & Gym Schedule",
       "ok": true,
-      "fetchedAt": "2026-12-13T12:31:10.392Z",
+      "fetchedAt": "2026-12-13T13:01:14.177Z",
       "sheetNames": [
         "Winter",
         "Spring",
@@ -17,7 +17,7 @@
       "key": "transportation",
       "label": "Transportation Schedule",
       "ok": true,
-      "fetchedAt": "2026-12-13T12:31:10.392Z",
+      "fetchedAt": "2026-12-13T13:01:14.177Z",
       "sheetNames": [
         "2026-2027 Transportation"
       ]
