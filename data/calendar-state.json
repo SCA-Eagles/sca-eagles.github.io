@@ -9241,6 +9241,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "8d106b0b6685@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-16",
+        "start": 720,
+        "end": 810,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 12:00pm-1:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-13T18:01:17.074Z"
+    },
     "5f0fa00820ec@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11816,5 +11830,21 @@
       "removedAt": "2026-12-02T16:01:14.343Z"
     }
   },
-  "entries": []
+  "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-13T18:01:17.074Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-16",
+        "start": 720,
+        "end": 810,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 12:00pm-1:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    }
+  ]
 }
