@@ -58,6 +58,42 @@ jobs:
           done
       - name: Set up Pages
         uses: actions/configure-pages@v6
+      - name: Reject empty Pages files
+        shell: bash
+        run: |
+          pages=_site
+          fail=0
+          # .nojekyll is written empty on purpose (scripts/refresh.mjs). No other 0-byte file may be uploaded.
+          if [ -d "$pages" ]; then
+            while IFS= read -r file; do
+              rel="${file#"$pages"/}"
+              case "$rel" in
+                .nojekyll) continue ;;
+              esac
+              printf '%s\n' "$rel"
+              fail=1
+            done < <(find "$pages" -type f -empty | sort)
+          fi
+          for rel in \
+            app.js \
+            index.html \
+            status.json \
+            facilities.json \
+            transportation.json \
+            schedule-changes.json \
+            calendars/index.json \
+            calendars/all.ics
+          do
+            if [ ! -s "$pages/$rel" ]; then
+              if [ ! -e "$pages/$rel" ]; then
+                printf '%s\n' "$rel"
+              fi
+              fail=1
+            fi
+          done
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
