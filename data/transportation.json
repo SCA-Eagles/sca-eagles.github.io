@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-14T15:01:27.798Z",
+  "fetchedAt": "2026-12-14T15:31:11.462Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2233,7 +2233,7 @@
         [
           "Tuesday, December 15, 2026",
           "MS Varsity Baseball",
-          "2:20PM",
+          "x",
           "3:30PM",
           "Fountain Hills",
           "H",
@@ -2243,7 +2243,7 @@
         [
           "Tuesday, December 15, 2026",
           "MS Softball",
-          "1:15PM",
+          "x",
           "3:30PM",
           "Fountain Hills",
           "A",
@@ -2253,7 +2253,7 @@
         [
           "Wednesday, December 16, 2026",
           "MS Varsity Baseball",
-          "2:20PM",
+          "x",
           "3:30PM",
           "North Valley Christian",
           "H",
@@ -2263,7 +2263,7 @@
         [
           "Wednesday, December 16, 2026",
           "HS-Frosh Boys Basketball ",
-          "1:53PM",
+          "x",
           "4:00pm",
           "ALA-Ironwood ",
           "A",
@@ -2293,7 +2293,7 @@
         [
           "Thursday, December 17, 2026",
           "MS JV Red Baseball",
-          "2:20PM",
+          "x",
           "3:30PM",
           "SCA JV Blue",
           "H",
@@ -2303,7 +2303,7 @@
         [
           "Thursday, December 17, 2026",
           "MS JV Blue Baseball",
-          "2:20PM",
+          "x",
           "3:30PM",
           "SCA JV Red",
           "H",

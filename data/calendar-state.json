@@ -9136,12 +9136,12 @@
         "start": 930,
         "end": null,
         "title": "MS Varsity Baseball — Varsity vs Fountain Hills",
-        "description": "MS Varsity Baseball game\nVarsity team\nHome game\nOpponent: Fountain Hills\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. Fountain Hills 3:30pm",
+        "description": "MS Varsity Baseball game\nVarsity team\nHome game\nOpponent: Fountain Hills\nGame time: 3:30PM\nMaster schedule: vs. Fountain Hills 3:30pm",
         "location": "SCA",
         "teamKey": "MS|baseball|VARSITY|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-03T20:31:17.026Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "ea2f6614644e@sca-eagles.github.io": {
       "active": true,
@@ -9150,12 +9150,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball @ Fountain Hills",
-        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nDismissal: 1:15PM\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
+        "description": "MS Softball game\nAway game\nOpponent: Fountain Hills\nTransportation: Bus 2\nGame time: 3:30PM\nMaster schedule: At Fountain Hills 3:30pm",
         "location": "McDowell Mountain Elementary School",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T16:01:14.343Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "19c17050af49@sca-eagles.github.io": {
       "active": true,
@@ -9164,12 +9164,12 @@
         "start": 960,
         "end": null,
         "title": "HS Boys Frosh Basketball — Frosh @ ALA-Ironwood",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: ALA-Ironwood\nDismissal: 1:53PM\nTransportation: Bus 3\nGame time: 4:00pm\nMaster schedule: At ALA-Ironwood 4:00pm",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: ALA-Ironwood\nTransportation: Bus 3\nGame time: 4:00pm\nMaster schedule: At ALA-Ironwood 4:00pm",
         "location": "ALA-Ironwood",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
-      "sequence": 2,
-      "modified": "2026-12-12T02:31:16.049Z"
+      "sequence": 3,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "5dea97a4f14b@sca-eagles.github.io": {
       "active": true,
@@ -9234,26 +9234,26 @@
         "start": 930,
         "end": null,
         "title": "MS Varsity Baseball — Varsity vs North Valley Christian",
-        "description": "MS Varsity Baseball game\nVarsity team\nHome game\nOpponent: North Valley Christian\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. North Valley Christian 3:30pm",
+        "description": "MS Varsity Baseball game\nVarsity team\nHome game\nOpponent: North Valley Christian\nGame time: 3:30PM\nMaster schedule: vs. North Valley Christian 3:30pm",
         "location": "SCA",
         "teamKey": "MS|baseball|VARSITY|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "8d106b0b6685@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2026-12-16",
-        "start": 720,
-        "end": 810,
+        "start": 840,
+        "end": 930,
         "title": "MS Softball — Practice",
-        "description": "MS Softball practice\nMaster Schedule entry: 12:00pm-1:30pm",
+        "description": "MS Softball practice\nMaster Schedule entry: 2:00pm-3:30pm",
         "location": "Field",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-13T18:01:17.074Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "5f0fa00820ec@sca-eagles.github.io": {
       "active": true,
@@ -9318,12 +9318,12 @@
         "start": 930,
         "end": null,
         "title": "MS JV Blue Baseball — JV vs SCA JV Red",
-        "description": "MS JV Blue Baseball game\nJV team\nHome game\nOpponent: SCA JV Red\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: Red vs. Blue 3:30pm",
+        "description": "MS JV Blue Baseball game\nJV team\nHome game\nOpponent: SCA JV Red\nGame time: 3:30PM\nMaster schedule: Red vs. Blue 3:30pm",
         "location": "SCA",
         "teamKey": "MS|baseball|JV|-|BLUE"
       },
-      "sequence": 0,
-      "modified": "2026-12-03T20:31:17.026Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "b4463ac2f528@sca-eagles.github.io": {
       "active": true,
@@ -9332,12 +9332,12 @@
         "start": 930,
         "end": null,
         "title": "MS JV Red Baseball — JV vs SCA JV Blue",
-        "description": "MS JV Red Baseball game\nJV team\nHome game\nOpponent: SCA JV Blue\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: Red vs. Blue 3:30pm",
+        "description": "MS JV Red Baseball game\nJV team\nHome game\nOpponent: SCA JV Blue\nGame time: 3:30PM\nMaster schedule: Red vs. Blue 3:30pm",
         "location": "SCA",
         "teamKey": "MS|baseball|JV|-|RED"
       },
-      "sequence": 0,
-      "modified": "2026-12-03T20:31:17.026Z"
+      "sequence": 1,
+      "modified": "2026-12-14T15:31:11.462Z"
     },
     "65e7d3bb337d@sca-eagles.github.io": {
       "active": true,
@@ -11831,6 +11831,29 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-14T15:31:11.462Z",
+      "before": {
+        "date": "2026-12-16",
+        "start": 720,
+        "end": 810,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 12:00pm-1:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": {
+        "date": "2026-12-16",
+        "start": 840,
+        "end": 930,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 2:00pm-3:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "MS|softball|-|-|-",
