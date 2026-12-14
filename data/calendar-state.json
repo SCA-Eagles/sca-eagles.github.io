@@ -9038,12 +9038,12 @@
         "start": 930,
         "end": null,
         "title": "MS JV Red Baseball — JV @ Northwest Christian",
-        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian\nDismissal: 1:45PM\nTransportation: Bus 1\nGame time: 3:30PM\nMaster schedule: at Northwest Christian 3:30pm",
+        "description": "MS JV Red Baseball game\nJV team\nAway game\nOpponent: Northwest Christian\nDismissal: 1:45PM\nTransportation: Bus 1\nGame time: 3:30PM\nMaster schedule: Vs. Northwest Christian 3:30pm",
         "location": "Victory Lanes",
         "teamKey": "MS|baseball|JV|-|RED"
       },
-      "sequence": 1,
-      "modified": "2026-12-03T20:31:17.026Z"
+      "sequence": 2,
+      "modified": "2026-12-14T19:31:28.303Z"
     },
     "e1f0b022fc0e@sca-eagles.github.io": {
       "active": true,
@@ -9059,6 +9059,20 @@
       "sequence": 0,
       "modified": "2026-12-02T22:31:13.434Z"
     },
+    "2c4f856d7a4c@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-14",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-14T19:31:28.303Z"
+    },
     "04c8eec4b85d@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9066,12 +9080,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball vs Horizon Honors",
-        "description": "MS Softball game\nHome game\nOpponent: Horizon Honors\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. Horizon Honors 3:30pm",
+        "description": "MS Softball game\nHome game\nOpponent: Horizon Honors\nDismissal: 2:20PM\nGame time: 3:30PM",
         "location": "SCA",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-14T19:31:28.303Z"
     },
     "8fac6fe76cf7@sca-eagles.github.io": {
       "active": true,
@@ -11831,6 +11845,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-14T19:31:28.303Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-14",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
     {
       "kind": "updated",
       "teamKey": "MS|softball|-|-|-",
