@@ -9395,6 +9395,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "3768581de6a7@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-28",
+        "start": 720,
+        "end": null,
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-14T20:31:12.476Z"
+    },
     "7274ded6b786@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9402,26 +9416,26 @@
         "start": null,
         "end": null,
         "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: Tournament",
+        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
         "location": "TBD",
         "teamKey": "HS|basketball|VARSITY|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-14T20:31:12.476Z"
     },
-    "2aabc062c51f@sca-eagles.github.io": {
+    "925ba1e8c6fb@sca-eagles.github.io": {
       "active": true,
       "value": {
-        "date": "2026-12-30",
-        "start": null,
+        "date": "2026-12-29",
+        "start": 540,
         "end": null,
-        "title": "HS Boys Varsity Basketball — Tournamnet",
-        "description": "Master Schedule entry: Tournamnet",
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
         "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
+        "teamKey": "HS|basketball|VARSITY|G|-"
       },
       "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "modified": "2026-12-14T20:31:12.476Z"
     },
     "68a4eb54767d@sca-eagles.github.io": {
       "active": true,
@@ -9430,12 +9444,26 @@
         "start": null,
         "end": null,
         "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD",
+        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
         "location": "TBD",
         "teamKey": "HS|basketball|VARSITY|B|-"
       },
+      "sequence": 1,
+      "modified": "2026-12-14T20:31:12.476Z"
+    },
+    "4c1e5bcb23cc@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-30",
+        "start": 810,
+        "end": null,
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      },
       "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "modified": "2026-12-14T20:31:12.476Z"
     },
     "0f9956da9adc@sca-eagles.github.io": {
       "active": true,
@@ -11649,6 +11677,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "2aabc062c51f@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-30",
+        "start": null,
+        "end": null,
+        "title": "HS Boys Varsity Basketball — Tournamnet",
+        "description": "Master Schedule entry: Tournamnet",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-14T20:31:12.476Z"
+    },
     "04c8eec4b85d@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11846,6 +11889,66 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|G|-",
+      "detectedAt": "2026-12-14T20:31:12.476Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-28",
+        "start": 720,
+        "end": null,
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|G|-",
+      "detectedAt": "2026-12-14T20:31:12.476Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-29",
+        "start": 540,
+        "end": null,
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|G|-",
+      "detectedAt": "2026-12-14T20:31:12.476Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-30",
+        "start": 810,
+        "end": null,
+        "title": "HS Girls Varsity Basketball — Varsity Game",
+        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-14T20:31:12.476Z",
+      "before": {
+        "date": "2026-12-30",
+        "start": null,
+        "end": null,
+        "title": "HS Boys Varsity Basketball — Tournamnet",
+        "description": "Master Schedule entry: Tournamnet",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "after": null
+    },
     {
       "kind": "removed",
       "teamKey": "MS|softball|-|-|-",
