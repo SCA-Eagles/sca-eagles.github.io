@@ -9073,20 +9073,6 @@
       "sequence": 0,
       "modified": "2026-12-14T19:31:28.303Z"
     },
-    "04c8eec4b85d@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2026-12-14",
-        "start": 930,
-        "end": null,
-        "title": "MS Softball vs Horizon Honors",
-        "description": "MS Softball game\nHome game\nOpponent: Horizon Honors\nDismissal: 2:20PM\nGame time: 3:30PM",
-        "location": "SCA",
-        "teamKey": "MS|softball|-|-|-"
-      },
-      "sequence": 1,
-      "modified": "2026-12-14T19:31:28.303Z"
-    },
     "8fac6fe76cf7@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11663,6 +11649,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "04c8eec4b85d@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-12-14",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball vs Horizon Honors",
+        "description": "MS Softball game\nHome game\nOpponent: Horizon Honors\nDismissal: 2:20PM\nGame time: 3:30PM",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 1,
+      "modified": "2026-12-14T19:31:28.303Z",
+      "removedAt": "2026-12-14T20:01:14.259Z"
+    },
     "26965ff04f47@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11845,6 +11846,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "removed",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-14T20:01:14.259Z",
+      "before": {
+        "date": "2026-12-14",
+        "start": 930,
+        "end": null,
+        "title": "MS Softball vs Horizon Honors",
+        "description": "MS Softball game\nHome game\nOpponent: Horizon Honors\nDismissal: 2:20PM\nGame time: 3:30PM",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": null
+    },
     {
       "kind": "added",
       "teamKey": "MS|softball|-|-|-",

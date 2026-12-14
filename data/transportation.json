@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-14T19:31:28.303Z",
+  "fetchedAt": "2026-12-14T20:01:14.259Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2189,16 +2189,6 @@
           "A",
           "Anthem Community Park",
           "Van K"
-        ],
-        [
-          "Monday, December 14, 2026",
-          "MS Softball",
-          "2:20PM",
-          "3:30PM",
-          "Horizon Honors",
-          "H",
-          "SCA",
-          "x"
         ],
         [
           "Monday, December 14, 2026",
