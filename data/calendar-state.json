@@ -12001,21 +12001,6 @@
         "location": "Field",
         "teamKey": "MS|softball|-|-|-"
       }
-    },
-    {
-      "kind": "added",
-      "teamKey": "MS|softball|-|-|-",
-      "detectedAt": "2026-12-13T18:01:17.074Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-16",
-        "start": 720,
-        "end": 810,
-        "title": "MS Softball — Practice",
-        "description": "MS Softball practice\nMaster Schedule entry: 12:00pm-1:30pm",
-        "location": "Field",
-        "teamKey": "MS|softball|-|-|-"
-      }
     }
   ]
 }
