@@ -11911,66 +11911,6 @@
         "location": "Gym",
         "teamKey": "HS|basketball|VARSITY|B|-"
       }
-    },
-    {
-      "kind": "added",
-      "teamKey": "HS|basketball|VARSITY|G|-",
-      "detectedAt": "2026-12-14T20:31:12.476Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-28",
-        "start": 720,
-        "end": null,
-        "title": "HS Girls Varsity Basketball — Varsity Game",
-        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|G|-"
-      }
-    },
-    {
-      "kind": "added",
-      "teamKey": "HS|basketball|VARSITY|G|-",
-      "detectedAt": "2026-12-14T20:31:12.476Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-29",
-        "start": 540,
-        "end": null,
-        "title": "HS Girls Varsity Basketball — Varsity Game",
-        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|G|-"
-      }
-    },
-    {
-      "kind": "added",
-      "teamKey": "HS|basketball|VARSITY|G|-",
-      "detectedAt": "2026-12-14T20:31:12.476Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-30",
-        "start": 810,
-        "end": null,
-        "title": "HS Girls Varsity Basketball — Varsity Game",
-        "description": "HS Girls Varsity Basketball game\nVarsity team\nHome game",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|G|-"
-      }
-    },
-    {
-      "kind": "removed",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-14T20:31:12.476Z",
-      "before": {
-        "date": "2026-12-30",
-        "start": null,
-        "end": null,
-        "title": "HS Boys Varsity Basketball — Tournamnet",
-        "description": "Master Schedule entry: Tournamnet",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      },
-      "after": null
     }
   ]
 }
