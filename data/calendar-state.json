@@ -9357,15 +9357,15 @@
       "active": true,
       "value": {
         "date": "2026-12-18",
-        "start": 990,
-        "end": 1110,
+        "start": 660,
+        "end": 780,
         "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11:00am-1:00pm",
         "location": "Gym",
         "teamKey": "HS|basketball|VARSITY|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-17T19:01:12.091Z"
     },
     "87b1d740ce9c@sca-eagles.github.io": {
       "active": true,
@@ -11889,6 +11889,29 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-17T19:01:12.091Z",
+      "before": {
+        "date": "2026-12-18",
+        "start": 990,
+        "end": 1110,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "after": {
+        "date": "2026-12-18",
+        "start": 660,
+        "end": 780,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11:00am-1:00pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "HS|basketball|VARSITY|G|-",
