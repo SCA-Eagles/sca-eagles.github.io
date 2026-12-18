@@ -10886,12 +10886,12 @@
         "start": 960,
         "end": null,
         "title": "MS Softball vs Paradise Valley Christian Prep",
-        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM\nMaster schedule: vs. PVCP 4pm",
+        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM",
         "location": "SCA",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-18T16:31:19.661Z"
     },
     "60ca22709469@sca-eagles.github.io": {
       "active": true,
