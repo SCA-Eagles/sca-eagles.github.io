@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-18T16:31:19.661Z",
+  "fetchedAt": "2026-12-18T17:01:18.590Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2909,16 +2909,6 @@
           "A",
           "San Tan Charter",
           ""
-        ],
-        [
-          "Friday, January 22, 2027",
-          "MS Softball",
-          "x",
-          "4:00PM",
-          "Paradise Valley Christian Prep",
-          "H",
-          "SCA",
-          "x"
         ],
         [
           "Friday, January 22, 2027",

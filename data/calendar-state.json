@@ -10879,20 +10879,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "51b1b038b9e9@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2027-01-22",
-        "start": 960,
-        "end": null,
-        "title": "MS Softball vs Paradise Valley Christian Prep",
-        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM",
-        "location": "SCA",
-        "teamKey": "MS|softball|-|-|-"
-      },
-      "sequence": 1,
-      "modified": "2026-12-18T16:31:19.661Z"
-    },
     "60ca22709469@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11677,6 +11663,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "51b1b038b9e9@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2027-01-22",
+        "start": 960,
+        "end": null,
+        "title": "MS Softball vs Paradise Valley Christian Prep",
+        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 1,
+      "modified": "2026-12-18T16:31:19.661Z",
+      "removedAt": "2026-12-18T17:01:18.590Z"
+    },
     "2aabc062c51f@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11889,6 +11890,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "removed",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2026-12-18T17:01:18.590Z",
+      "before": {
+        "date": "2027-01-22",
+        "start": 960,
+        "end": null,
+        "title": "MS Softball vs Paradise Valley Christian Prep",
+        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM",
+        "location": "SCA",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "after": null
+    },
     {
       "kind": "updated",
       "teamKey": "HS|basketball|VARSITY|B|-",
