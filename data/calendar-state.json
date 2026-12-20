@@ -11904,29 +11904,6 @@
         "teamKey": "MS|softball|-|-|-"
       },
       "after": null
-    },
-    {
-      "kind": "updated",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-17T19:01:12.091Z",
-      "before": {
-        "date": "2026-12-18",
-        "start": 990,
-        "end": 1110,
-        "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      },
-      "after": {
-        "date": "2026-12-18",
-        "start": 660,
-        "end": 780,
-        "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11:00am-1:00pm",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      }
     }
   ]
 }
