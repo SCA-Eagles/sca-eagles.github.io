@@ -9395,6 +9395,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "df769f4584c2@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-23",
+        "start": 540,
+        "end": 660,
+        "title": "MS Football — Christmas Break Football 9-11am",
+        "description": "Master Schedule entry: Christmas Break Football 9-11am",
+        "location": "Field",
+        "teamKey": "MS|football|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-20T23:01:18.593Z"
+    },
     "3768581de6a7@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11890,6 +11904,21 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|football|-|-|-",
+      "detectedAt": "2026-12-20T23:01:18.593Z",
+      "before": null,
+      "after": {
+        "date": "2026-12-23",
+        "start": 540,
+        "end": 660,
+        "title": "MS Football — Christmas Break Football 9-11am",
+        "description": "Master Schedule entry: Christmas Break Football 9-11am",
+        "location": "Field",
+        "teamKey": "MS|football|-|-|-"
+      }
+    },
     {
       "kind": "removed",
       "teamKey": "MS|softball|-|-|-",
