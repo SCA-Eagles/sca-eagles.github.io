@@ -11947,21 +11947,6 @@
         "location": "Field",
         "teamKey": "MS|football|-|-|-"
       }
-    },
-    {
-      "kind": "removed",
-      "teamKey": "MS|softball|-|-|-",
-      "detectedAt": "2026-12-18T17:01:18.590Z",
-      "before": {
-        "date": "2027-01-22",
-        "start": 960,
-        "end": null,
-        "title": "MS Softball vs Paradise Valley Christian Prep",
-        "description": "MS Softball game\nHome game\nOpponent: Paradise Valley Christian Prep\nGame time: 4:00PM",
-        "location": "SCA",
-        "teamKey": "MS|softball|-|-|-"
-      },
-      "after": null
     }
   ]
 }
