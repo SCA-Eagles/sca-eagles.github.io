@@ -42,12 +42,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            git fetch origin "$GITHUB_REF_NAME"
+            if ! git fetch origin "$GITHUB_REF_NAME"; then
+              echo "git fetch origin $GITHUB_REF_NAME failed (attempt $attempt)."
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 5
+              continue
+            fi
             git reset --mixed "origin/$GITHUB_REF_NAME"
             git add data/
-            if git diff --cached --quiet; then
+            status=0
+            node scripts/data-changed.mjs || status=$?
+            if [ "$status" -eq 1 ]; then
               echo "No schedule-data changes to commit."
               break
+            fi
+            if [ "$status" -ne 0 ]; then
+              exit "$status"
             fi
             git commit -m "Update SCA schedule data"
             if git push origin "HEAD:$GITHUB_REF_NAME"; then
