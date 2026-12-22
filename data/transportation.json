@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation",
   "label": "Transportation Schedule",
-  "fetchedAt": "2026-12-22T22:01:18.529Z",
+  "fetchedAt": "2026-12-22T22:31:20.450Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2332,16 +2332,6 @@
         ],
         [
           "Tuesday, January 05, 2027",
-          "HS-Varsity Girls Soccer ",
-          "x",
-          "4:00pm",
-          "Scottsdale Prep",
-          "H",
-          "SCA",
-          "x"
-        ],
-        [
-          "Tuesday, January 05, 2027",
           "HS-JV Boys Basketball ",
           "x",
           "4:00pm ",
@@ -2408,7 +2398,7 @@
           "Valley Christian Meet",
           "A",
           "Kiwanis Park",
-          ""
+          "Bus 3"
         ],
         [
           "Wednesday, January 06, 2027",
@@ -2418,7 +2408,7 @@
           "Paradise Valley Christian Prep",
           "A",
           "Paradise Valley Christian Prep",
-          ""
+          "Bus 5"
         ],
         [
           "Thursday, January 07, 2027",
@@ -2443,12 +2433,12 @@
         [
           "Thursday, January 07, 2027",
           "HS-Varsity Girls Soccer ",
-          "2:15PM",
-          "4:00pm",
+          "X",
+          "6:30PM",
           "Cicero prep",
           "A",
-          "Scottsdale Prep",
-          ""
+          "Veritas Prep",
+          "Van K, Van D"
         ],
         [
           "Friday, January 08, 2027",
@@ -2468,7 +2458,7 @@
           "Gilbert Christian Val Vista",
           "A",
           "Gilbert Christian Agritopia",
-          ""
+          "Van K, Van D"
         ],
         [
           "Friday, January 08, 2027",
@@ -2495,10 +2485,10 @@
           "HS-Frosh Boys Basketball ",
           "x",
           "2:30pm",
-          "Northalnd Prep ",
+          "Northland Prep ",
           "A",
-          "Northaland Prep",
-          ""
+          "Northland Prep",
+          "X"
         ],
         [
           "Saturday, January 09, 2027",
@@ -2508,7 +2498,7 @@
           "Northland Prep ",
           "A",
           "Northland Prep",
-          ""
+          "X"
         ],
         [
           "Saturday, January 09, 2027",
@@ -2518,7 +2508,7 @@
           "Northland Prep ",
           "A",
           "Northland Prep",
-          ""
+          "X"
         ],
         [
           "Saturday, January 09, 2027",
@@ -2528,7 +2518,7 @@
           "Northland Prep",
           "A",
           "Northland Prep",
-          ""
+          "X"
         ],
         [
           "Monday, January 11, 2027",
@@ -2543,8 +2533,8 @@
         [
           "Monday, January 11, 2027",
           "HS-Varsity Girls Soccer ",
-          "2:15PM",
-          "4:00pm",
+          "X",
+          "5:00pm",
           "Rancho Solano Prep",
           "A",
           "Rancho Solano",
@@ -2574,7 +2564,7 @@
           "Monday, January 11, 2027",
           "HS-Varsity Boys Soccer ",
           "x",
-          "6:00pm",
+          "7:00pm",
           "Rancho Solano ",
           "A",
           "Rancho Solano ",

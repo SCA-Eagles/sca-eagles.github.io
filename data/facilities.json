@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2026-12-22T22:01:18.529Z",
+  "fetchedAt": "2026-12-22T22:31:20.450Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -1129,7 +1129,7 @@
         [
           "Tuesday, January 05, 2027",
           "vs. Scottsdale Prep\r\n6pm",
-          "vs. Scottsdale Prep\r\n4pm",
+          "",
           "x",
           "x",
           "",
@@ -1171,7 +1171,7 @@
         [
           "Thursday, January 07, 2027",
           "6:00pm-7:30pm",
-          "at Cicero Prep\r\n4pm",
+          "at Cicero Prep\r\n6:30pm",
           "vs. Christ Greenfield\r\n3:30pm",
           "3:00PM-4:30PM",
           "vs. Horizon Honors\r\n3:30pm",
@@ -1254,8 +1254,8 @@
         ],
         [
           "Monday, January 11, 2027",
-          "at Rancho\r\n6pm",
-          "at Rancho\r\n4pm",
+          "at Rancho\r\n7pm",
+          "at Rancho\r\n5pm",
           "vs. Valley \r\n3:30PM",
           "3:00PM-4:30PM",
           "",
@@ -2169,8 +2169,8 @@
           "MS GIRLS\r\nBASKETBALL\r\nJV",
           "5TH/6TH GRADE GIRLS BASKETBALL",
           "MS BOYS BASKETBALL VARSITY",
-          "MS BOYS BASKETBALL JV",
-          "MS BOYS BASKETBALL 6TH GRADE",
+          "MS BOYS BASKETBALL JV RED",
+          "MS BOYS BASKETBALL JV BLUE",
           "5TH GRADE BOYS\r\nBASKETBALL",
           "",
           ""
@@ -2997,8 +2997,8 @@
           "x",
           "x",
           "x",
-          "x",
-          "x",
+          "X",
+          "",
           "x",
           "Art Illuminate",
           "Wednesday, April 07, 2027"

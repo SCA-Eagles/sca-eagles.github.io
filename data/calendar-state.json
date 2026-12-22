@@ -9619,20 +9619,6 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "d82625ea11ff@sca-eagles.github.io": {
-      "active": true,
-      "value": {
-        "date": "2027-01-05",
-        "start": 960,
-        "end": null,
-        "title": "HS Girls Soccer — Varsity vs Scottsdale Prep",
-        "description": "HS Girls Soccer game\nVarsity team\nHome game\nOpponent: Scottsdale Prep\nGame time: 4:00pm\nMaster schedule: vs. Scottsdale Prep 4pm",
-        "location": "SCA",
-        "teamKey": "HS|soccer|-|G|-"
-      },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
-    },
     "c9c41777ac60@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9752,12 +9738,12 @@
         "start": 960,
         "end": null,
         "title": "MS Softball @ Paradise Valley Christian Prep",
-        "description": "MS Softball game\nAway game\nOpponent: Paradise Valley Christian Prep\nDismissal: 2:30PM\nGame time: 4:00PM\nMaster schedule: at PVCP 4pm",
+        "description": "MS Softball game\nAway game\nOpponent: Paradise Valley Christian Prep\nDismissal: 2:30PM\nTransportation: Bus 5\nGame time: 4:00PM\nMaster schedule: at PVCP 4pm",
         "location": "Paradise Valley Christian Prep",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-22T22:31:20.450Z"
     },
     "ab2c3b411a54@sca-eagles.github.io": {
       "active": true,
@@ -9819,15 +9805,15 @@
       "active": true,
       "value": {
         "date": "2027-01-07",
-        "start": 960,
+        "start": 1110,
         "end": null,
         "title": "HS Girls Soccer — Varsity @ Cicero prep",
-        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Cicero prep\nDismissal: 2:15PM\nGame time: 4:00pm\nMaster schedule: at Cicero Prep 4pm",
-        "location": "Scottsdale Prep",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Cicero prep\nTransportation: Van K, Van D\nGame time: 6:30PM\nMaster schedule: at Cicero Prep 6:30pm",
+        "location": "Veritas Prep",
         "teamKey": "HS|soccer|-|G|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-22T22:31:20.450Z"
     },
     "7ca057b50c8e@sca-eagles.github.io": {
       "active": true,
@@ -9934,26 +9920,26 @@
         "start": 1035,
         "end": null,
         "title": "MS Flag Football @ Gilbert Christian Val Vista",
-        "description": "MS Flag Football game\nAway game\nOpponent: Gilbert Christian Val Vista\nGame time: 5:15PM\nMaster schedule: vs. GC Val Vista at Agritopia 5:15pm",
+        "description": "MS Flag Football game\nAway game\nOpponent: Gilbert Christian Val Vista\nTransportation: Van K, Van D\nGame time: 5:15PM\nMaster schedule: vs. GC Val Vista at Agritopia 5:15pm",
         "location": "Gilbert Christian Agritopia",
         "teamKey": "MS|flag football|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-22T22:31:20.450Z"
     },
-    "00801fe521f6@sca-eagles.github.io": {
+    "c63e208ef251@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2027-01-09",
         "start": 870,
         "end": null,
-        "title": "HS Boys Frosh Basketball — Frosh @ Northalnd Prep",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Northalnd Prep\nGame time: 2:30pm\nMaster schedule: At Northland Prep 2:30pm",
-        "location": "Northaland Prep",
+        "title": "HS Boys Frosh Basketball — Frosh @ Northland Prep",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Northland Prep\nGame time: 2:30pm\nMaster schedule: At Northland Prep 2:30pm",
+        "location": "Northland Prep",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
       "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "modified": "2026-12-22T22:31:20.450Z"
     },
     "4fdc2a980c3f@sca-eagles.github.io": {
       "active": true,
@@ -10043,29 +10029,29 @@
       "active": true,
       "value": {
         "date": "2027-01-11",
-        "start": 1080,
+        "start": 1140,
         "end": null,
         "title": "HS Boys Soccer — Varsity @ Rancho Solano",
-        "description": "HS Boys Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano\nGame time: 6:00pm\nMaster schedule: at Rancho 6pm",
+        "description": "HS Boys Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano\nGame time: 7:00pm\nMaster schedule: at Rancho 7pm",
         "location": "Rancho Solano",
         "teamKey": "HS|soccer|-|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-22T22:31:20.450Z"
     },
     "7806f0567ce6@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2027-01-11",
-        "start": 960,
+        "start": 1020,
         "end": null,
         "title": "HS Girls Soccer — Varsity @ Rancho Solano Prep",
-        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano Prep\nDismissal: 2:15PM\nGame time: 4:00pm\nMaster schedule: at Rancho 4pm",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano Prep\nGame time: 5:00pm\nMaster schedule: at Rancho 5pm",
         "location": "Rancho Solano",
         "teamKey": "HS|soccer|-|G|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-22T22:31:20.450Z"
     },
     "97a0b7e8c8d3@sca-eagles.github.io": {
       "active": true,
@@ -11691,6 +11677,36 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "d82625ea11ff@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2027-01-05",
+        "start": 960,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity vs Scottsdale Prep",
+        "description": "HS Girls Soccer game\nVarsity team\nHome game\nOpponent: Scottsdale Prep\nGame time: 4:00pm\nMaster schedule: vs. Scottsdale Prep 4pm",
+        "location": "SCA",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-22T22:31:20.450Z"
+    },
+    "00801fe521f6@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2027-01-09",
+        "start": 870,
+        "end": null,
+        "title": "HS Boys Frosh Basketball — Frosh @ Northalnd Prep",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Northalnd Prep\nGame time: 2:30pm\nMaster schedule: At Northland Prep 2:30pm",
+        "location": "Northaland Prep",
+        "teamKey": "HS|basketball|FROSH|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-22T22:31:20.450Z"
+    },
     "51b1b038b9e9@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11918,6 +11934,120 @@
     }
   },
   "entries": [
+    {
+      "kind": "updated",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": {
+        "date": "2027-01-07",
+        "start": 960,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity @ Cicero prep",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Cicero prep\nDismissal: 2:15PM\nGame time: 4:00pm\nMaster schedule: at Cicero Prep 4pm",
+        "location": "Scottsdale Prep",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "after": {
+        "date": "2027-01-07",
+        "start": 1110,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity @ Cicero prep",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Cicero prep\nTransportation: Van K, Van D\nGame time: 6:30PM\nMaster schedule: at Cicero Prep 6:30pm",
+        "location": "Veritas Prep",
+        "teamKey": "HS|soccer|-|G|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|FROSH|B|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-09",
+        "start": 870,
+        "end": null,
+        "title": "HS Boys Frosh Basketball — Frosh @ Northland Prep",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Northland Prep\nGame time: 2:30pm\nMaster schedule: At Northland Prep 2:30pm",
+        "location": "Northland Prep",
+        "teamKey": "HS|basketball|FROSH|B|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|soccer|-|B|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": {
+        "date": "2027-01-11",
+        "start": 1080,
+        "end": null,
+        "title": "HS Boys Soccer — Varsity @ Rancho Solano",
+        "description": "HS Boys Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano\nGame time: 6:00pm\nMaster schedule: at Rancho 6pm",
+        "location": "Rancho Solano",
+        "teamKey": "HS|soccer|-|B|-"
+      },
+      "after": {
+        "date": "2027-01-11",
+        "start": 1140,
+        "end": null,
+        "title": "HS Boys Soccer — Varsity @ Rancho Solano",
+        "description": "HS Boys Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano\nGame time: 7:00pm\nMaster schedule: at Rancho 7pm",
+        "location": "Rancho Solano",
+        "teamKey": "HS|soccer|-|B|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": {
+        "date": "2027-01-11",
+        "start": 960,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity @ Rancho Solano Prep",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano Prep\nDismissal: 2:15PM\nGame time: 4:00pm\nMaster schedule: at Rancho 4pm",
+        "location": "Rancho Solano",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "after": {
+        "date": "2027-01-11",
+        "start": 1020,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity @ Rancho Solano Prep",
+        "description": "HS Girls Soccer game\nVarsity team\nAway game\nOpponent: Rancho Solano Prep\nGame time: 5:00pm\nMaster schedule: at Rancho 5pm",
+        "location": "Rancho Solano",
+        "teamKey": "HS|soccer|-|G|-"
+      }
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|soccer|-|G|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": {
+        "date": "2027-01-05",
+        "start": 960,
+        "end": null,
+        "title": "HS Girls Soccer — Varsity vs Scottsdale Prep",
+        "description": "HS Girls Soccer game\nVarsity team\nHome game\nOpponent: Scottsdale Prep\nGame time: 4:00pm\nMaster schedule: vs. Scottsdale Prep 4pm",
+        "location": "SCA",
+        "teamKey": "HS|soccer|-|G|-"
+      },
+      "after": null
+    },
+    {
+      "kind": "removed",
+      "teamKey": "HS|basketball|FROSH|B|-",
+      "detectedAt": "2026-12-22T22:31:20.450Z",
+      "before": {
+        "date": "2027-01-09",
+        "start": 870,
+        "end": null,
+        "title": "HS Boys Frosh Basketball — Frosh @ Northalnd Prep",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Northalnd Prep\nGame time: 2:30pm\nMaster schedule: At Northland Prep 2:30pm",
+        "location": "Northaland Prep",
+        "teamKey": "HS|basketball|FROSH|B|-"
+      },
+      "after": null
+    },
     {
       "kind": "added",
       "teamKey": "MS|softball|-|-|-",
