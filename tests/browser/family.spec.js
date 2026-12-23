@@ -1,11 +1,20 @@
 import {test,expect} from '@playwright/test';
 const date='2026-12-04';
+async function openTools(page){
+  if(!(await page.locator('#editFavorites').isVisible())) await page.locator('#toolsToggle').click();
+  await expect(page.locator('#toolsDrawer')).toBeVisible();
+}
+async function closeTools(page){
+  if(await page.locator('#toolsDrawer').isVisible()) await page.locator('#toolsClose').click();
+  await expect(page.locator('#toolsDrawer')).toBeHidden();
+}
 test('favorites, filters, links, games and offline reload work on desktop and mobile',async({page,context})=>{
   await page.addInitScript(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.lastShared=data.url;}});});
   await page.goto('/?view=games&date='+date);
   await expect(page.locator('#freshness')).toContainText('Updated');
   await expect(page.locator('#gamesView')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Upcoming games'})).toBeVisible();
+  await openTools(page);
   await page.locator('#editFavorites').click();
   const options=await page.locator('#favoritePicker option').evaluateAll(xs=>xs.slice(1).map(x=>x.value));
   expect(options.length).toBeGreaterThan(1);
@@ -13,10 +22,13 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await page.locator('#favoritePicker').selectOption(options[1]);await page.locator('#addFavorite').click();
   await expect(page.locator('#favoriteList .favorite-chip')).toHaveCount(2);
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','true');
+  await closeTools(page);
   await page.reload();
   await expect(page.locator('#freshness')).toContainText('Updated');
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','true');
+  await openTools(page);
   await page.locator('#shareSchedule').click();
+  await closeTools(page);
   const shared=await page.evaluate(()=>window.lastShared);
   expect(new URL(shared).searchParams.getAll('teams')).toEqual(options.slice(0,2));
   const other=await context.newPage();await other.goto(shared);
@@ -25,8 +37,11 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await other.close();
   await page.locator('#myTeamsToggle').click();
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','false');
+  await openTools(page);
+  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   await expect(page.locator('#changeList')).toContainText('No recorded changes for this selection in the last 72 hours');
+  await closeTools(page);
   await expect(page.locator('#gamesView')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.evaluate(()=>navigator.serviceWorker.ready);
@@ -64,6 +79,8 @@ test('recent changes hide entries older than 72 hours and events before today',a
   }));
   await page.reload();
   await expect(page.locator('#freshness')).toContainText('Updated');
+  await openTools(page);
+  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   const list=page.locator('#changeList');
   await expect(list).toContainText('Alpha practice window');
@@ -72,12 +89,14 @@ test('recent changes hide entries older than 72 hours and events before today',a
   await expect(list).not.toContainText('Old alpha change');
   await expect(list).not.toContainText('Yesterday soccer game');
   await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (3)');
+  await closeTools(page);
   if(!(await page.locator('#teamFilter').isVisible()))await page.locator('#filterToggle').click();
   await page.locator('#teamFilter').selectOption(teamA);
   await expect(list).toContainText('Alpha practice window');
   await expect(list).toContainText('Removed today item');
   await expect(list).not.toContainText('Beta soccer practice');
   await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (2)');
+  await openTools(page);
   await page.locator('#editFavorites').click();
   await page.locator('#favoritePicker').selectOption(teamB);
   await page.locator('#addFavorite').click();
@@ -109,6 +128,8 @@ test('recent changes hide description-only updates and keep time or location cha
   }));
   await page.reload();
   await expect(page.locator('#freshness')).toContainText('Updated');
+  await openTools(page);
+  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   await expect(page.locator('#recentChanges .timeline-intro').first()).toContainText('date, time, or location');
   const list=page.locator('#changeList');
