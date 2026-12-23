@@ -12062,21 +12062,6 @@
         "location": "Field",
         "teamKey": "MS|softball|-|-|-"
       }
-    },
-    {
-      "kind": "added",
-      "teamKey": "MS|football|-|-|-",
-      "detectedAt": "2026-12-20T23:01:18.593Z",
-      "before": null,
-      "after": {
-        "date": "2026-12-23",
-        "start": 540,
-        "end": 660,
-        "title": "MS Football — Christmas Break Football 9-11am",
-        "description": "Master Schedule entry: Christmas Break Football 9-11am",
-        "location": "Field",
-        "teamKey": "MS|football|-|-|-"
-      }
     }
   ]
 }
