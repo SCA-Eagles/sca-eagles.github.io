@@ -14,7 +14,10 @@ test('v2 chrome, search, pills, hero, facilities and game day sheet work',async(
   await ready(page);
   await expect(page.locator('#scheduleSearch')).toBeVisible();
   await expect(page.locator('#quickPills .quick-pill')).toHaveCount(6);
-  await expect(page.locator('#facilityStrip .facility-chip').first()).toBeVisible();
+  await expect(page.locator('#facilityStrip .facility-chip')).toHaveCount(3);
+  await expect(page.locator('#facilityStrip')).toContainText('Main Field');
+  await expect(page.locator('#facilityStrip')).toContainText('Baseball Field');
+  await expect(page.locator('#facilityStrip')).toContainText('Gym');
   await expect(page.locator('#heroCard')).toContainText(/LIVE NOW|Starts in|Tomorrow|Today|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|No upcoming/);
   await page.locator('#scheduleSearch').fill('basketball');
   await expect(page.locator('#clearSearch')).toBeVisible();
@@ -25,6 +28,10 @@ test('v2 chrome, search, pills, hero, facilities and game day sheet work',async(
   await page.locator('#heroCard').getByRole('button',{name:'Game Day Sheet'}).click();
   await expect(page.locator('#gameDaySheet')).toBeVisible();
   await expect(page.locator('#gameDayContent')).toContainText(/Apple Maps|Google Maps|Location not listed|Facility|Time/);
+  if (await page.locator('#gameDayContent').getByText('Home', {exact:true}).count()) {
+    await expect(page.locator('#gameDayContent')).toContainText('14400 N Tatum Blvd, Phoenix, AZ 85032');
+    await expect(page.locator('#gameDayContent')).not.toContainText('Address not listed');
+  }
   await page.locator('.close-game').click();
   await expect(page.locator('#gameDaySheet')).toBeHidden();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);

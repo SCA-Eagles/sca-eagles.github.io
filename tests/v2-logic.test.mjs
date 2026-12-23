@@ -4,7 +4,7 @@ import {
   SCA_HOME, phoenixNow, eventWindow, selectNextUp, countdownLabel, matchesSearch, matchesPill,
   applyQuickFilters, facilityLiveStatus, detectFamilyOverlaps, eventsOverlap, mapsQuery,
   appleMapsUrl, googleMapsUrl, mapsLinks, weatherForEvent, isOutdoorEvent, gameCardText,
-  isHomeEvent, resolvedTheme
+  isHomeEvent, resolvedTheme, sheetAddress
 } from '../dashboard/v2-logic.js';
 
 const today = '2026-12-23';
@@ -78,6 +78,11 @@ test('on-campus facility strip reports busy, next, and open from public events o
   const later = facilityLiveStatus(events, {today, nowMinutes: 1100});
   assert.equal(later.find(item => item.id === 'gym').state, 'open');
   assert.equal(later.find(item => item.id === 'field').state, 'open');
+  assert.deepEqual(later.map(item => item.name), ['Main Field', 'Baseball Field', 'Gym']);
+  assert.equal(later.find(item => item.id === 'baseball').state, 'open');
+  const emptyWeek = facilityLiveStatus([], {today, nowMinutes: 1100});
+  assert.deepEqual(emptyWeek.map(item => item.name), ['Main Field', 'Baseball Field', 'Gym']);
+  assert.equal(emptyWeek.every(item => item.state === 'open'), true);
 });
 
 test('family overlap detector flags same-day collisions for two starred teams', () => {
@@ -98,6 +103,9 @@ test('maps URLs use the verified SCA home address and never invent an away stree
   assert.equal(mapsQuery({home: false, venue: 'Heritage', address: '123 Official Ave, Phoenix, AZ'}), '123 Official Ave, Phoenix, AZ');
   assert.match(appleMapsUrl('Heritage'), /^https:\/\/maps\.apple\.com\/\?q=/);
   assert.match(googleMapsUrl('Heritage'), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
+  assert.equal(sheetAddress(homeGame()), SCA_HOME.address);
+  assert.equal(sheetAddress(homeGame(), 'Official Field House, Phoenix, AZ'), 'Official Field House, Phoenix, AZ');
+  assert.equal(sheetAddress(awayGame()), 'Address not listed');
   const home = mapsLinks(homeGame());
   assert.match(home.query, /14400 N Tatum Blvd/);
   const away = mapsLinks(awayGame());

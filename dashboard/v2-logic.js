@@ -78,6 +78,13 @@ export function venueLabel(event) {
   return 'SCA Field';
 }
 
+export function sheetAddress(event, verifiedAddress = '') {
+  const verified = String(verifiedAddress || '').trim();
+  if (verified) return verified;
+  if (event?.type === 'game' && isHomeEvent(event)) return SCA_HOME.address;
+  return 'Address not listed';
+}
+
 export function mapsQuery({home = false, venue = '', address = ''} = {}) {
   const verified = String(address || '').trim();
   if (verified) return verified;
@@ -230,7 +237,7 @@ export function facilityLiveStatus(events, {today = phoenixDate(), nowMinutes = 
       };
     }
     return {...facility, state: 'open', label: 'Open', event: null, detail: 'No remaining campus activity listed'};
-  }).filter(item => item.lane !== 'baseball' || todayEvents.some(e => laneFor(e) === 'baseball') || item.state !== 'open');
+  });
 }
 
 function venueKey(event) {

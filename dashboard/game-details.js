@@ -4,7 +4,7 @@ import {displayTeam,displayDetail} from './display.js';
 import {clock} from './logic.js';
 import {
   mapsLinks, venueLabel, isHomeEvent, isOutdoorEvent, weatherForEvent, gameCardText,
-  openMeteoUrl, readWeatherCache, writeWeatherCache, eventWindow, phoenixNow
+  openMeteoUrl, readWeatherCache, writeWeatherCache, eventWindow, phoenixNow, sheetAddress
 } from './v2-logic.js';
 
 let dataPromise;
@@ -100,7 +100,7 @@ export async function openGameDay(e,scheduleEvents){
  if(e.type==='game'){
   rows.push(['Home / Away',isHomeEvent(e)?'Home':'Away']);
   rows.push(['Location',match?.venue||listedVenue||'Location not listed']);
-  rows.push(['Address',verifiedAddress||'Address not listed']);
+  rows.push(['Address',sheetAddress(e, verifiedAddress)]);
  }else{
   rows.push(['Facility',listedVenue||'Location not listed']);
  }
