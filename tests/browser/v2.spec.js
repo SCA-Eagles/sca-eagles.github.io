@@ -3,15 +3,23 @@ import {test,expect} from '@playwright/test';
 async function ready(page){
   await page.goto('/');
   await expect(page.locator('#freshness')).toContainText('Updated');
-  await expect(page.locator('#heroCard')).toBeVisible();
+  await expect(page.locator('#facilityStrip .facility-chip')).toHaveCount(3);
 }
 
-test('v2 chrome, search, pills, hero, facilities and game day sheet work',async({page})=>{
+async function openGames(page){
+  if(await page.locator('.bottom-nav').isVisible()) await page.locator('.bottom-nav [data-view="games"]').click();
+  else await page.locator('#gamesTab').click();
+  await expect(page.locator('#gamesView')).toBeVisible();
+}
+
+test('v2 chrome, search, pills, facilities and event details work',async({page})=>{
   const errors=[];
   page.on('pageerror',err=>errors.push(String(err)));
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
   await page.setViewportSize(page.viewportSize()?.width===390?{width:390,height:844}:{width:1280,height:800});
   await ready(page);
+  await expect(page.locator('#heroCard')).toHaveCount(0);
+  await expect(page.getByText('Game Day Sheet')).toHaveCount(0);
   await expect(page.locator('#scheduleSearch')).toBeVisible();
   await expect(page.locator('#quickPills .quick-pill')).toHaveCount(6);
   await expect(page.locator('#facilityStrip .facility-chip')).toHaveCount(3);
@@ -21,16 +29,19 @@ test('v2 chrome, search, pills, hero, facilities and game day sheet work',async(
   await expect(page.locator('#facilityStrip')).toContainText('Main Field');
   await expect(page.locator('#facilityStrip')).toContainText('Baseball Field');
   await expect(page.locator('#facilityStrip')).toContainText('Gym');
-  await expect(page.locator('#heroCard')).toContainText(/LIVE NOW|Starts in|Tomorrow|Today|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|No upcoming/);
   await page.locator('#scheduleSearch').fill('basketball');
   await expect(page.locator('#clearSearch')).toBeVisible();
   await page.locator('[data-pill="games"]').click();
   await expect(page.locator('[data-pill="games"]')).toHaveAttribute('aria-pressed','true');
   await page.locator('#clearSearch').click();
   await page.locator('[data-pill="all"]').click();
-  await page.locator('#heroCard').getByRole('button',{name:'Game Day Sheet'}).click();
+  await openGames(page);
+  const eventCard=page.locator('#gamesView .game-clickable').first();
+  await expect(eventCard).toBeVisible();
+  await eventCard.click();
   await expect(page.locator('#gameDaySheet')).toBeVisible();
   await expect(page.locator('#gameDayContent')).toContainText(/Apple Maps|Google Maps|Location not listed|Facility|Time/);
+  await expect(page.locator('#gameDayContent').getByRole('button',{name:/Share/})).toHaveCount(2);
   if (await page.locator('#gameDayContent').getByText('Home', {exact:true}).count()) {
     await expect(page.locator('#gameDayContent')).toContainText('14400 N Tatum Blvd, Phoenix, AZ 85032');
     await expect(page.locator('#gameDayContent')).not.toContainText('Address not listed');
@@ -46,6 +57,7 @@ test('mobile bottom nav, tools drawer, dark mode and print sheet',async({page})=
   page.on('pageerror',err=>errors.push(String(err)));
   await page.setViewportSize({width:390,height:844});
   await ready(page);
+  await expect(page.locator('#heroCard')).toHaveCount(0);
   await expect(page.locator('.bottom-nav')).toBeVisible();
   await expect(page.locator('.toolbar .tabs')).toBeHidden();
   await page.locator('.bottom-nav [data-view="month"]').click();
@@ -69,6 +81,7 @@ test('mobile bottom nav, tools drawer, dark mode and print sheet',async({page})=
 test('desktop keeps horizontal tabs and family overlap banner can appear',async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await ready(page);
+  await expect(page.locator('#heroCard')).toHaveCount(0);
   await expect(page.locator('.toolbar .tabs')).toBeVisible();
   await expect(page.locator('.bottom-nav')).toBeHidden();
   await page.locator('#toolsToggle').click();
