@@ -22,13 +22,45 @@ test('v2 chrome, search, pills, facilities and event details work',async({page})
   await expect(page.getByText('Game Day Sheet')).toHaveCount(0);
   await expect(page.locator('#scheduleSearch')).toBeVisible();
   await expect(page.locator('#quickPills .quick-pill')).toHaveCount(6);
+  const pillBoxes=await page.locator('#quickPills .quick-pill').evaluateAll(nodes=>nodes.map(node=>{
+    const box=node.getBoundingClientRect();
+    return {top:box.top,label:node.textContent};
+  }));
+  expect(pillBoxes.map(item=>item.label)).toEqual(['All','Games Only','Home','Away','HS','MS']);
+  if((page.viewportSize()?.width||1280)<=768){
+    expect(Math.max(...pillBoxes.map(item=>item.top))-Math.min(...pillBoxes.map(item=>item.top))).toBeLessThan(2);
+    const pillStyle=await page.locator('#quickPills').evaluate(node=>{
+      const style=getComputedStyle(node);
+      return {wrap:style.flexWrap,overflowX:style.overflowX};
+    });
+    expect(pillStyle.wrap).toBe('nowrap');
+    expect(['auto','scroll']).toContain(pillStyle.overflowX);
+    const lastPill=await page.locator('#quickPills .quick-pill').nth(5).boundingBox();
+    expect(lastPill).toBeTruthy();
+    expect(lastPill.x+lastPill.width).toBeLessThanOrEqual((page.viewportSize()?.width||390)+1);
+  }
   await expect(page.locator('#facilityStrip .facility-chip')).toHaveCount(3);
   await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toBeVisible();
   await expect(page.locator('#facilityStrip .facility-chip').nth(1)).toBeVisible();
   await expect(page.locator('#facilityStrip .facility-chip').nth(2)).toBeVisible();
-  await expect(page.locator('#facilityStrip')).toContainText('Main Field');
-  await expect(page.locator('#facilityStrip')).toContainText('Baseball Field');
-  await expect(page.locator('#facilityStrip')).toContainText('Gym');
+  await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toContainText('Field');
+  await expect(page.locator('#facilityStrip .facility-chip').nth(1)).toContainText('Baseball');
+  await expect(page.locator('#facilityStrip .facility-chip').nth(2)).toContainText('Gym');
+  await expect(page.locator('#facilityStrip')).not.toContainText('No remaining campus activity listed');
+  await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toHaveAttribute('aria-label', /Main Field:/);
+  await expect(page.locator('#facilityStrip .facility-chip').nth(1)).toHaveAttribute('aria-label', /Baseball Field:/);
+  await expect(page.locator('#facilityStrip .facility-chip').nth(2)).toHaveAttribute('aria-label', /Gym:/);
+  await expect(page.locator('#facilityStrip .facility-dot')).toHaveCount(3);
+  const stripBox=await page.locator('#facilityStrip').boundingBox();
+  const firstBox=await page.locator('#facilityStrip .facility-chip').nth(0).boundingBox();
+  const lastBox=await page.locator('#facilityStrip .facility-chip').nth(2).boundingBox();
+  expect(stripBox && firstBox && lastBox).toBeTruthy();
+  expect(Math.abs(firstBox.y-lastBox.y)).toBeLessThan(2);
+  expect(lastBox.x+lastBox.width).toBeLessThanOrEqual(stripBox.x+stripBox.width+1);
+  await page.locator('#facilityStrip .facility-chip').nth(0).click();
+  await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toHaveAttribute('aria-pressed','true');
+  await page.locator('#facilityStrip .facility-chip').nth(0).click();
+  await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toHaveAttribute('aria-pressed','false');
   await page.locator('#scheduleSearch').fill('basketball');
   await expect(page.locator('#clearSearch')).toBeVisible();
   await page.locator('[data-pill="games"]').click();
@@ -41,6 +73,7 @@ test('v2 chrome, search, pills, facilities and event details work',async({page})
   await eventCard.click();
   await expect(page.locator('#gameDaySheet')).toBeVisible();
   await expect(page.locator('#gameDayContent')).toContainText(/Apple Maps|Google Maps|Location not listed|Facility|Time/);
+  await expect(page.locator('#gameDayContent')).not.toContainText('No unique official listing matched this game.');
   await expect(page.locator('#gameDayContent').getByRole('button',{name:/Share/})).toHaveCount(2);
   if (await page.locator('#gameDayContent').getByText('Home', {exact:true}).count()) {
     await expect(page.locator('#gameDayContent')).toContainText('14400 N Tatum Blvd, Phoenix, AZ 85032');
@@ -72,6 +105,7 @@ test('mobile bottom nav, tools drawer, dark mode and print sheet',async({page})=
   await page.locator('#themeToggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.emulateMedia({media:'print'});
+  await expect(page.locator('#facilityStrip')).toBeHidden();
   await expect(page.locator('#printSheet')).toBeVisible();
   await expect(page.locator('#printSheet')).toContainText('SCA Weekly Athletics Schedule');
   await expectPrintLightMode(page);
@@ -121,6 +155,52 @@ test('print media stays light even when Dark Mode or OS dark preference is activ
   await expect(page.locator('html')).toHaveAttribute('data-resolved-theme','dark');
   await expectPrintLightMode(page);
   await page.emulateMedia({media:'screen',colorScheme:'light'});
+});
+
+test('facility pills stay on one line and show open, upcoming, and busy states',async({page})=>{
+  const errors=[];
+  page.on('pageerror',err=>errors.push(String(err)));
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+  const mockedNow='2027-01-05T00:15:00.000Z';
+  await page.clock.install({time:new Date(mockedNow)});
+  await page.route(/\/(facilities|transportation|status|schedule-changes)\.json/,async route=>{
+    const response=await route.fetch();
+    const data=await response.json();
+    data.fetchedAt=mockedNow;
+    if(Array.isArray(data.schedules)) data.schedules.forEach(item=>{item.fetchedAt=mockedNow;});
+    await route.fulfill({response,json:data});
+  });
+  await page.setViewportSize({width:360,height:800});
+  await ready(page);
+  const chips=page.locator('#facilityStrip .facility-chip');
+  await expect(chips).toHaveCount(3);
+  await expect(chips.nth(0).locator('.facility-status')).toHaveText(/^(Open|Busy|\d{1,2}:\d{2}[ap]|TBD)$/);
+  await expect(chips.nth(1).locator('.facility-status')).toHaveText(/^(Open|Busy|\d{1,2}:\d{2}[ap]|TBD)$/);
+  await expect(chips.nth(2).locator('.facility-status')).toHaveText(/^(Open|Busy|\d{1,2}:\d{2}[ap]|TBD)$/);
+  const states=await chips.evaluateAll(nodes=>nodes.map(node=>({
+    lane:node.dataset.lane,
+    state:node.dataset.state,
+    status:node.querySelector('.facility-status')?.textContent||'',
+    label:node.getAttribute('aria-label')||'',
+    title:node.getAttribute('title')||''
+  })));
+  expect(states.map(item=>item.lane)).toEqual(['field','baseball','gym']);
+  expect(states.some(item=>item.state==='busy'&&item.status==='Busy'&&/Busy now/.test(item.label))).toBe(true);
+  expect(states.some(item=>item.state==='next'&&/^\d{1,2}:\d{2}[ap]$/.test(item.status)&&/Next at /.test(item.label))).toBe(true);
+  expect(states.some(item=>item.state==='open'&&item.status==='Open'&&/no remaining campus activity listed/.test(item.label))).toBe(true);
+  for(const item of states) expect(item.title).toBe(item.label);
+  const boxes=await chips.evaluateAll(nodes=>nodes.map(node=>{
+    const box=node.getBoundingClientRect();
+    return {top:box.top,right:box.right,left:box.left};
+  }));
+  expect(Math.max(...boxes.map(box=>box.top))-Math.min(...boxes.map(box=>box.top))).toBeLessThan(2);
+  expect(Math.max(...boxes.map(box=>box.right))).toBeLessThanOrEqual(360);
+  const lastFilter=await page.locator('#quickPills .quick-pill').nth(5).boundingBox();
+  expect(lastFilter).toBeTruthy();
+  expect(lastFilter.x+lastFilter.width).toBeLessThanOrEqual(360);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await expect(page.locator('#facilityStrip')).not.toContainText('No remaining campus activity listed');
+  expect(errors.filter(text=>!/game-locations|Failed to load resource|net::ERR/i.test(text))).toEqual([]);
 });
 
 test('desktop keeps horizontal tabs and family overlap banner can appear',async({page})=>{

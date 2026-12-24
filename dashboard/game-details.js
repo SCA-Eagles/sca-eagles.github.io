@@ -117,7 +117,7 @@ export async function openGameDay(e,scheduleEvents){
    if(match.opponent)content.prepend(node('p','vs '+match.opponent));
    for(const [label,url] of [[match.source==='AIA bracket'?'View AIA bracket':`View on ${match.source}`,match.sourceUrl],['Address source',match.addressSourceUrl]]){const href=officialLink(url);if(href){const a=node('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';content.append(a);}}
   }else{
-   content.append(node('p',!data||stale?'Official game details are temporarily unavailable.':'No unique official listing matched this game.'));
+   if(!data||stale)content.append(node('p','Official game details are temporarily unavailable.'));
    const a=node('a',/\bHS\b/i.test(e.team)?'Check AZPreps365':'Check QuickScores');a.href=/\bHS\b/i.test(e.team)?'https://azpreps365.com/schools/scottsdalechristian':'https://www.quickscores.com/ccsl';a.target='_blank';a.rel='noopener noreferrer';content.append(a);
   }
  }

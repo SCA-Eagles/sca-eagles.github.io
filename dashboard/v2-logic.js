@@ -15,9 +15,9 @@ export const WEATHER_CACHE_KEY = 'sca-open-meteo-cache-v1';
 export const WEATHER_CACHE_MS = 30 * 60 * 1000;
 export const QUICK_PILLS = ['all', 'games', 'home', 'away', 'HS', 'MS'];
 export const CAMPUS_FACILITIES = [
-  {id: 'field', name: 'Main Field', lane: 'field'},
-  {id: 'baseball', name: 'Baseball Field', lane: 'baseball'},
-  {id: 'gym', name: 'Gym', lane: 'gym'}
+  {id: 'field', name: 'Main Field', shortName: 'Field', lane: 'field'},
+  {id: 'baseball', name: 'Baseball Field', shortName: 'Baseball', lane: 'baseball'},
+  {id: 'gym', name: 'Gym', shortName: 'Gym', lane: 'gym'}
 ];
 const INDOOR = /volleyball|basketball|wrestling|cheer|gymnastics/i;
 const OUTDOOR = /flag\s*football|football|soccer|baseball|softball|golf|swim|cross\s*country|tennis|track/i;
@@ -202,6 +202,41 @@ export function facilityLiveStatus(events, {today = phoenixDate(), nowMinutes = 
     }
     return {...facility, state: 'open', label: 'Open', event: null, detail: 'No remaining campus activity listed'};
   });
+}
+
+export function compactClock(minutes) {
+  if (minutes == null || !Number.isFinite(minutes)) return '';
+  const hour = Math.floor(minutes / 60);
+  const minute = minutes % 60;
+  return `${(hour % 12) || 12}:${String(minute).padStart(2, '0')}${hour >= 12 ? 'p' : 'a'}`;
+}
+
+export function spokenClock(minutes) {
+  if (minutes == null || !Number.isFinite(minutes)) return 'Time TBD';
+  const hour = Math.floor(minutes / 60);
+  const minute = minutes % 60;
+  return `${(hour % 12) || 12}:${String(minute).padStart(2, '0')} ${hour >= 12 ? 'PM' : 'AM'}`;
+}
+
+export function facilityPillStatus(item) {
+  if (item?.state === 'busy') return 'Busy';
+  if (item?.state === 'next') {
+    const start = item.event ? eventWindow(item.event).start : null;
+    return start == null ? 'TBD' : compactClock(start);
+  }
+  return 'Open';
+}
+
+export function facilityAriaLabel(item) {
+  const name = item?.name || 'Facility';
+  if (item?.state === 'busy') return `${name}: Busy now — ${item.detail}`;
+  if (item?.state === 'next') {
+    const start = item.event ? eventWindow(item.event).start : null;
+    const team = item.event ? displayTeam(item.event.team) : '';
+    const extra = team ? ` — ${team}` : item.detail ? ` — ${item.detail}` : '';
+    return `${name}: Next at ${spokenClock(start)}${extra}`;
+  }
+  return `${name}: Open — no remaining campus activity listed`;
 }
 
 function venueKey(event) {
