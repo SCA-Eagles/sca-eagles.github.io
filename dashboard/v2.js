@@ -235,7 +235,6 @@ export function initV2({onFilterChange, onPrint} = {}) {
     if (panel) panel.hidden = false;
     $('editFavorites')?.setAttribute('aria-expanded', 'true');
   });
-  $('toolsShare')?.addEventListener('click', () => $('shareSchedule')?.click());
   $('toolsCalendar')?.addEventListener('click', () => {
     const panel = $('calendarSubscribe');
     if (panel) {

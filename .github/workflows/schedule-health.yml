@@ -2,7 +2,12 @@ name: Monitor published schedule freshness
 on:
   workflow_dispatch:
   schedule:
+    # Backup hourly check. GitHub's daily refresh cron is only a fallback;
+    # the live pipeline is dispatched about every 30 minutes.
     - cron: '17 * * * *'
+  workflow_run:
+    workflows: ['Refresh SCA schedules']
+    types: [completed]
 permissions:
   contents: read
   actions: read

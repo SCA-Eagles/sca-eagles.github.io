@@ -89,8 +89,9 @@ for(const [key,source] of Object.entries(sources)){
     await fs.writeFile(path.join(siteDir,`${key}.json`),JSON.stringify({ok:false,source:key,fetchedAt,error:safeMessage}));
   }
 }
-await fs.writeFile(path.join(siteDir,'status.json'),JSON.stringify({fetchedAt,schedules:statuses},null,2));
-await fs.writeFile(path.join(dataDir,'status.json'),JSON.stringify({fetchedAt,schedules:statuses},null,2));
+const lastCheckedAt=fetchedAt;
+await fs.writeFile(path.join(siteDir,'status.json'),JSON.stringify({fetchedAt,lastCheckedAt,schedules:statuses},null,2));
+await fs.writeFile(path.join(dataDir,'status.json'),JSON.stringify({fetchedAt,lastCheckedAt,schedules:statuses},null,2));
 await fs.writeFile(path.join(siteDir,'.nojekyll'),'');
 if(statuses.some(s=>!s.ok))throw new Error('One or more athletic workbooks could not be refreshed');
 const fac=JSON.parse(await fs.readFile(path.join(dataDir,'facilities.json'),'utf8'));
