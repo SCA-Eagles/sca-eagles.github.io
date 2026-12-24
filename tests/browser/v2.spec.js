@@ -15,6 +15,9 @@ test('v2 chrome, search, pills, hero, facilities and game day sheet work',async(
   await expect(page.locator('#scheduleSearch')).toBeVisible();
   await expect(page.locator('#quickPills .quick-pill')).toHaveCount(6);
   await expect(page.locator('#facilityStrip .facility-chip')).toHaveCount(3);
+  await expect(page.locator('#facilityStrip .facility-chip').nth(0)).toBeVisible();
+  await expect(page.locator('#facilityStrip .facility-chip').nth(1)).toBeVisible();
+  await expect(page.locator('#facilityStrip .facility-chip').nth(2)).toBeVisible();
   await expect(page.locator('#facilityStrip')).toContainText('Main Field');
   await expect(page.locator('#facilityStrip')).toContainText('Baseball Field');
   await expect(page.locator('#facilityStrip')).toContainText('Gym');
