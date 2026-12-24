@@ -170,42 +170,6 @@ export function isLiveEvent(event, {today, nowMinutes} = {}) {
   return window.start <= nowMinutes;
 }
 
-export function selectNextUp(events, {today = phoenixDate(), nowMinutes = phoenixNow().minutes} = {}) {
-  const list = sortByWhen((events || []).filter(e => e && e.type !== 'note' && !e.syntheticSafety));
-  const live = list.filter(e => isLiveEvent(e, {today, nowMinutes}));
-  if (live.length) return {event: live[0], status: 'live'};
-  const laterToday = list.find(e => e.date === today && (eventWindow(e).start == null || eventWindow(e).start > nowMinutes));
-  if (laterToday) return {event: laterToday, status: 'next'};
-  const upcoming = list.find(e => e.date > today);
-  if (upcoming) return {event: upcoming, status: 'upcoming'};
-  return {event: null, status: 'none'};
-}
-
-export function countdownLabel(event, {today = phoenixDate(), nowMinutes = phoenixNow().minutes, status} = {}) {
-  if (!event) return 'No upcoming events';
-  const window = eventWindow(event);
-  const timeText = window.start == null ? 'Time TBD' : clock(window.start).replace(':00', '');
-  if (status === 'live' || isLiveEvent(event, {today, nowMinutes})) return 'LIVE NOW';
-  if (event.date === today && window.start != null) {
-    const delta = window.start - nowMinutes;
-    if (delta <= 0) return 'LIVE NOW';
-    if (delta < 60) return `Starts in ${delta}m`;
-    const hours = Math.floor(delta / 60), mins = delta % 60;
-    return mins ? `Starts in ${hours}h ${mins}m` : `Starts in ${hours}h`;
-  }
-  if (event.date === today) return 'Today · Time TBD';
-  const tomorrow = nextIso(today);
-  if (event.date === tomorrow) return `Tomorrow at ${timeText}`;
-  const weekday = new Date(`${event.date}T12:00:00`).toLocaleDateString('en-US', {weekday: 'long'});
-  return `${weekday} at ${timeText}`;
-}
-
-function nextIso(iso) {
-  const d = new Date(`${iso}T12:00:00`);
-  d.setDate(d.getDate() + 1);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
 export function facilityLiveStatus(events, {today = phoenixDate(), nowMinutes = phoenixNow().minutes} = {}) {
   const todayEvents = (events || []).filter(e => e.date === today && e.type !== 'note' && !e.syntheticSafety && laneFor(e) !== 'away');
   return CAMPUS_FACILITIES.map(facility => {

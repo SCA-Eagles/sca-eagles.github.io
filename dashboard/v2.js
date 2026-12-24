@@ -3,11 +3,10 @@ import {clock, niceDate, weekDays} from './logic.js';
 import {laneFor} from './lanes.js';
 import {phoenixDate} from './schedule-preferences.js';
 import {
-  QUICK_PILLS, applyQuickFilters, selectNextUp, countdownLabel, facilityLiveStatus,
-  detectFamilyOverlaps, overlapForEvent, mapsLinks, venueLabel, eventWindow, isHomeEvent,
+  QUICK_PILLS, applyQuickFilters, facilityLiveStatus,
+  detectFamilyOverlaps, overlapForEvent, venueLabel, eventWindow,
   readTheme, saveTheme, resolvedTheme, phoenixNow
 } from './v2-logic.js';
-import {openGameDay} from './game-details.js?v=20261127-schedule-fixes';
 
 const $ = id => document.getElementById(id);
 const PILL_LABELS = {all:'All', games:'Games Only', home:'Home', away:'Away', HS:'HS', MS:'MS'};
@@ -65,42 +64,6 @@ function timeText(event) {
   if (window.start == null) return 'TBD';
   if (!window.point && window.end != null) return `${clock(window.start).replace(':00','')}–${clock(window.end).replace(':00','')}`;
   return clock(window.start).replace(':00','');
-}
-
-function renderHero(events, favorites, myTeams) {
-  const card = $('heroCard');
-  if (!card) return;
-  const pool = myTeams && favorites.length ? events.filter(e => favorites.includes(e.teamId)) : events;
-  const now = phoenixNow();
-  const pick = selectNextUp(pool, {today: phoenixDate(), nowMinutes: now.minutes});
-  card.replaceChildren();
-  if (!pick.event) {
-    card.append(el('div', 'hero-kicker', ''), el('h2', '', 'No upcoming SCA events in this selection'), el('p', 'hero-detail', 'Try another day, team, or search.'));
-    return;
-  }
-  const event = pick.event;
-  const kicker = el('div', 'hero-kicker');
-  const status = el('span', `hero-status${pick.status === 'live' ? ' live' : ''}`, countdownLabel(event, {today: phoenixDate(), nowMinutes: now.minutes, status: pick.status}));
-  const side = el('span', 'hero-side', event.type === 'game' ? (isHomeEvent(event) ? 'Home' : 'Away') : (event.type === 'practice' ? 'Practice' : 'Event'));
-  kicker.append(status, side);
-  card.append(kicker, el('h2', '', displayTeam(event.team)));
-  const detail = displayDetail(event);
-  if (detail) card.append(el('p', 'hero-detail', detail));
-  card.append(el('p', 'hero-venue', `${timeText(event)} · ${venueLabel(event) || 'Location not listed'}`));
-  const actions = el('div', 'hero-actions');
-  const maps = mapsLinks(event);
-  if (maps.apple) {
-    const dir = el('a', 'hero-btn', 'Directions');
-    dir.href = maps.apple;
-    dir.target = '_blank';
-    dir.rel = 'noopener noreferrer';
-    actions.append(dir);
-  }
-  const open = el('button', 'hero-btn secondary', 'Game Day Sheet');
-  open.type = 'button';
-  open.onclick = () => openGameDay(event, lastContext?.scheduleEvents || pool);
-  actions.append(open);
-  card.append(actions);
 }
 
 function renderFacilities(events) {
@@ -191,7 +154,6 @@ function fillPrintSheet(context) {
 export function renderV2(context) {
   lastContext = context;
   applyTheme();
-  renderHero(context.heroEvents || context.visibleEvents, context.favorites, context.myTeams);
   renderFacilities(context.campusEvents || context.visibleEvents);
   const overlaps = renderOverlap(context.overlapEvents || context.visibleEvents, context.favorites) || [];
   fillPrintSheet(context);

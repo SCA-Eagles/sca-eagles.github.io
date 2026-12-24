@@ -394,12 +394,11 @@ function render(){
   if(mode==='timeline')renderTimeline(events);
   if(mode==='games')renderGames(events);
   const campusEvents=model.events.filter(e=>e.date===todayIso()&&!isHiddenNote(e));
-  const heroEvents=familyEvents.filter(e=>v2Visible(e)&&!isHiddenNote(e)&&!e.syntheticSafety);
   const overlapEvents=familyEvents.filter(e=>!isHiddenNote(e)&&!e.syntheticSafety);
   const {pill,query}=getV2Filters();
   const filterLabel=[myTeams?'My Teams':null,filter!=='all'?filter:null,teamFilter!=='all'?'Selected team':null,pill!=='all'?pill:null,query?`Search: ${query}`:null].filter(Boolean).join(' · ')||'All SCA';
   renderV2({
-    mode,monday,visibleEvents:events,heroEvents,campusEvents,overlapEvents,
+    mode,monday,visibleEvents:events,campusEvents,overlapEvents,
     favorites:activeFavorites(),myTeams,scheduleEvents:mode==='games'?upcoming:model.events,
     filterLabel,onFilterChange:()=>render()
   });

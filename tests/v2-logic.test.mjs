@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  SCA_HOME, phoenixNow, eventWindow, selectNextUp, countdownLabel, matchesSearch, matchesPill,
+  SCA_HOME, phoenixNow, eventWindow, matchesSearch, matchesPill,
   applyQuickFilters, facilityLiveStatus, detectFamilyOverlaps, eventsOverlap, mapsQuery,
   appleMapsUrl, googleMapsUrl, mapsLinks, weatherForEvent, isOutdoorEvent, gameCardText,
   isHomeEvent, resolvedTheme, sheetAddress
@@ -33,20 +33,6 @@ test('Phoenix clock stays on Arizona time after UTC midnight', () => {
 test('event windows keep stated ranges and never invent an end from a start-only game', () => {
   assert.deepEqual(eventWindow(practice()), {start: 915, end: 1005, point: false});
   assert.deepEqual(eventWindow(homeGame()), {start: 960, end: null, point: true});
-});
-
-test('next-up prefers a live ranged practice, then the next start, then tomorrow', () => {
-  const live = selectNextUp([practice(), homeGame({start: 1080})], {today, nowMinutes: 930});
-  assert.equal(live.status, 'live');
-  assert.equal(live.event.team, 'HS Boys Basketball');
-  const next = selectNextUp([practice(), homeGame({start: 1080})], {today, nowMinutes: 800});
-  assert.equal(next.status, 'next');
-  assert.equal(next.event.team, 'HS Boys Basketball');
-  const later = selectNextUp([homeGame({date: '2026-12-24', start: 960})], {today, nowMinutes: 1200});
-  assert.equal(later.status, 'upcoming');
-  assert.equal(countdownLabel(later.event, {today, nowMinutes: 1200, status: later.status}), 'Tomorrow at 4pm');
-  assert.equal(countdownLabel(practice(), {today, nowMinutes: 930, status: 'live'}), 'LIVE NOW');
-  assert.equal(countdownLabel(homeGame({start: 1005}), {today, nowMinutes: 960, status: 'next'}), 'Starts in 45m');
 });
 
 test('search and quick pills compose without dropping unrelated matches incorrectly', () => {
