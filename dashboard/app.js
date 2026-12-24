@@ -4,6 +4,7 @@ import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,a
 import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js?v=20261127-named-tournament';
 import {laneFor} from './lanes.js';
 import {phoenixDate,readPreferences,savePreferences,linkState,scheduleLink,visibleFor,shareLink,gameKey,readSnapshot,saveSnapshot,validSnapshot,VIEWS,TEAM_LIMIT} from './schedule-preferences.js';
+import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js';
 
 const $ = id => document.getElementById(id);
 const todayIso=phoenixDate;
@@ -20,6 +21,7 @@ let monthFocus=monthStart(selected),monthModel={events:[]};
 let teamFilter=initial.team,teamChoices=[],lastTeamOptions='';
 let lastFetched='';
 let loading=false;
+let familyEvents=[];
 function el(tag,classes,text){const n=document.createElement(tag);if(classes)n.className=classes;if(text!==undefined)n.textContent=String(text);return n;}
 function formatWeek(){
   if(mode==='month')return monthTitle(monthFocus);
@@ -28,6 +30,7 @@ function formatWeek(){
 }
 function activeFavorites(){return shared.length?shared:favorites;}
 function visible(e){return visibleFor(e,filter,teamFilter,myTeams,activeFavorites(),filtered);}
+function v2Visible(e){return visible(e)&&applyV2EventFilters([e]).length===1;}
 function persist(){savePreferences(storage,{favorites,myTeams:myTeams&&!shared.length,school:filter,team:teamFilter});}
 function syncUrl(){try{history.replaceState(null,'',scheduleLink(location.href,{mode,date:followToday?null:selected,school:filter,team:teamFilter,teams:myTeams?shared:[],my:myTeams&&!shared.length}));}catch{}}
 function chosenLink(){return scheduleLink(location.href,{mode,date:selected,school:filter,team:teamFilter,teams:myTeams?activeFavorites():[]});}
@@ -60,9 +63,12 @@ function rebuild(){
   model=processSchedules(fac,tran,monday);model.events=tagEvents(model.events,catalog);
   monthModel=buildMonthModel(fac,tran,monthFocus,catalog);
   upcoming=[];
+  familyEvents=[];
   const end=dayOffset(selected,13);
   for(let week=mondayOf(selected);week<=end;week=dayOffset(week,7)){
-    upcoming.push(...tagEvents(processSchedules(fac,tran,week).events,catalog).filter(e=>e.date>=selected&&e.date<=end&&e.type==='game'));
+    const weekEvents=tagEvents(processSchedules(fac,tran,week).events,catalog).filter(e=>e.date>=selected&&e.date<=end);
+    familyEvents.push(...weekEvents);
+    upcoming.push(...weekEvents.filter(e=>e.type==='game'));
   }
   teamChoices=availableTeams(catalog,monthFocus,monthModel.events);
   if(mode==='games'){
@@ -368,7 +374,7 @@ function render(){
   renderFavorites();renderChanges();
   $('weekLabel').textContent=formatWeek();
   syncTeamDropdown();syncFilterToggle();
-  const candidateEvents=(mode==='games'?upcoming:mode==='month'?monthModel.events.filter(e=>e.date.slice(0,7)===monthFocus.slice(0,7)):model.events).filter(e=>visible(e)&&!isHiddenNote(e));
+  const candidateEvents=(mode==='games'?upcoming:mode==='month'?monthModel.events.filter(e=>e.date.slice(0,7)===monthFocus.slice(0,7)):model.events).filter(e=>v2Visible(e)&&!isHiddenNote(e));
   const activeTeamPlaces=new Set(candidateEvents.filter(e=>!e.syntheticSafety).map(e=>e.date+'|'+e.location));
   const events=candidateEvents.filter(e=>!e.syntheticSafety||activeTeamPlaces.has(e.date+'|'+e.location));
   $('todayBtn').textContent=mode==='games'?'Next 14 days':mode==='month'?'This month':'This week';
@@ -387,6 +393,16 @@ function render(){
   if(mode==='month')renderMonth(events);
   if(mode==='timeline')renderTimeline(events);
   if(mode==='games')renderGames(events);
+  const campusEvents=model.events.filter(e=>e.date===todayIso()&&!isHiddenNote(e));
+  const heroEvents=familyEvents.filter(e=>v2Visible(e)&&!isHiddenNote(e)&&!e.syntheticSafety);
+  const overlapEvents=familyEvents.filter(e=>!isHiddenNote(e)&&!e.syntheticSafety);
+  const {pill,query}=getV2Filters();
+  const filterLabel=[myTeams?'My Teams':null,filter!=='all'?filter:null,teamFilter!=='all'?'Selected team':null,pill!=='all'?pill:null,query?`Search: ${query}`:null].filter(Boolean).join(' · ')||'All SCA';
+  renderV2({
+    mode,monday,visibleEvents:events,heroEvents,campusEvents,overlapEvents,
+    favorites:activeFavorites(),myTeams,scheduleEvents:mode==='games'?upcoming:model.events,
+    filterLabel,onFilterChange:()=>render()
+  });
   if(snapshot&&pendingGame&&!loading){const matches=model.events.filter(e=>e.type==='game'&&gameKey(e)===pendingGame);pendingGame='';if(matches.length===1)showGame(matches[0],model.events);else $('shareFeedback').textContent='The shared game no longer matches the published schedule. Showing its date instead.';}
   if(!pendingGame)syncUrl();
 }
@@ -430,7 +446,7 @@ $('teamFilter').onchange=e=>{teamFilter=e.target.value;myTeams=false;shared=[];p
 $('myTeamsToggle').onclick=()=>{
   if(myTeams){myTeams=false;shared=[];}
   else if(favorites.length){myTeams=true;shared=[];filter='all';teamFilter='all';$('filter').value='all';}
-  else{$('favoritesPanel').hidden=false;$('editFavorites').setAttribute('aria-expanded','true');}
+  else{$('toolsDrawer').hidden=false;$('toolsBackdrop').hidden=false;$('toolsToggle')?.setAttribute('aria-expanded','true');$('favoritesPanel').hidden=false;$('editFavorites').setAttribute('aria-expanded','true');}
   persist();render();
 };
 $('editFavorites').onclick=()=>{$('favoritesPanel').hidden=!$('favoritesPanel').hidden;$('editFavorites').setAttribute('aria-expanded',String(!$('favoritesPanel').hidden));};
@@ -439,6 +455,8 @@ $('addFavorite').onclick=()=>{
   favorites=[...favorites,key];shared=[];myTeams=true;filter='all';teamFilter='all';$('filter').value='all';persist();render();
 };
 $('shareSchedule').onclick=async()=>{$('shareFeedback').textContent=await shareLink(chosenLink(),'SCA Athletics schedule');};
+$('printWeekTop')?.addEventListener('click',()=>$('printWeek')?.click());
+initV2({onFilterChange:()=>render()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 if($('filterToggle'))$('filterToggle').onclick=()=>{
