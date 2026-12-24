@@ -74,8 +74,53 @@ test('mobile bottom nav, tools drawer, dark mode and print sheet',async({page})=
   await page.emulateMedia({media:'print'});
   await expect(page.locator('#printSheet')).toBeVisible();
   await expect(page.locator('#printSheet')).toContainText('SCA Weekly Athletics Schedule');
+  await expectPrintLightMode(page);
   await page.emulateMedia({media:'screen'});
   expect(errors).toEqual([]);
+});
+
+async function expectPrintLightMode(page){
+  const colors=await page.evaluate(()=>{
+    const read=el=>{
+      const style=getComputedStyle(el);
+      return {background:style.backgroundColor,color:style.color};
+    };
+    return {
+      html:read(document.documentElement),
+      body:read(document.body),
+      app:read(document.querySelector('.app')),
+      sheet:read(document.querySelector('#printSheet')),
+      heading:read(document.querySelector('#printSheet h1')),
+      cell:read(document.querySelector('#printSheet td')||document.querySelector('#printSheet th'))
+    };
+  });
+  const white='rgb(255, 255, 255)';
+  const darkText=new Set(['rgb(11, 31, 58)','rgb(17, 17, 17)']);
+  for(const part of [colors.html,colors.body,colors.app,colors.sheet]){
+    expect(part.background).toBe(white);
+  }
+  for(const part of [colors.html,colors.body,colors.app,colors.sheet,colors.heading,colors.cell]){
+    expect(darkText.has(part.color)).toBe(true);
+  }
+}
+
+test('print media stays light even when Dark Mode or OS dark preference is active',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await ready(page);
+  await page.locator('#themeToggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.emulateMedia({media:'print',colorScheme:'dark'});
+  await expect(page.locator('#printSheet')).toBeVisible();
+  await expectPrintLightMode(page);
+  await page.emulateMedia({media:'screen',colorScheme:'dark'});
+  await page.locator('#themeToggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.locator('#themeToggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','auto');
+  await page.emulateMedia({media:'print',colorScheme:'dark'});
+  await expect(page.locator('html')).toHaveAttribute('data-resolved-theme','dark');
+  await expectPrintLightMode(page);
+  await page.emulateMedia({media:'screen',colorScheme:'light'});
 });
 
 test('desktop keeps horizontal tabs and family overlap banner can appear',async({page})=>{

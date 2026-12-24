@@ -144,15 +144,41 @@ html[data-resolved-theme="dark"] .subscribe-label,html[data-resolved-theme="dark
   .bottom-nav{display:none}
 }
 @media print{
-  body{background:#fff;color:#000;padding:0}
+  html,
+  html[data-theme="dark"],
+  html[data-theme="light"],
+  html[data-theme="auto"],
+  html[data-resolved-theme="dark"],
+  html[data-resolved-theme="light"],
+  html:not([data-theme]){
+    color-scheme:light!important;
+    --navy:#0B1F3A;
+    --navy2:#102A4C;
+    --ink:#0b1f3a;
+    --muted:#334155;
+    --line:#c5d0dc;
+    --paper:#ffffff;
+    --white:#ffffff;
+    --card:#ffffff;
+    --shadow:none;
+    background:#ffffff!important;
+    color:#0b1f3a!important;
+  }
+  body,.app,main,.print-sheet{
+    background:#ffffff!important;
+    color:#0b1f3a!important;
+    box-shadow:none!important;
+    padding-bottom:0;
+  }
+  body{padding:0}
   .header,.navigation,.toolbar,.v2-tools-row,.v2-search-wrap,.facility-strip,.overlap-banner,
   .family-actions,.recent-changes,.sca-actions,.calendar-subscribe,.bottom-nav,.tools-drawer,.tools-backdrop,
   .heading,.notice,footer,.lane-jump,.game-dialog{display:none!important}
   .print-sheet{display:block!important;padding:12px}
-  .print-sheet h1{font-size:22px;margin:0 0 4px}
-  .print-sheet p{margin:0 0 12px}
-  .print-sheet table{width:100%;border-collapse:collapse;font-size:12px}
-  .print-sheet th,.print-sheet td{border:1px solid #222;padding:6px;text-align:left;vertical-align:top}
-  .print-sheet th{background:#eee}
+  .print-sheet h1{font-size:22px;margin:0 0 4px;color:#0b1f3a!important}
+  .print-sheet p{margin:0 0 12px;color:#111111!important}
+  .print-sheet table{width:100%;border-collapse:collapse;font-size:12px;background:#ffffff!important;color:#111111!important}
+  .print-sheet th,.print-sheet td{border:1px solid #c5d0dc!important;padding:6px;text-align:left;vertical-align:top;color:#111111!important;background:#ffffff!important}
+  .print-sheet th{background:#f4f7fb!important;color:#0b1f3a!important}
   #overviewView,#monthView,#timelineView,#gamesView{display:none!important}
 }
