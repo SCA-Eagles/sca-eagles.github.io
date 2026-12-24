@@ -4,7 +4,7 @@ import {
   SCA_HOME, phoenixNow, eventWindow, matchesSearch, matchesPill,
   applyQuickFilters, facilityLiveStatus, detectFamilyOverlaps, eventsOverlap, mapsQuery,
   appleMapsUrl, googleMapsUrl, mapsLinks, weatherForEvent, isOutdoorEvent, gameCardText,
-  isHomeEvent, resolvedTheme, sheetAddress
+  isHomeEvent, resolvedTheme, sheetAddress, compactClock, facilityPillStatus, facilityAriaLabel
 } from '../dashboard/v2-logic.js';
 
 const today = '2026-12-23';
@@ -69,6 +69,29 @@ test('on-campus facility strip reports busy, next, and open from public events o
   const emptyWeek = facilityLiveStatus([], {today, nowMinutes: 1100});
   assert.deepEqual(emptyWeek.map(item => item.name), ['Main Field', 'Baseball Field', 'Gym']);
   assert.equal(emptyWeek.every(item => item.state === 'open'), true);
+});
+
+test('facility pills use compact Open, upcoming time, and Busy labels', () => {
+  assert.equal(compactClock(960), '4:00p');
+  assert.equal(compactClock(570), '9:30a');
+  const events = [
+    practice({start: 900, ranges: [{start: 900, end: 1020}]}),
+    practice({team: 'MS Boys Soccer', group: 'MS', location: 'Field', start: 960, ranges: [{start: 960, end: 1080}], teamId: 'MS|soccer|-|B|-'}),
+    practice({team: 'MS Varsity Baseball', group: 'MS', location: 'Field', fieldArea: 'baseball', start: 930, ranges: [{start: 930, end: 1050}], teamId: 'MS|baseball|VARSITY|-|-'})
+  ];
+  const mixed = facilityLiveStatus(events, {today, nowMinutes: 930});
+  const gym = mixed.find(item => item.id === 'gym');
+  const field = mixed.find(item => item.id === 'field');
+  const baseball = mixed.find(item => item.id === 'baseball');
+  assert.equal(facilityPillStatus(gym), 'Busy');
+  assert.equal(facilityPillStatus(field), '4:00p');
+  assert.equal(facilityPillStatus(baseball), 'Busy');
+  assert.match(facilityAriaLabel(gym), /^Gym: Busy now — /);
+  assert.match(facilityAriaLabel(field), /^Main Field: Next at 4:00 PM — /);
+  assert.equal(facilityAriaLabel(facilityLiveStatus([], {today, nowMinutes: 1100}).find(item => item.id === 'gym')), 'Gym: Open — no remaining campus activity listed');
+  assert.deepEqual(mixed.map(item => item.shortName), ['Field', 'Baseball', 'Gym']);
+  const later = facilityLiveStatus(events, {today, nowMinutes: 1100});
+  assert.equal(later.every(item => facilityPillStatus(item) === 'Open'), true);
 });
 
 test('family overlap detector flags same-day collisions for two starred teams', () => {

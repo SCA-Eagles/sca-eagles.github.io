@@ -63,12 +63,55 @@ html[data-resolved-theme="dark"] .v2-pill[aria-pressed="true"],html[data-resolve
 .v2-search button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:22px}
 .quick-pills{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
 .quick-pill{flex:none}
-.facility-strip{order:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
-.facility-chip{min-width:0;border-radius:14px;text-align:left;padding:10px 12px;display:grid;gap:2px}
-.facility-chip strong{font-size:13px}
-.facility-chip span{font-size:11px;color:var(--muted);font-weight:700;white-space:normal;line-height:1.35}
-.facility-chip[data-state="busy"]{border-color:#e23b4a}
-.facility-chip[data-state="next"]{border-color:var(--gold)}
+@media(max-width:768px){
+  .quick-pills{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px
+  }
+  .quick-pills::-webkit-scrollbar{display:none}
+  .quick-pill{min-height:40px;padding:0 10px;font-size:12px}
+}
+@media(max-width:380px){
+  .quick-pills{gap:4px}
+  .quick-pill{padding:0 8px;font-size:12px}
+}
+.facility-strip{order:6;display:flex;gap:6px;margin:0 0 12px;white-space:nowrap}
+.facility-chip{
+  flex:1 1 0;min-width:0;min-height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  gap:6px;padding:6px 8px;white-space:nowrap;text-align:center;background:#ffffff;border:1px solid #cbd5e1;color:var(--ink)
+}
+.facility-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#16a34a}
+.facility-chip strong{font-size:12px;font-weight:800;line-height:1}
+.facility-chip .facility-status{font-size:12px;font-weight:800;line-height:1;color:#15803d}
+.facility-chip[data-state="open"]{background:#ffffff;border-color:#cbd5e1}
+.facility-chip[data-state="open"] .facility-dot{background:#16a34a}
+.facility-chip[data-state="open"] .facility-status{color:#15803d}
+.facility-chip[data-state="next"]{background:#fffbeb;border-color:#fcd34d}
+.facility-chip[data-state="next"] .facility-dot{background:#d97706}
+.facility-chip[data-state="next"] .facility-status{color:#b45309}
+.facility-chip[data-state="busy"]{background:#fef2f2;border-color:#fca5a5}
+.facility-chip[data-state="busy"] .facility-dot{background:#dc2626;box-shadow:0 0 0 3px #dc262633}
+.facility-chip[data-state="busy"] .facility-status{color:#dc2626}
+.facility-chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--navy);border-color:var(--navy)}
+html[data-theme="dark"] .facility-chip,
+html[data-resolved-theme="dark"] .facility-chip{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .facility-chip[data-state="open"],
+html[data-resolved-theme="dark"] .facility-chip[data-state="open"]{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .facility-chip[data-state="open"] .facility-status,
+html[data-resolved-theme="dark"] .facility-chip[data-state="open"] .facility-status{color:#4ade80}
+html[data-theme="dark"] .facility-chip[data-state="next"],
+html[data-resolved-theme="dark"] .facility-chip[data-state="next"]{background:#3a2d10;border-color:#8a6a22}
+html[data-theme="dark"] .facility-chip[data-state="next"] .facility-status,
+html[data-resolved-theme="dark"] .facility-chip[data-state="next"] .facility-status{color:#fbbf24}
+html[data-theme="dark"] .facility-chip[data-state="busy"],
+html[data-resolved-theme="dark"] .facility-chip[data-state="busy"]{background:#3a1820;border-color:#9f3a48}
+html[data-theme="dark"] .facility-chip[data-state="busy"] .facility-status,
+html[data-resolved-theme="dark"] .facility-chip[data-state="busy"] .facility-status{color:#fca5a5}
+html[data-theme="dark"] .facility-chip[aria-pressed="true"],
+html[data-resolved-theme="dark"] .facility-chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--gold);border-color:var(--gold)}
+@media(max-width:380px){
+  .facility-chip{gap:4px;padding:6px 6px}
+  .facility-chip strong,.facility-chip .facility-status{font-size:11px}
+}
 .overlap-banner{order:7;background:#fff6df;border:1px solid #e6c56a;color:#6a4b08;border-radius:14px;padding:12px 14px;margin:0 0 12px}
 html[data-theme="dark"] .overlap-banner,html[data-resolved-theme="dark"] .overlap-banner{background:#3a2d10;color:#f3ddb0;border-color:#8a6a22}
 .overlap-banner h2{margin:0 0 6px;font-size:15px}

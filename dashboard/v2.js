@@ -4,6 +4,7 @@ import {laneFor} from './lanes.js';
 import {phoenixDate} from './schedule-preferences.js';
 import {
   QUICK_PILLS, applyQuickFilters, facilityLiveStatus,
+  facilityPillStatus, facilityAriaLabel,
   detectFamilyOverlaps, overlapForEvent, venueLabel, eventWindow,
   readTheme, saveTheme, resolvedTheme, phoenixNow
 } from './v2-logic.js';
@@ -15,6 +16,7 @@ let storage;
 try { storage = window.localStorage; } catch {}
 let query = '';
 let pill = 'all';
+let selectedFacility = '';
 let themePref = readTheme(storage);
 let lastContext = null;
 
@@ -76,8 +78,19 @@ function renderFacilities(events) {
     btn.type = 'button';
     btn.dataset.state = item.state;
     btn.dataset.lane = item.lane;
-    btn.append(el('strong', '', item.name), el('span', '', `${item.label} · ${item.detail}`));
+    const summary = facilityAriaLabel(item);
+    btn.setAttribute('aria-label', summary);
+    btn.title = summary;
+    btn.setAttribute('aria-pressed', String(selectedFacility === item.lane));
+    const dot = el('span', 'facility-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    btn.append(dot, el('strong', '', item.shortName || item.name), el('span', 'facility-status', facilityPillStatus(item)));
     btn.onclick = () => {
+      selectedFacility = selectedFacility === item.lane ? '' : item.lane;
+      strip.querySelectorAll('.facility-chip').forEach(node => {
+        node.setAttribute('aria-pressed', String(node.dataset.lane === selectedFacility));
+      });
+      if (!selectedFacility) return;
       const lane = document.querySelector(`.facility-lane[data-lane="${item.lane}"]`);
       if (lane) lane.scrollIntoView({behavior: 'smooth', block: 'start'});
       else document.getElementById('overviewTab')?.click();
