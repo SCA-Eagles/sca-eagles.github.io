@@ -1,4 +1,4 @@
-import {enableGameDetails,showGame} from './game-details.js?v=20261127-schedule-fixes';
+import {enableGameDetails,showGame} from './game-details.js?v=20261223-v2e';
 import {displayTeam,displayDetail,displayTimeRange,badgeFor,isHiddenNote} from './display.js?v=20261127-named-tournament';
 import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,availableTeams,filtered,drawMonth} from './month-team.js?v=20261127-named-tournament';
 import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js?v=20261127-named-tournament';
@@ -20,6 +20,7 @@ let model={events:[]};
 let monthFocus=monthStart(selected),monthModel={events:[]};
 let teamFilter=initial.team,teamChoices=[],lastTeamOptions='';
 let lastFetched='';
+let lastChecked='';
 let loading=false;
 let familyEvents=[];
 function el(tag,classes,text){const n=document.createElement(tag);if(classes)n.className=classes;if(text!==undefined)n.textContent=String(text);return n;}
@@ -80,11 +81,12 @@ function rebuild(){
   for(const t of changes?.teams||[])if(!known.some(x=>x.key===t.key))known.push(t);
   allChoices=[...new Map(known.map(t=>[t.key,t])).values()].sort((a,b)=>a.label.localeCompare(b.label));
   lastFetched=status.fetchedAt;
+  lastChecked=status.lastCheckedAt||status.fetchedAt;
   recentChanges=changes?.fetchedAt===lastFetched?changes.entries||[]:[];
 }
 function setFreshness(offline=false){
-  const age=Date.now()-Date.parse(lastFetched),stale=offline||!Number.isFinite(age)||age<0||age>90*60000;
-  const date=lastFetched?new Date(lastFetched).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'}):'unknown';
+  const age=Date.now()-Date.parse(lastChecked),stale=offline||!Number.isFinite(age)||age<0||age>90*60000;
+  const date=lastChecked?new Date(lastChecked).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'}):'unknown';
   $('freshness').textContent=(offline?'Offline / saved schedule · ':stale?'⚠ Schedule may be outdated · ':'Updated ')+date+' AZ';
   $('freshness').classList.toggle('stale',stale);
   if(stale)setNotice(offline?'Showing the last complete published schedule saved on this device. It may have changed.':'No successful schedule refresh reported in the past 90 minutes.');

@@ -167,6 +167,7 @@ test('facility pills stay on one line and show open, upcoming, and busy states',
     const response=await route.fetch();
     const data=await response.json();
     data.fetchedAt=mockedNow;
+    if(data.lastCheckedAt) data.lastCheckedAt=mockedNow;
     if(Array.isArray(data.schedules)) data.schedules.forEach(item=>{item.fetchedAt=mockedNow;});
     await route.fulfill({response,json:data});
   });

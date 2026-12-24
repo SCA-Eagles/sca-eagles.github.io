@@ -1,6 +1,6 @@
 import {fieldLane} from './lanes.js';
 import {phoenixDate} from './schedule-preferences.js';
-import {enableGameDetails} from './game-details.js?v=20261127-schedule-fixes';
+import {enableGameDetails} from './game-details.js?v=20261223-v2e';
 import {displayTeam,displayDetail,displayTimeRange,badgeFor} from './display.js?v=20261127-named-tournament';
 // SCA Master Schedule: month calendar and season-aware team categories.
 // The Master AD facility column headers are the authoritative filter taxonomy.

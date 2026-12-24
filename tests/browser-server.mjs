@@ -7,7 +7,7 @@ http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://127.0.0.1:4173'),name=url.pathname==='/'?'index.html':url.pathname.slice(1);
     if(['facilities.json','transportation.json','status.json'].includes(name)){
-      const d=JSON.parse(await fs.readFile(path.join('data',name),'utf8'));d.fetchedAt=stamp;
+      const d=JSON.parse(await fs.readFile(path.join('data',name),'utf8'));d.fetchedAt=stamp;if(name==='status.json')d.lastCheckedAt=stamp;
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(d));return;
     }
     if(name==='schedule-changes.json'){

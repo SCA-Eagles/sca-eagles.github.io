@@ -1,21 +1,24 @@
 #!/usr/bin/env node
-// Compare staged data/ files against HEAD, ignoring fetchedAt timestamps in JSON.
+// Compare staged data/ files against HEAD, ignoring freshness timestamps in JSON.
 // Exit 0: real content changed, a file is new/deleted, or JSON is unparseable.
-// Exit 1: staged data/ is unchanged, or differs only in fetchedAt timestamps.
+// Exit 1: staged data/ is unchanged, or differs only in fetchedAt/lastCheckedAt timestamps.
 // Exit 2: unexpected error.
 import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+
+const TIMESTAMP_KEYS = new Set(['fetchedAt', 'lastCheckedAt']);
 
 function git(args, encoding = 'utf8') {
   return execFileSync('git', args, {encoding, stdio: ['ignore', 'pipe', 'pipe']});
 }
 
-function stripFetchedAt(value) {
-  if (Array.isArray(value)) return value.map(stripFetchedAt);
+export function stripFreshnessTimestamps(value) {
+  if (Array.isArray(value)) return value.map(stripFreshnessTimestamps);
   if (value && typeof value === 'object') {
     const out = {};
     for (const [key, nested] of Object.entries(value)) {
-      if (key === 'fetchedAt') continue;
-      out[key] = stripFetchedAt(nested);
+      if (TIMESTAMP_KEYS.has(key)) continue;
+      out[key] = stripFreshnessTimestamps(nested);
     }
     return out;
   }
@@ -52,29 +55,36 @@ function jsonContentChanged(headBuf, stagedBuf) {
   } catch {
     return true;
   }
-  return JSON.stringify(stripFetchedAt(headJson)) !== JSON.stringify(stripFetchedAt(stagedJson));
+  return JSON.stringify(stripFreshnessTimestamps(headJson)) !== JSON.stringify(stripFreshnessTimestamps(stagedJson));
 }
 
-try {
+export function dataChangedExitCode() {
   const files = stagedDataFiles();
-  if (!files.length) process.exit(1);
+  if (!files.length) return 1;
 
   for (const file of files) {
     const inHead = blobExists(`HEAD:${file}`);
     const inIndex = blobExists(`:${file}`);
-    if (!inHead || !inIndex) process.exit(0);
+    if (!inHead || !inIndex) return 0;
 
     const headBuf = readBlob(`HEAD:${file}`);
     const stagedBuf = readBlob(`:${file}`);
     if (file.endsWith('.json')) {
-      if (jsonContentChanged(headBuf, stagedBuf)) process.exit(0);
+      if (jsonContentChanged(headBuf, stagedBuf)) return 0;
     } else if (!headBuf.equals(stagedBuf)) {
-      process.exit(0);
+      return 0;
     }
   }
 
-  process.exit(1);
-} catch (err) {
-  console.error(err?.stderr?.toString?.() || err?.message || err);
-  process.exit(2);
+  return 1;
+}
+
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirectRun) {
+  try {
+    process.exit(dataChangedExitCode());
+  } catch (err) {
+    console.error(err?.stderr?.toString?.() || err?.message || err);
+    process.exit(2);
+  }
 }

@@ -62,6 +62,8 @@ The browser stores a validated complete published schedule snapshot, and a servi
 
 The transportation worksheet defaults to the academic year starting July 1 in Arizona. Set the repository Actions variable SCA_SCHOOL_YEAR (for example 2026-2027) if a different rollover date is needed. The refresh refuses a missing expected sheet or changed transportation columns; it never silently selects an older year.
 
-The hourly Schedule Health workflow checks the public status timestamp and the latest completed refresh. GitHub failure notification delivery depends on user/repository notification settings. It does not change the external Cloudflare trigger.
+The published `status.json` includes `fetchedAt` for the schedule snapshot and `lastCheckedAt` for the latest successful pipeline check. GitHub Pages is redeployed after every successful refresh, even when the Excel exports are unchanged and no data commit is made. Consumers should read freshness from `https://sca-eagles.github.io/status.json`, not from the git copy of `data/status.json`, because timestamp-only updates are intentionally not committed.
 
-Run npm test for logic regressions; run npx playwright install chromium and npm run test:browser for desktop and iPhone-sized Chromium tests. Browser tests use existing published repository data through a local fixture server, not the live Excel sources.
+The Schedule Health workflow checks the published `lastCheckedAt` (falling back to `fetchedAt`) and the latest completed refresh. It runs after each refresh and on an hourly backup schedule. Unchanged daily exports are not treated as stale when the pipeline checked within 90 minutes. A failed refresh, a failed source, or a refresh that stopped running still fails the check. GitHub failure notification delivery depends on user/repository notification settings. It does not change the external Cloudflare trigger.
+
+Run `npm ci` and `npm test` for logic regressions; run `npx playwright install chromium` and `npm run test:browser` for desktop and iPhone-sized Chromium tests. Browser tests use existing published repository data through a local fixture server, not the live Excel sources.

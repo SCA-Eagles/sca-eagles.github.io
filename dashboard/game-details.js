@@ -1,5 +1,5 @@
 import {gameKey,scheduleLink,shareLink} from './schedule-preferences.js';
-import {matchGame} from './game-match.js?v=20261127-schedule-fixes';
+import {matchGame} from './game-match.js?v=20261223-v2e';
 import {displayTeam,displayDetail} from './display.js';
 import {clock} from './logic.js';
 import {
