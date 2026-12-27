@@ -1,10 +1,11 @@
 import {gameKey,scheduleLink,shareLink} from './schedule-preferences.js';
-import {matchGame} from './game-match.js?v=20261223-v2e';
+import {matchGame} from './game-match.js?v=20261226-v2f';
 import {displayTeam,displayDetail} from './display.js';
 import {clock} from './logic.js';
 import {
   mapsLinks, venueLabel, isHomeEvent, isOutdoorEvent, weatherForEvent, gameCardText,
-  openMeteoUrl, readWeatherCache, writeWeatherCache, eventWindow, phoenixNow, sheetAddress
+  openMeteoUrl, readWeatherCache, writeWeatherCache, eventWindow, phoenixNow, sheetAddress,
+  awayMapsHref
 } from './v2-logic.js';
 
 let dataPromise;
@@ -138,19 +139,41 @@ export async function openGameDay(e,scheduleEvents){
  const note=node('p',e.type==='game'?'Game venues come from official schedules. Addresses come from official venue or AIA school listings. Home campus directions use Scottsdale Christian Academy, 14400 N Tatum Blvd, Phoenix, AZ 85032.':'Practice and campus events use the published facility listing.');
  note.className='game-source-note';content.append(note);
 }
+function syncAwayMapsLink(element,event,{address='',venue=''}={}){
+ if(typeof element?.classList?.contains!=='function'||!element.classList.contains('event'))return;
+ const href=awayMapsHref(event,{address,venue});
+ let link=element.querySelector('.away-maps-link');
+ if(!href){link?.remove();return;}
+ if(!link){
+  link=node('a','Maps');
+  link.className='away-maps-link';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.addEventListener('click',e=>e.stopPropagation());
+  link.addEventListener('keydown',e=>e.stopPropagation());
+  const meta=element.querySelector('.meta');
+  (meta||element.querySelector('.body')||element).append(link);
+ }
+ link.href=href;
+ const place=String(address||venue||venueLabel(event)||event.location||'').trim();
+ link.setAttribute('aria-label',place?`Open maps for ${place}`:'Open maps for this away game');
+}
 export function enableGameDetails(element,event,{hint=true,scheduleEvents}={}){
  if(!event||event.syntheticSafety)return;
  if(!element?.classList||typeof document==='undefined'||!document.body)return;
  element.classList.add('game-clickable');element.tabIndex=0;element.setAttribute('role','button');element.setAttribute('aria-haspopup','dialog');element.setAttribute('aria-label',`${event.type==='game'?'Game details':'Event details'}: ${event.team}, ${event.date}`);
  element.addEventListener('click',()=>openGameDay(event,scheduleEvents));element.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGameDay(event,scheduleEvents);}});
  const meta=element.querySelector('.meta');
+ syncAwayMapsLink(element,event);
  if(meta&&event.type==='game')loadLocations().then(data=>{
   if(staleLocations(data))return;
   const match=matchGame(event,data.records||[],scheduleEvents);
-  if(!match?.venue)return;
-  let venue=meta.querySelector('.game-venue');
-  if(!venue){venue=node('span');venue.className='tag game-venue';meta.append(venue);}
-  venue.textContent=match.venue;
+  if(match?.venue){
+   let venue=meta.querySelector('.game-venue');
+   if(!venue){venue=node('span');venue.className='tag game-venue';meta.append(venue);}
+   venue.textContent=match.venue;
+  }
+  syncAwayMapsLink(element,event,{address:match?.address||'',venue:match?.venue||''});
  });
  if(hint){const label=node('span',event.type==='game'?'View game details →':'View event details →');label.className='game-open-hint';(element.querySelector('.body')||element).append(label);}
  setup();

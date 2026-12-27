@@ -4,7 +4,8 @@ import {
   SCA_HOME, phoenixNow, eventWindow, matchesSearch, matchesPill,
   applyQuickFilters, facilityLiveStatus, detectFamilyOverlaps, eventsOverlap, mapsQuery,
   appleMapsUrl, googleMapsUrl, mapsLinks, weatherForEvent, isOutdoorEvent, gameCardText,
-  isHomeEvent, resolvedTheme, sheetAddress, compactClock, facilityPillStatus, facilityAriaLabel
+  isHomeEvent, resolvedTheme, sheetAddress, compactClock, facilityPillStatus, facilityAriaLabel,
+  awayMapsHref, listedAwayDestination
 } from '../dashboard/v2-logic.js';
 
 const today = '2026-12-23';
@@ -120,6 +121,20 @@ test('maps URLs use the verified SCA home address and never invent an away stree
   const away = mapsLinks(awayGame());
   assert.equal(away.query, 'Heritage');
   assert.equal(isHomeEvent(awayGame()), false);
+});
+
+test('away row Maps links require a real destination and skip home or TBD games', () => {
+  assert.equal(listedAwayDestination('Heritage'), 'Heritage');
+  assert.equal(listedAwayDestination('TBD'), '');
+  assert.equal(listedAwayDestination('Venue TBD'), '');
+  assert.match(awayMapsHref(awayGame()), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Heritage$/);
+  assert.equal(awayMapsHref(homeGame()), '');
+  assert.equal(awayMapsHref(awayGame({location: 'TBD', detail: 'vs Heritage · Away · TBD'})), '');
+  assert.match(
+    awayMapsHref(awayGame({location: 'TBD'}), {address: '123 Official Ave, Phoenix, AZ'}),
+    /123%20Official%20Ave/
+  );
+  assert.equal(awayMapsHref(practice()), '');
 });
 
 test('outdoor weather is offered only for outdoor events in the next 7 days', () => {

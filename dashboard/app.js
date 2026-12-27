@@ -1,10 +1,10 @@
-import {enableGameDetails,showGame} from './game-details.js?v=20261223-v2e';
+import {enableGameDetails,showGame} from './game-details.js?v=20261226-v2f';
 import {displayTeam,displayDetail,displayTimeRange,badgeFor,isHiddenNote} from './display.js?v=20261127-named-tournament';
 import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,availableTeams,filtered,drawMonth} from './month-team.js?v=20261127-named-tournament';
 import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js?v=20261127-named-tournament';
 import {laneFor} from './lanes.js';
 import {phoenixDate,readPreferences,savePreferences,linkState,scheduleLink,visibleFor,shareLink,gameKey,readSnapshot,saveSnapshot,validSnapshot,VIEWS,TEAM_LIMIT} from './schedule-preferences.js';
-import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js';
+import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js?v=20261226-v2f';
 
 const $ = id => document.getElementById(id);
 const todayIso=phoenixDate;
@@ -316,6 +316,10 @@ function renderFavorites(){
   const selectedKeys=activeFavorites(),panel=$('favoritesPanel'),list=$('favoriteList'),select=$('favoritePicker');
   $('myTeamsToggle').textContent=myTeams?'My Teams ✓':'My Teams';
   $('myTeamsToggle').setAttribute('aria-pressed',String(myTeams));
+  if($('toolsMyTeams')){
+    $('toolsMyTeams').textContent=myTeams?'My Teams ✓':'My Teams';
+    $('toolsMyTeams').setAttribute('aria-pressed',String(myTeams));
+  }
   $('favoriteHint').textContent=shared.length?'Showing a shared selection. Your own favorites are unchanged.':'Favorites are saved on this device. Select a team below to add it.';
   $('favoriteFilterNote').hidden=!myTeams;
   const signature=allChoices.map(t=>t.key+':'+t.label).join(';');
@@ -447,16 +451,14 @@ $('teamFilter').onchange=e=>{teamFilter=e.target.value;myTeams=false;shared=[];p
 $('myTeamsToggle').onclick=()=>{
   if(myTeams){myTeams=false;shared=[];}
   else if(favorites.length){myTeams=true;shared=[];filter='all';teamFilter='all';$('filter').value='all';}
-  else{$('toolsDrawer').hidden=false;$('toolsBackdrop').hidden=false;$('toolsToggle')?.setAttribute('aria-expanded','true');$('favoritesPanel').hidden=false;$('editFavorites').setAttribute('aria-expanded','true');}
+  else{$('toolsDrawer').hidden=false;$('toolsBackdrop').hidden=false;$('toolsToggle')?.setAttribute('aria-expanded','true');$('favoritesPanel').hidden=false;}
   persist();render();
 };
-$('editFavorites').onclick=()=>{$('favoritesPanel').hidden=!$('favoritesPanel').hidden;$('editFavorites').setAttribute('aria-expanded',String(!$('favoritesPanel').hidden));};
 $('addFavorite').onclick=()=>{
   const key=$('favoritePicker').value;if(!key||favorites.includes(key)||favorites.length>=TEAM_LIMIT)return;
   favorites=[...favorites,key];shared=[];myTeams=true;filter='all';teamFilter='all';$('filter').value='all';persist();render();
 };
 $('shareSchedule').onclick=async()=>{$('shareFeedback').textContent=await shareLink(chosenLink(),'SCA Athletics schedule');};
-$('printWeekTop')?.addEventListener('click',()=>$('printWeek')?.click());
 initV2({onFilterChange:()=>render()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
