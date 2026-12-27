@@ -228,13 +228,7 @@ export function initV2({onFilterChange, onPrint} = {}) {
   document.querySelectorAll('.bottom-nav [data-view]').forEach(btn => {
     btn.addEventListener('click', () => document.getElementById(`${btn.dataset.view}Tab`)?.click());
   });
-  $('toolsMyTeams')?.addEventListener('click', () => { setTools(false); $('myTeamsToggle')?.click(); });
-  $('toolsFavorites')?.addEventListener('click', () => {
-    setTools(true);
-    const panel = $('favoritesPanel');
-    if (panel) panel.hidden = false;
-    $('editFavorites')?.setAttribute('aria-expanded', 'true');
-  });
+  $('toolsMyTeams')?.addEventListener('click', () => { $('myTeamsToggle')?.click(); });
   $('toolsCalendar')?.addEventListener('click', () => {
     const panel = $('calendarSubscribe');
     if (panel) {
@@ -243,15 +237,6 @@ export function initV2({onFilterChange, onPrint} = {}) {
       panel.scrollIntoView({behavior:'smooth', block:'nearest'});
     }
     setTools(false);
-  });
-  $('toolsChanges')?.addEventListener('click', () => {
-    const section = $('recentChanges');
-    if (section) {
-      section.hidden = false;
-      section.open = true;
-      section.style.display = 'block';
-      section.scrollIntoView({behavior:'smooth', block:'nearest'});
-    }
   });
 }
 

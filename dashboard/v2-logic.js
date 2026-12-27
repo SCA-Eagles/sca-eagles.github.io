@@ -118,6 +118,20 @@ export function mapsLinks(event, {address = '', venue = ''} = {}) {
   };
 }
 
+export function listedAwayDestination(value) {
+  const listed = String(value || '').trim();
+  if (!listed || /^(?:tbd|venue tbd|n\/a|none|-)$/i.test(listed)) return '';
+  return listed;
+}
+
+export function awayMapsHref(event, {address = '', venue = ''} = {}) {
+  if (!event || event.type !== 'game' || isHomeEvent(event)) return '';
+  const verified = String(address || '').trim();
+  const listed = listedAwayDestination(venue || venueLabel(event) || event.location);
+  if (!verified && !listed) return '';
+  return mapsLinks(event, {address: verified, venue: listed}).google;
+}
+
 export function eventSearchText(event) {
   return [
     event?.team,

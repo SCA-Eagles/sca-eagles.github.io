@@ -1,8 +1,9 @@
 import {test,expect} from '@playwright/test';
 const date='2026-12-04';
 async function openTools(page){
-  if(!(await page.locator('#editFavorites').isVisible())) await page.locator('#toolsToggle').click();
+  if(!(await page.locator('#favoritesPanel').isVisible())) await page.locator('#toolsToggle').click();
   await expect(page.locator('#toolsDrawer')).toBeVisible();
+  await expect(page.locator('#favoritesPanel')).toBeVisible();
 }
 async function closeTools(page){
   if(await page.locator('#toolsDrawer').isVisible()) await page.locator('#toolsClose').click();
@@ -15,7 +16,9 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await expect(page.locator('#gamesView')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Upcoming games'})).toBeVisible();
   await openTools(page);
-  await page.locator('#editFavorites').click();
+  await expect(page.locator('#toolsDrawer .tools-section h3')).toHaveText(['My Teams','Calendar Subscribe','Recent Changes','Share / Print']);
+  await expect(page.locator('#toolsFavorites')).toHaveCount(0);
+  await expect(page.locator('#editFavorites')).toHaveCount(0);
   const options=await page.locator('#favoritePicker option').evaluateAll(xs=>xs.slice(1).map(x=>x.value));
   expect(options.length).toBeGreaterThan(1);
   await page.locator('#favoritePicker').selectOption(options[0]);await page.locator('#addFavorite').click();
@@ -38,7 +41,6 @@ test('favorites, filters, links, games and offline reload work on desktop and mo
   await page.locator('#myTeamsToggle').click();
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','false');
   await openTools(page);
-  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   await expect(page.locator('#changeList')).toContainText('No recorded changes for this selection in the last 72 hours');
   await closeTools(page);
@@ -80,7 +82,6 @@ test('recent changes hide entries older than 72 hours and events before today',a
   await page.reload();
   await expect(page.locator('#freshness')).toContainText('Updated');
   await openTools(page);
-  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   const list=page.locator('#changeList');
   await expect(list).toContainText('Alpha practice window');
@@ -97,7 +98,6 @@ test('recent changes hide entries older than 72 hours and events before today',a
   await expect(list).not.toContainText('Beta soccer practice');
   await expect(page.locator('#changesSummary')).toHaveText('Recent schedule changes (2)');
   await openTools(page);
-  await page.locator('#editFavorites').click();
   await page.locator('#favoritePicker').selectOption(teamB);
   await page.locator('#addFavorite').click();
   await expect(page.locator('#myTeamsToggle')).toHaveAttribute('aria-pressed','true');
@@ -129,7 +129,6 @@ test('recent changes hide description-only updates and keep time or location cha
   await page.reload();
   await expect(page.locator('#freshness')).toContainText('Updated');
   await openTools(page);
-  await page.locator('#toolsChanges').click();
   await page.locator('#recentChanges summary').click();
   await expect(page.locator('#recentChanges .timeline-intro').first()).toContainText('date, time, or location');
   const list=page.locator('#changeList');

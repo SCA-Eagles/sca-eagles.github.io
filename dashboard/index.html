@@ -7,26 +7,12 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
-<link rel="stylesheet" href="./styles.css?v=20261223-v2e">
-<link rel="stylesheet" href="./month-team.css?v=20261223-v2e">
-<link rel="stylesheet" href="./sca-homepage.css?v=20261223-v2e">
-<link rel="stylesheet" href="./ux.css?v=20261223-v2e">
-<link rel="stylesheet" href="./family-features.css?v=20261223-v2e">
-<link rel="stylesheet" href="./v2.css?v=20261223-v2e">
-<style>
-.calendar-subscribe{margin:5px 0 17px;background:linear-gradient(125deg,#f2f6fb,#fff);border:1px solid #cbd9e7;border-radius:14px;padding:15px 18px;display:grid;gap:11px;color:#102e51}
-.subscribe-heading{font-size:10px;letter-spacing:.09em;font-weight:850;color:#516982;text-transform:uppercase}
-.subscribe-label{font-size:17px;font-weight:900;margin-top:3px}
-.subscribe-description{font-size:12px;color:#526176;margin:5px 0 0}
-.subscribe-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.subscribe-main,.subscribe-secondary{border-radius:8px;font-size:12px;font-weight:850;padding:10px 13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;cursor:pointer}
-.subscribe-main{border:1px solid #102e51;background:#102e51;color:#fff}
-.subscribe-secondary{border:1px solid #9eb3c6;background:#fff;color:#102e51}
-.subscribe-main[aria-disabled="true"]{pointer-events:none;opacity:.5}
-.subscribe-secondary:disabled{opacity:.5;cursor:not-allowed}
-.subscribe-hint{font-size:11px;color:#5e7186;line-height:1.5}
-@media(min-width:720px){.calendar-subscribe{grid-template-columns:1fr auto;align-items:center}.subscribe-hint{grid-column:1/-1}}
-</style>
+<link rel="stylesheet" href="./styles.css?v=20261227-v2g">
+<link rel="stylesheet" href="./month-team.css?v=20261227-v2g">
+<link rel="stylesheet" href="./sca-homepage.css?v=20261227-v2g">
+<link rel="stylesheet" href="./ux.css?v=20261227-v2g">
+<link rel="stylesheet" href="./family-features.css?v=20261227-v2g">
+<link rel="stylesheet" href="./v2.css?v=20261227-v2g">
 </head><body>
 <div class="app">
 <header class="header">
@@ -44,7 +30,6 @@
   <div id="stats" class="stats" aria-label="Schedule statistics"></div>
   <div class="v2-tools-row">
     <button id="myTeamsToggle" class="v2-pill" type="button" aria-pressed="false">My Teams</button>
-    <button id="printWeekTop" class="v2-pill" type="button">Print Week</button>
   </div>
   <div class="v2-search-wrap">
     <div class="v2-search">
@@ -81,22 +66,33 @@
 <div id="toolsBackdrop" class="tools-backdrop" hidden></div>
 <aside id="toolsDrawer" class="tools-drawer" hidden aria-label="Schedule tools">
   <h2>Schedule tools</h2>
-  <div class="tools-grid">
-    <button id="toolsCalendar" class="small-button" type="button">Calendar Subscribe</button>
-    <button id="toolsFavorites" class="small-button" type="button">Favorites / Edit My Teams</button>
-    <button id="editFavorites" class="small-button" type="button" aria-expanded="false" aria-controls="favoritesPanel">Edit favorites</button>
-    <button id="shareSchedule" class="small-button" type="button">Share schedule</button>
-    <button id="printWeek" class="small-button" type="button">Print Week</button>
-    <button id="toolsChanges" class="small-button" type="button">Recent schedule changes</button>
-    <button id="toolsClose" class="small-button" type="button">Close</button>
-  </div>
-  <section id="familyActions" class="family-actions" aria-label="Personalize and share schedule">
-    <div class="family-buttons"><button id="toolsMyTeams" class="small-button" type="button">Toggle My Teams</button></div>
-    <div id="favoritesPanel" hidden><p id="favoriteHint"></p><div id="favoriteList" class="favorite-list"></div><div class="favorite-controls"><label for="favoritePicker">Add a team</label><select id="favoritePicker"></select><button id="addFavorite" class="small-button" type="button">Add</button></div></div>
+  <section class="tools-section" aria-labelledby="toolsMyTeamsHeading">
+    <h3 id="toolsMyTeamsHeading">My Teams</h3>
+    <button id="toolsMyTeams" class="small-button" type="button" aria-pressed="false">My Teams</button>
+    <div id="favoritesPanel">
+      <p id="favoriteHint"></p>
+      <div id="favoriteList" class="favorite-list"></div>
+      <div class="favorite-controls"><label for="favoritePicker">Add a team</label><select id="favoritePicker"></select><button id="addFavorite" class="small-button" type="button">Add</button></div>
+    </div>
     <p id="favoriteFilterNote" class="timeline-intro" hidden>Showing My Teams. Calendar subscriptions remain individual-team or all-athletics feeds.</p>
+  </section>
+  <section class="tools-section" aria-labelledby="toolsCalendarHeading">
+    <h3 id="toolsCalendarHeading">Calendar Subscribe</h3>
+    <button id="toolsCalendar" class="small-button" type="button">Calendar Subscribe</button>
+  </section>
+  <section class="tools-section" aria-labelledby="toolsChangesHeading">
+    <h3 id="toolsChangesHeading">Recent Changes</h3>
+    <details id="recentChanges" class="recent-changes"><summary id="changesSummary">Recent schedule changes</summary><p class="timeline-intro">Lists added and removed events, and changes to the date, time, or location. Removals are not confirmed cancellations.</p><div id="changeList"></div></details>
+  </section>
+  <section class="tools-section" aria-labelledby="toolsShareHeading">
+    <h3 id="toolsShareHeading">Share / Print</h3>
+    <div class="tools-grid">
+      <button id="shareSchedule" class="small-button" type="button">Share schedule</button>
+      <button id="printWeek" class="small-button" type="button">Print Week</button>
+    </div>
     <p id="shareFeedback" role="status" aria-live="polite"></p>
   </section>
-  <details id="recentChanges" class="recent-changes" hidden><summary id="changesSummary">Recent schedule changes</summary><p class="timeline-intro">Lists added and removed events, and changes to the date, time, or location. Removals are not confirmed cancellations.</p><div id="changeList"></div></details>
+  <button id="toolsClose" class="small-button" type="button">Close</button>
 </aside>
 
 <nav class="bottom-nav" aria-label="Dashboard views">
@@ -106,7 +102,7 @@
   <button type="button" data-view="games" aria-selected="false">Games</button>
 </nav>
 
-<script type="module" src="./app.js?v=20261223-v2e"></script>
-<script type="module" src="./calendar-subscribe.js?v=20261110-hark"></script>
-<script src="./sca-dashboard-actions.js?v=20261115-baseball" defer></script>
+<script type="module" src="./app.js?v=20261227-v2g"></script>
+<script type="module" src="./calendar-subscribe.js?v=20261227-v2g"></script>
+<script src="./sca-dashboard-actions.js?v=20261227-v2g" defer></script>
 </body></html>
