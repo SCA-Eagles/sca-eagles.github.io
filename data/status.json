@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-25T23:01:13.252Z",
-  "lastCheckedAt": "2026-12-25T23:01:13.252Z",
+  "fetchedAt": "2026-12-27T17:31:32.397Z",
+  "lastCheckedAt": "2026-12-27T17:31:32.397Z",
   "schedules": [
     {
       "key": "facilities",
       "label": "Field & Gym Schedule",
       "ok": true,
-      "fetchedAt": "2026-12-25T23:01:13.252Z",
+      "fetchedAt": "2026-12-27T17:31:32.397Z",
       "sheetNames": [
         "Winter",
         "Spring",
@@ -18,7 +18,7 @@
       "key": "transportation",
       "label": "Transportation Schedule",
       "ok": true,
-      "fetchedAt": "2026-12-25T23:01:13.252Z",
+      "fetchedAt": "2026-12-27T17:31:32.397Z",
       "sheetNames": [
         "2026-2027 Transportation"
       ]

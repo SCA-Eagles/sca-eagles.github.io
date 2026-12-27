@@ -9493,6 +9493,34 @@
       "sequence": 0,
       "modified": "2026-12-14T20:31:12.476Z"
     },
+    "5eb6601959c8@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-01",
+        "start": 660,
+        "end": 780,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-27T17:31:32.397Z"
+    },
+    "5688e7726c32@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-02",
+        "start": 660,
+        "end": 780,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-27T17:31:32.397Z"
+    },
     "0f9956da9adc@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11933,5 +11961,36 @@
       "removedAt": "2026-12-02T16:01:14.343Z"
     }
   },
-  "entries": []
+  "entries": [
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-27T17:31:32.397Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-01",
+        "start": 660,
+        "end": 780,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-27T17:31:32.397Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-02",
+        "start": 660,
+        "end": 780,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      }
+    }
+  ]
 }
