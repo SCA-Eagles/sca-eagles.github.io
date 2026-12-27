@@ -1,10 +1,10 @@
-import {enableGameDetails,showGame} from './game-details.js?v=20261226-v2f';
+import {enableGameDetails,showGame} from './game-details.js?v=20261227-v2g';
 import {displayTeam,displayDetail,displayTimeRange,badgeFor,isHiddenNote} from './display.js?v=20261127-named-tournament';
 import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,availableTeams,filtered,drawMonth} from './month-team.js?v=20261127-named-tournament';
 import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js?v=20261127-named-tournament';
 import {laneFor} from './lanes.js';
 import {phoenixDate,readPreferences,savePreferences,linkState,scheduleLink,visibleFor,shareLink,gameKey,readSnapshot,saveSnapshot,validSnapshot,VIEWS,TEAM_LIMIT} from './schedule-preferences.js';
-import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js?v=20261226-v2f';
+import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js?v=20261227-v2g';
 
 const $ = id => document.getElementById(id);
 const todayIso=phoenixDate;
@@ -180,24 +180,17 @@ function renderMonth(events){
     onTimeline:date=>{selected=date;monday=mondayFor(new Date(date+'T12:00:00'));followToday=false;mode='timeline';load();}
   });
 }
-function jumpTo(modeName){setMode(modeName);}
 function renderOverview(events){
   dayStrip('overviewDays',events);
   const list=events.filter(e=>e.date===selected);
   const counts=LANES.map(lane=>list.filter(e=>laneFor(e)===lane.id).length);
   const container=$('overviewDetails');container.replaceChildren();
-  const top=el('div','overview-top'),heading=el('div','');
-  heading.append(el('h2','',selected===todayIso()?'Today at a Glance':'Daily Overview'),
-    el('div','overview-sub',niceDate(selected,{weekday:'long',month:'long',day:'numeric',year:'numeric'})));
-  top.append(heading);
-  const timelineBtn=el('button','subtle-button','View timeline →');timelineBtn.onclick=()=>jumpTo('timeline');top.append(timelineBtn);container.append(top);
+  container.append(el('h2','overview-date',niceDate(selected,{weekday:'long',month:'short',day:'numeric'})));
   const pills=el('div','overview-pills');
   for(const [value,label] of [[counts[0],'Field'],[counts[2],'Gym'],[counts[3],'Away'],[list.filter(e=>e.type==='game').length,'Games']]){
     const p=el('div','overview-pill');p.append(el('div','overview-value',value),el('div','overview-caption',label));pills.append(p);
   }
   container.append(pills);
-  const section=el('div','overview-section');section.append(el('h3','','Today’s schedule'.replace('Today',selected===todayIso()?'Today':'Selected day')));
-  const openWeek=el('button','subtle-button','Full schedule →');openWeek.onclick=()=>jumpTo('month');section.append(openWeek);container.append(section);
   if(!list.length){container.append(el('div','empty','No events are listed for this day. Use Month to browse other dates.'));return;}
   const jump=el('nav','lane-jump');jump.setAttribute('aria-label','Jump to a section');
   LANES.forEach((lane,i)=>{

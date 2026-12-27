@@ -96,6 +96,11 @@ test('mobile bottom nav, tools drawer, dark mode and print sheet',async({page})=
   await expect(page.locator('#printWeekTop')).toHaveCount(0);
   await expect(page.locator('#myTeamsToggle')).toBeVisible();
   await expect(page.locator('.v2-tools-row')).not.toContainText('Print Week');
+  await expect(page.locator('#overviewDetails .overview-date')).toBeVisible();
+  await expect(page.locator('#overviewDetails')).not.toContainText('Today at a Glance');
+  await expect(page.locator('#overviewDetails')).not.toContainText('Today’s schedule');
+  await expect(page.locator('#overviewDetails')).not.toContainText('View timeline');
+  await expect(page.locator('#overviewDetails')).not.toContainText('Full schedule');
   const overviewTop=await page.locator('#overviewView').evaluate(node=>node.getBoundingClientRect().top);
   expect(overviewTop).toBeLessThan(560);
   await expect(page.locator('#overviewView .facility-lane').first()).toBeVisible();
@@ -251,6 +256,11 @@ test('away game rows offer a one-tap Maps link without opening game details',asy
   await expect(maps).toHaveAttribute('target','_blank');
   await expect(maps).toHaveAttribute('rel','noopener noreferrer');
   await expect(maps).toHaveAttribute('href',/google\.com\/maps\/search/);
+  const metaAlign=await awayCard.locator('.meta').evaluate(node=>getComputedStyle(node).alignItems);
+  expect(metaAlign).toBe('center');
+  const chipHeights=await awayCard.locator('.meta .tag').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  expect(chipHeights.length).toBeGreaterThan(0);
+  expect(Math.max(...chipHeights)).toBeLessThan(32);
   const popupPromise=page.waitForEvent('popup');
   await maps.click();
   const popup=await popupPromise;

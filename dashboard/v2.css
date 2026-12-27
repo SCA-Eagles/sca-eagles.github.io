@@ -182,6 +182,8 @@ html[data-resolved-theme="dark"] .game-dialog .close-game{background:#1d334c;col
 .subscribe-secondary:disabled{opacity:.5;cursor:not-allowed}
 .subscribe-hint{font-size:11px;color:var(--muted);line-height:1.5}
 @media(min-width:720px){.calendar-subscribe{grid-template-columns:1fr auto;align-items:center}.subscribe-hint{grid-column:1/-1}}
+.overview-date{margin:8px 0 8px;font-size:18px;letter-spacing:-.02em;color:var(--ink);font-weight:850}
+.event .meta{align-items:center}
 .away-maps-link{
   display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;
   text-decoration:none;font-size:12px;background:var(--navy);color:#fff;border-color:var(--navy)
@@ -204,6 +206,7 @@ html[data-resolved-theme="dark"] .overview-sub,
 html[data-resolved-theme="dark"] .day-count,
 html[data-resolved-theme="dark"] .lane-count,
 html[data-resolved-theme="dark"] .game-open-hint{color:var(--muted)!important}
+html[data-resolved-theme="dark"] .overview-date,
 html[data-resolved-theme="dark"] .overview-top h2,
 html[data-resolved-theme="dark"] .month-intro h2,
 html[data-resolved-theme="dark"] .month-selected-header h2{color:var(--ink)!important}
@@ -269,8 +272,7 @@ html[data-resolved-theme="dark"] footer{background:var(--white)!important;color:
   .v2-search{min-height:44px;padding:2px 6px 2px 12px}
   .facility-strip{margin:0 0 8px;gap:5px}
   .toolbar{margin:0 0 6px}
-  .overview-top{margin:8px 0 8px}
-  .overview-section{margin:8px 0}
+  .overview-date{margin:6px 0 6px;font-size:17px}
   #overviewView .days,#timelineView .days{margin:2px 0 10px}
   #overviewView .day,#timelineView .day{min-height:56px}
   .lane-chip{min-height:44px}
