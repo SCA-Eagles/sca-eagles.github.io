@@ -281,6 +281,461 @@ html[data-resolved-theme="dark"] footer{background:var(--white)!important;color:
   .tools-drawer{inset:72px 24px auto auto;width:min(380px,calc(100% - 48px));border-radius:16px;max-height:calc(100dvh - 96px)}
   .bottom-nav{display:none}
 }
+/* Dark-mode contrast for explicit Dark, resolved Dark, and Auto + OS dark. */
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]){
+  color-scheme:dark;
+  --ink:#eef3f8;
+  --muted:#c5d2e0;
+  --line:#2a415c;
+  --paper:#081422;
+  --white:#102033;
+  --card:#13263c;
+  --shadow:0 10px 28px #0006;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .freshness,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .navigation .freshness,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-intro,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-swipe,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-count,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-count-summary,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-weekday,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .day-header .count,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .filterlabel,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .toolbar .filterlabel{
+  color:var(--muted)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .freshness.stale{color:#f0b27a!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .notice{
+  background:#3a2d10;border-color:#8a6a22;color:#f3ddb0;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .when,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event .when,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #timelineView .event .when,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #timelineView .event .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #gamesView .event .when,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #gamesView .event .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .event .when,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .event .name{
+  color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event.game .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event.game .name,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #gamesView .event.game .name{
+  color:#fecdd3!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .description,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .event .description,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-open-hint{
+  color:var(--muted)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #gamesView .event,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #timelineView .event{
+  background:var(--card)!important;border-color:var(--line)!important;color:var(--ink);
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event.game,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event.game,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #gamesView .event.game{
+  background:#3a1820!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .event .tag,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .tag,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .meta .tag:first-child,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #monthView .event .meta .tag:first-child{
+  background:#1d334c!important;color:#d6e1ee!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .event .meta .tag.badge-game,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #overviewView .event .meta .tag.badge-game{
+  background:#9f1239!important;color:#fff!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .away-maps-link{
+  background:var(--gold)!important;color:#1a1404!important;border-color:var(--gold)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-title,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-gym .lane-title,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-away .lane-title,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-baseball .lane-title{
+  background:#16324d!important;color:#fff!important;border-bottom-color:var(--line);
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-gym .lane-title{background:#6d1a2c!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-away .lane-title{background:#6a4e16!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-baseball .lane-title{background:#1d5b3c!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-label h3,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-title h3,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-count{
+  color:#fff!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-icon,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-gym .lane-icon,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-away .lane-icon{
+  background:#ffffff26!important;color:#fff!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-day,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-more,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .facility-lane,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-scroller,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .small-button,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .nav-button,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) select,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .toolbar select{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-day.is-selected{
+  background:#3a1820!important;border-color:var(--red)!important;color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-day.is-today .month-date{
+  background:var(--gold);color:#1a1404;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-intro h2,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .month-selected-header h2,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .day-header h2,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .heading h1,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .overview-date{
+  color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head>div:first-child,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-axis{
+  background:#0f2033!important;color:var(--ink)!important;border-color:var(--line);
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head>.head-field,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head>.head-baseball,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head>.head-gym,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-head>div{
+  color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-label{
+  color:#d5e0ec!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-track,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-track.gym-track,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-track.baseball-track{
+  background-color:#102033!important;
+  background-image:repeating-linear-gradient(to bottom,transparent,transparent 59px,#2a415c 59px,#2a415c 60px);
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-bar,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .time-track.baseball-track .timeline-bar{
+  background:#1b3a58!important;border-color:#3d5d7c!important;color:#eef3f8!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-bar.game{
+  background:#4a1d28!important;border-color:#9f3a48!important;color:#fecdd3!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-point{
+  background:#16324d!important;border-color:#7ea0c0!important;color:#eef3f8!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-point.game{
+  background:#3a1820!important;border-color:#e8a0ad!important;color:#fecdd3!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-point .time-small,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-bar .time-small{
+  color:#d5e0ec!important;opacity:1;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip .chip-count,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip[data-lane="away"] .chip-count{
+  background:#8a5a12!important;color:#fff!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip[data-lane="field"] .chip-count{background:#1d4e89!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip[data-lane="baseball"] .chip-count{background:#1f7a4d!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-chip[data-lane="gym"] .chip-count{background:#c51232!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .tools-drawer,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #favoritesPanel,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .recent-changes{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .tools-drawer h2,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .favorite-controls label,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #favoriteHint,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #shareFeedback,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .schedule-change,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .schedule-change strong,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .recent-changes summary{
+  color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .tools-section h3,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .schedule-change small,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .schedule-change p{
+  color:var(--muted)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .favorite-chip{
+  background:#1d334c!important;color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .favorite-chip button{color:var(--ink)!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .favorite-controls select,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #favoritePicker,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #scheduleSearch,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .v2-search input{
+  background:transparent;color:var(--ink)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .v2-search input::placeholder,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) #scheduleSearch::placeholder{
+  color:#c5d2e0;opacity:1;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog h2,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog p,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog dd{
+  background:var(--card);color:var(--ink)!important;border-color:var(--line);
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog dt,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-source-note{
+  color:var(--muted)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog a{color:#f0d78a!important}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog .directions,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog .sheet-btn{
+  background:var(--gold)!important;color:#1a1404!important;border-color:var(--gold)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog .sheet-btn.alt{
+  background:#1d334c!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .game-dialog .close-game{
+  background:#1d334c!important;color:#fff!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .empty,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .lane-empty,
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .timeline-empty{
+  background:var(--paper)!important;color:var(--muted)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) footer{
+  background:var(--white)!important;color:var(--muted)!important;border-color:var(--line)!important;
+}
+:is(html[data-theme="dark"], html[data-resolved-theme="dark"]) .calendar-subscribe{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+@media (prefers-color-scheme:dark){
+  :is(html[data-theme="auto"], html:not([data-theme])){
+    color-scheme:dark;
+    --ink:#eef3f8;
+    --muted:#c5d2e0;
+    --line:#2a415c;
+    --paper:#081422;
+    --white:#102033;
+    --card:#13263c;
+    --shadow:0 10px 28px #0006;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .freshness,
+  :is(html[data-theme="auto"], html:not([data-theme])) .navigation .freshness,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-intro,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-swipe,
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-count,
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-count-summary,
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-weekday,
+  :is(html[data-theme="auto"], html:not([data-theme])) .day-header .count,
+  :is(html[data-theme="auto"], html:not([data-theme])) .filterlabel,
+  :is(html[data-theme="auto"], html:not([data-theme])) .toolbar .filterlabel{
+    color:var(--muted)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .freshness.stale{color:#f0b27a!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .notice{
+    background:#3a2d10;border-color:#8a6a22;color:#f3ddb0;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .when,
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event .when,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) #timelineView .event .when,
+  :is(html[data-theme="auto"], html:not([data-theme])) #timelineView .event .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) #gamesView .event .when,
+  :is(html[data-theme="auto"], html:not([data-theme])) #gamesView .event .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) .event .when,
+  :is(html[data-theme="auto"], html:not([data-theme])) .event .name{
+    color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event.game .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event.game .name,
+  :is(html[data-theme="auto"], html:not([data-theme])) #gamesView .event.game .name{
+    color:#fecdd3!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .description,
+  :is(html[data-theme="auto"], html:not([data-theme])) .event .description,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-open-hint{
+    color:var(--muted)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event,
+  :is(html[data-theme="auto"], html:not([data-theme])) #gamesView .event,
+  :is(html[data-theme="auto"], html:not([data-theme])) #timelineView .event{
+    background:var(--card)!important;border-color:var(--line)!important;color:var(--ink);
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event.game,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event.game,
+  :is(html[data-theme="auto"], html:not([data-theme])) #gamesView .event.game{
+    background:#3a1820!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .event .tag,
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .tag,
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .meta .tag:first-child,
+  :is(html[data-theme="auto"], html:not([data-theme])) #monthView .event .meta .tag:first-child{
+    background:#1d334c!important;color:#d6e1ee!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .event .meta .tag.badge-game,
+  :is(html[data-theme="auto"], html:not([data-theme])) #overviewView .event .meta .tag.badge-game{
+    background:#9f1239!important;color:#fff!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .away-maps-link{
+    background:var(--gold)!important;color:#1a1404!important;border-color:var(--gold)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-title,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-gym .lane-title,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-away .lane-title,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-baseball .lane-title{
+    background:#16324d!important;color:#fff!important;border-bottom-color:var(--line);
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-gym .lane-title{background:#6d1a2c!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-away .lane-title{background:#6a4e16!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-baseball .lane-title{background:#1d5b3c!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-label h3,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-title h3,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-count{
+    color:#fff!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-icon,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-gym .lane-icon,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-away .lane-icon{
+    background:#ffffff26!important;color:#fff!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-day,
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-more,
+  :is(html[data-theme="auto"], html:not([data-theme])) .facility-lane,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-scroller,
+  :is(html[data-theme="auto"], html:not([data-theme])) .small-button,
+  :is(html[data-theme="auto"], html:not([data-theme])) .nav-button,
+  :is(html[data-theme="auto"], html:not([data-theme])) select,
+  :is(html[data-theme="auto"], html:not([data-theme])) .toolbar select{
+    background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-day.is-selected{
+    background:#3a1820!important;border-color:var(--red)!important;color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-day.is-today .month-date{
+    background:var(--gold);color:#1a1404;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-intro h2,
+  :is(html[data-theme="auto"], html:not([data-theme])) .month-selected-header h2,
+  :is(html[data-theme="auto"], html:not([data-theme])) .day-header h2,
+  :is(html[data-theme="auto"], html:not([data-theme])) .heading h1,
+  :is(html[data-theme="auto"], html:not([data-theme])) .overview-date{
+    color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head>div:first-child,
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-axis{
+    background:#0f2033!important;color:var(--ink)!important;border-color:var(--line);
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head>.head-field,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head>.head-baseball,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head>.head-gym,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-head>div{
+    color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-label{
+    color:#d5e0ec!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-track,
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-track.gym-track,
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-track.baseball-track{
+    background-color:#102033!important;
+    background-image:repeating-linear-gradient(to bottom,transparent,transparent 59px,#2a415c 59px,#2a415c 60px);
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-bar,
+  :is(html[data-theme="auto"], html:not([data-theme])) .time-track.baseball-track .timeline-bar{
+    background:#1b3a58!important;border-color:#3d5d7c!important;color:#eef3f8!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-bar.game{
+    background:#4a1d28!important;border-color:#9f3a48!important;color:#fecdd3!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-point{
+    background:#16324d!important;border-color:#7ea0c0!important;color:#eef3f8!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-point.game{
+    background:#3a1820!important;border-color:#e8a0ad!important;color:#fecdd3!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-point .time-small,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-bar .time-small{
+    color:#d5e0ec!important;opacity:1;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip{
+    background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip .chip-count,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip[data-lane="away"] .chip-count{
+    background:#8a5a12!important;color:#fff!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip[data-lane="field"] .chip-count{background:#1d4e89!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip[data-lane="baseball"] .chip-count{background:#1f7a4d!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-chip[data-lane="gym"] .chip-count{background:#c51232!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .tools-drawer,
+  :is(html[data-theme="auto"], html:not([data-theme])) #favoritesPanel,
+  :is(html[data-theme="auto"], html:not([data-theme])) .recent-changes{
+    background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .tools-drawer h2,
+  :is(html[data-theme="auto"], html:not([data-theme])) .favorite-controls label,
+  :is(html[data-theme="auto"], html:not([data-theme])) #favoriteHint,
+  :is(html[data-theme="auto"], html:not([data-theme])) #shareFeedback,
+  :is(html[data-theme="auto"], html:not([data-theme])) .schedule-change,
+  :is(html[data-theme="auto"], html:not([data-theme])) .schedule-change strong,
+  :is(html[data-theme="auto"], html:not([data-theme])) .recent-changes summary{
+    color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .tools-section h3,
+  :is(html[data-theme="auto"], html:not([data-theme])) .schedule-change small,
+  :is(html[data-theme="auto"], html:not([data-theme])) .schedule-change p{
+    color:var(--muted)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .favorite-chip{
+    background:#1d334c!important;color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .favorite-chip button{color:var(--ink)!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .favorite-controls select,
+  :is(html[data-theme="auto"], html:not([data-theme])) #favoritePicker,
+  :is(html[data-theme="auto"], html:not([data-theme])) #scheduleSearch,
+  :is(html[data-theme="auto"], html:not([data-theme])) .v2-search input{
+    background:transparent;color:var(--ink)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .v2-search input::placeholder,
+  :is(html[data-theme="auto"], html:not([data-theme])) #scheduleSearch::placeholder{
+    color:#c5d2e0;opacity:1;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog h2,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog p,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog dd{
+    background:var(--card);color:var(--ink)!important;border-color:var(--line);
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog dt,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-source-note{
+    color:var(--muted)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog a{color:#f0d78a!important}
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog .directions,
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog .sheet-btn{
+    background:var(--gold)!important;color:#1a1404!important;border-color:var(--gold)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog .sheet-btn.alt{
+    background:#1d334c!important;color:var(--ink)!important;border-color:var(--line)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .game-dialog .close-game{
+    background:#1d334c!important;color:#fff!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .empty,
+  :is(html[data-theme="auto"], html:not([data-theme])) .lane-empty,
+  :is(html[data-theme="auto"], html:not([data-theme])) .timeline-empty{
+    background:var(--paper)!important;color:var(--muted)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) footer{
+    background:var(--white)!important;color:var(--muted)!important;border-color:var(--line)!important;
+  }
+  :is(html[data-theme="auto"], html:not([data-theme])) .calendar-subscribe{
+    background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+  }
+}
 @media print{
   html,
   html[data-theme="dark"],
