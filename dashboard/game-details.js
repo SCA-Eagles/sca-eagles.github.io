@@ -1,5 +1,5 @@
 import {gameKey,scheduleLink,shareLink} from './schedule-preferences.js';
-import {matchGame} from './game-match.js?v=20261227-v2g';
+import {matchGame} from './game-match.js?v=20261227-v2h';
 import {displayTeam,displayDetail} from './display.js';
 import {clock} from './logic.js';
 import {
@@ -21,9 +21,9 @@ function setup(){
  if(dialog)return;
  const style=node('style');style.textContent=`
  .game-clickable{cursor:pointer}.game-clickable:hover{outline:2px solid #a9bdd1;outline-offset:2px}.game-clickable:focus-visible{outline:3px solid #e2a338;outline-offset:3px}
- .game-open-hint{display:block;font-size:11px;font-weight:700;color:#345c82;margin-top:7px}
- .game-dialog{box-sizing:border-box;border:1px solid #cbd9e7;border-radius:18px;padding:24px;width:min(480px,calc(100% - 28px));max-height:85dvh;overflow:auto;color:#102e51;box-shadow:0 24px 80px #0004;font-family:inherit}
- .game-dialog::backdrop{background:#071b35a8}.game-dialog h2{margin:0 44px 14px 0;font-size:21px}.game-dialog p{line-height:1.5}.game-dialog dt{font-size:12px;font-weight:800;color:#5e7186;margin-top:18px}.game-dialog dd{margin:5px 0;font-size:16px}.game-dialog a{display:inline-block;color:#154c80;margin:8px 12px 0 0}.game-dialog .directions{background:#102e51;color:white;padding:12px 16px;border-radius:9px;text-decoration:none}.game-dialog .close-game{position:absolute;right:15px;top:13px;font:inherit;font-size:24px;width:40px;height:40px;border:0;border-radius:50%;background:#eef3f8;cursor:pointer}.game-source-note{font-size:12px;color:#5e7186}
+ .game-open-hint{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:7px}
+ .game-dialog{box-sizing:border-box;border:1px solid var(--line);border-radius:18px;padding:24px;width:min(480px,calc(100% - 28px));max-height:85dvh;overflow:auto;color:var(--ink);background:var(--card);box-shadow:0 24px 80px #0004;font-family:inherit}
+ .game-dialog::backdrop{background:#071b35a8}.game-dialog h2{margin:0 44px 14px 0;font-size:21px;color:var(--ink)}.game-dialog p{line-height:1.5}.game-dialog dt{font-size:12px;font-weight:800;color:var(--muted);margin-top:18px}.game-dialog dd{margin:5px 0;font-size:16px;color:var(--ink)}.game-dialog a{display:inline-block;color:#154c80;margin:8px 12px 0 0}.game-dialog .directions{background:#102e51;color:white;padding:12px 16px;border-radius:9px;text-decoration:none}.game-dialog .close-game{position:absolute;right:15px;top:13px;font:inherit;font-size:24px;width:40px;height:40px;border:0;border-radius:50%;background:#eef3f8;color:#102e51;cursor:pointer}.game-source-note{font-size:12px;color:var(--muted)}
  `;document.head.append(style);
  dialog=node('dialog');dialog.className='game-dialog game-sheet';dialog.id='gameDaySheet';dialog.setAttribute('aria-labelledby','game-details-title');
  heading=node('h2');heading.id='game-details-title';const close=node('button','×');close.type='button';close.className='close-game';close.setAttribute('aria-label','Close game details');close.onclick=()=>dialog.close();

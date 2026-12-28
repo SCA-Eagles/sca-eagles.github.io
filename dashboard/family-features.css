@@ -3,7 +3,7 @@
 .family-buttons,.favorite-controls,.favorite-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .family-buttons .small-button,.favorite-controls .small-button{min-height:44px;font-size:12px}
 #myTeamsToggle[aria-pressed=true]{background:#102e51;color:#fff;border-color:#102e51}
-#favoritesPanel,.recent-changes{border:1px solid #d5e0ec;background:white;border-radius:12px;padding:12px;color:#102e51}
+#favoritesPanel,.recent-changes{border:1px solid #d5e0ec;background:white;border-radius:12px;padding:12px;color:var(--ink)}
 html[data-resolved-theme="dark"] #favoritesPanel,html[data-resolved-theme="dark"] .recent-changes{background:#13263c;border-color:#2a415c;color:#eef3f8}
 html[data-resolved-theme="dark"] .favorite-chip{background:#1d334c;color:#eef3f8}
 html[data-resolved-theme="dark"] .favorite-chip button{color:#eef3f8}
@@ -11,7 +11,7 @@ html[data-resolved-theme="dark"] #gamesView .event{background:#13263c;border-col
 #favoriteHint,#shareFeedback,.favorite-controls label{font-size:12px;margin:0}
 #shareFeedback:empty{display:none}
 .favorite-list{margin:8px 0}.favorite-chip{display:inline-flex;align-items:center;gap:6px;border-radius:12px;background:#e8eff7;padding:5px 8px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
-.favorite-chip button{border:0;background:transparent;min-width:32px;min-height:32px;color:#102e51;font-size:18px}
+.favorite-chip button{border:0;background:transparent;min-width:32px;min-height:32px;color:var(--ink);font-size:18px}
 .favorite-controls select{min-width:0;max-width:100%;flex:1;padding:8px;border:1px solid #b8cbdc;border-radius:8px}
 .recent-changes{order:4;margin:0 0 14px}.recent-changes summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .schedule-change{border-top:1px solid #d5e0ec;padding:10px 0;overflow-wrap:anywhere}
