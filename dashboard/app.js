@@ -1,10 +1,10 @@
-import {enableGameDetails,showGame} from './game-details.js?v=20261227-v2h';
-import {displayTeam,displayDetail,displayTimeRange,badgeFor,isHiddenNote} from './display.js?v=20261127-named-tournament';
-import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,availableTeams,filtered,drawMonth} from './month-team.js?v=20261127-named-tournament';
-import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js?v=20261127-named-tournament';
+import {enableGameDetails,showGame} from './game-details.js';
+import {displayTeam,displayDetail,displayTimeRange,badgeFor,isHiddenNote} from './display.js';
+import {monthStart,moveMonth,monthTitle,buildCatalog,tagEvents,buildMonthModel,availableTeams,filtered,drawMonth} from './month-team.js';
+import { mondayFor, dayOffset, weekDays, niceDate, processSchedules, clock, parseRanges } from './logic.js';
 import {laneFor} from './lanes.js';
 import {phoenixDate,readPreferences,savePreferences,linkState,scheduleLink,visibleFor,shareLink,gameKey,readSnapshot,saveSnapshot,validSnapshot,VIEWS,TEAM_LIMIT} from './schedule-preferences.js';
-import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js?v=20261227-v2h';
+import {initV2,renderV2,applyV2EventFilters,getV2Filters} from './v2.js';
 
 const $ = id => document.getElementById(id);
 const todayIso=phoenixDate;

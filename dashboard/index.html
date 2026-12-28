@@ -4,15 +4,28 @@
 <meta name="theme-color" content="#102E51"><meta name="description" content="Scottsdale Christian Athletics daily dashboard, monthly calendar and facility timeline">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SCA Athletics">
 <title>SCA Athletics | Master Schedule</title>
+<script>
+(function(){
+  var pref='auto';
+  try{
+    var stored=localStorage.getItem('sca-theme-preference-v1');
+    if(stored==='light'||stored==='dark'||stored==='auto')pref=stored;
+  }catch(e){}
+  var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var resolved=pref==='dark'?'dark':pref==='light'?'light':prefersDark?'dark':'light';
+  document.documentElement.dataset.theme=pref;
+  document.documentElement.dataset.resolvedTheme=resolved;
+})();
+</script>
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
-<link rel="stylesheet" href="./styles.css?v=20261227-v2h">
-<link rel="stylesheet" href="./month-team.css?v=20261227-v2h">
-<link rel="stylesheet" href="./sca-homepage.css?v=20261227-v2h">
-<link rel="stylesheet" href="./ux.css?v=20261227-v2h">
-<link rel="stylesheet" href="./family-features.css?v=20261227-v2h">
-<link rel="stylesheet" href="./v2.css?v=20261227-v2h">
+<link rel="stylesheet" href="./styles.css?v=20261228-v2i">
+<link rel="stylesheet" href="./month-team.css?v=20261228-v2i">
+<link rel="stylesheet" href="./sca-homepage.css?v=20261228-v2i">
+<link rel="stylesheet" href="./ux.css?v=20261228-v2i">
+<link rel="stylesheet" href="./family-features.css?v=20261228-v2i">
+<link rel="stylesheet" href="./v2.css?v=20261228-v2i">
 </head><body>
 <div class="app">
 <header class="header">
@@ -102,7 +115,7 @@
   <button type="button" data-view="games" aria-selected="false">Games</button>
 </nav>
 
-<script type="module" src="./app.js?v=20261227-v2h"></script>
-<script type="module" src="./calendar-subscribe.js?v=20261227-v2h"></script>
-<script src="./sca-dashboard-actions.js?v=20261227-v2h" defer></script>
+<script type="module" src="./app.js?v=20261228-v2i"></script>
+<script type="module" src="./calendar-subscribe.js?v=20261228-v2i"></script>
+<script src="./sca-dashboard-actions.js?v=20261228-v2i" defer></script>
 </body></html>

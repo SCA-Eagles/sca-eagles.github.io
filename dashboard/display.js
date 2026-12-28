@@ -1,4 +1,4 @@
-import {clock, tournamentContextLabel} from './logic.js?v=20261127-named-tournament';
+import {clock, tournamentContextLabel} from './logic.js';
 
 // Display-only text cleanup. Never changes event data, team keys, filters or
 // calendar feeds; it only decides how names, details and badges read on screen.
