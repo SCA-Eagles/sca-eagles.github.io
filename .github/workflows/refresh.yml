@@ -22,11 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Set up Node
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Fetch and convert schedules
@@ -34,9 +35,7 @@ jobs:
           SCA_SCHOOL_YEAR: ${{ vars.SCA_SCHOOL_YEAR }}
           SCA_FACILITIES_URL: ${{ secrets.SCA_FACILITIES_URL }}
           SCA_TRANSPORTATION_URL: ${{ secrets.SCA_TRANSPORTATION_URL }}
-        run: |
-          npm run refresh
-          cp -R dashboard/. _site/
+        run: npm run refresh
       - name: Save refreshed schedule data to repository
         run: |
           git config user.name "github-actions[bot]"
@@ -49,6 +48,7 @@ jobs:
               continue
             fi
             git reset --mixed "origin/$GITHUB_REF_NAME"
+            git checkout "origin/$GITHUB_REF_NAME" -- dashboard/
             git add data/
             status=0
             node scripts/data-changed.mjs || status=$?
@@ -67,6 +67,7 @@ jobs:
             fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
           done
+          cp -R dashboard/. _site/
       - name: Set up Pages
         uses: actions/configure-pages@v6
       - name: Reject empty Pages files
