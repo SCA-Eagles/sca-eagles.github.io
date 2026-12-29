@@ -10018,12 +10018,12 @@
         "start": 960,
         "end": null,
         "title": "HS Boys JV Basketball — JV @ Heritage Academy Mesa",
-        "description": "HS Boys JV Basketball game\nJV team\nAway game\nOpponent: Heritage Academy Mesa\nGame time: 4:00pm\nMaster schedule: At Heritage Academy-Mesa 4:00pm",
+        "description": "HS Boys JV Basketball game\nJV team\nAway game\nOpponent: Heritage Academy Mesa\nDismissal: 2:20PM\nGame time: 4:00pm\nMaster schedule: At Heritage Academy-Mesa 4:00pm",
         "location": "Family Life Center",
         "teamKey": "HS|basketball|JV|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-29T23:31:14.721Z"
     },
     "f66b183b2b70@sca-eagles.github.io": {
       "active": true,
@@ -10242,12 +10242,12 @@
         "start": 960,
         "end": null,
         "title": "HS Boys Frosh Basketball — Frosh @ Gilbert Christian",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Gilbert Christian\nGame time: 4:00pm\nMaster schedule: at Gilbert Christian 4:00pm",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nAway game\nOpponent: Gilbert Christian\nDismissal: 1:53pm\nGame time: 4:00pm\nMaster schedule: at Gilbert Christian 4:00pm",
         "location": "Gilbert Christian",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-29T23:31:14.721Z"
     },
     "9ef29489cc39@sca-eagles.github.io": {
       "active": true,
