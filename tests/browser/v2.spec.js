@@ -246,10 +246,44 @@ test('away game rows offer a one-tap Maps link without opening game details',asy
   const errors=[];
   page.on('pageerror',err=>errors.push(String(err)));
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
-  await page.goto('/?view=games&date=2026-12-07');
+  const mockedNow='2027-01-11T18:00:00.000Z';
+  const facilities={
+    ok:true,
+    fetchedAt:mockedNow,
+    sheets:[{name:'Winter',rows:[
+      ['','Field Schedule','','','Baseball Field Schedule','','Gym Schedule',''],
+      ['Date','MS Football','MS Soccer','HS Girls Flag Football','MS Baseball','','HS Girls Varsity Basketball',''],
+      ['','','','','','Field Notes','','Gym Notes']
+    ]}]
+  };
+  const transportation={
+    ok:true,
+    fetchedAt:mockedNow,
+    sheets:[{name:'2026-2027 Transportation',rows:[
+      ['Date','Team','Dismissal','Time','Opponent','Home/Away','Venue','Transportation'],
+      ['Monday, January 11, 2027','HS-Varsity Boys Basketball','X','5:30pm','Away Opponent','A','Heritage High School','Van K'],
+      ['Monday, January 11, 2027','HS-Varsity Girls Basketball','X','TBD','Tournament Opponent','A','',''],
+      ['Monday, January 11, 2027','HS-JV Boys Basketball','X','4:00pm','Home Opponent','H','SCA','x']
+    ]}]
+  };
+  const status={
+    fetchedAt:mockedNow,
+    lastCheckedAt:mockedNow,
+    schedules:[{ok:true,fetchedAt:mockedNow},{ok:true,fetchedAt:mockedNow}]
+  };
+  await page.clock.install({time:new Date(mockedNow)});
+  await page.route(/\/(facilities|transportation|status|schedule-changes|game-locations)\.json/,async route=>{
+    const url=route.request().url();
+    if(url.includes('facilities.json')) return route.fulfill({contentType:'application/json',body:JSON.stringify(facilities)});
+    if(url.includes('transportation.json')) return route.fulfill({contentType:'application/json',body:JSON.stringify(transportation)});
+    if(url.includes('status.json')) return route.fulfill({contentType:'application/json',body:JSON.stringify(status)});
+    if(url.includes('game-locations.json')) return route.fulfill({contentType:'application/json',body:JSON.stringify({checkedAt:mockedNow,records:[]})});
+    return route.fulfill({contentType:'application/json',body:JSON.stringify({fetchedAt:mockedNow,entries:[],teams:[]})});
+  });
+  await page.goto('/?view=games&date=2027-01-11');
   await expect(page.locator('#freshness')).toContainText('Updated');
   await expect(page.locator('#gamesView')).toBeVisible();
-  const awayCard=page.locator('#gamesView .event.game').filter({hasText:'Phoenix Christian'}).first();
+  const awayCard=page.locator('#gamesView .event.game').filter({hasText:'Away Opponent'}).first();
   await expect(awayCard).toBeVisible();
   const maps=awayCard.locator('.away-maps-link');
   await expect(maps).toBeVisible();
@@ -267,14 +301,12 @@ test('away game rows offer a one-tap Maps link without opening game details',asy
   expect(popup.url()).toMatch(/google\.com\/maps\/search/);
   await popup.close();
   await expect(page.locator('#gameDaySheet')).toBeHidden();
-  const homeCard=page.locator('#gamesView .event.game').filter({hasText:'Gilbert Classical'}).first();
+  const homeCard=page.locator('#gamesView .event.game').filter({hasText:'Home Opponent'}).first();
   await expect(homeCard).toBeVisible();
   await expect(homeCard.locator('.away-maps-link')).toHaveCount(0);
-  await page.goto('/?view=games&date=2026-12-29');
-  await expect(page.locator('#freshness')).toContainText('Updated');
-  const tbdCard=page.locator('#gamesView .event.game').filter({hasText:'New Year Classic'}).first();
-  await expect(tbdCard).toBeVisible();
-  await expect(tbdCard.locator('.away-maps-link')).toHaveCount(0);
+  const noDestinationCard=page.locator('#gamesView .event.game').filter({hasText:'Tournament Opponent'}).first();
+  await expect(noDestinationCard).toBeVisible();
+  await expect(noDestinationCard.locator('.away-maps-link')).toHaveCount(0);
   expect(errors.filter(text=>!/game-locations|Failed to load resource|net::ERR/i.test(text))).toEqual([]);
 });
 
