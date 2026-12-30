@@ -12007,36 +12007,6 @@
         "location": "ALA Gilbert North",
         "teamKey": "HS|basketball|VARSITY|B|-"
       }
-    },
-    {
-      "kind": "added",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-27T17:31:32.397Z",
-      "before": null,
-      "after": {
-        "date": "2027-01-01",
-        "start": 660,
-        "end": 780,
-        "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      }
-    },
-    {
-      "kind": "added",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-27T17:31:32.397Z",
-      "before": null,
-      "after": {
-        "date": "2027-01-02",
-        "start": 660,
-        "end": 780,
-        "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 11-1pm",
-        "location": "Gym",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      }
     }
   ]
 }
