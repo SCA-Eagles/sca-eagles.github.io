@@ -9584,12 +9584,12 @@
         "start": 870,
         "end": null,
         "title": "HS Boys Frosh Basketball — Frosh vs North Valley Christian",
-        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: North Valley Christian\nGame time: 2:30pm\nMaster schedule: Vs.North Valley Christian 2:30pm",
+        "description": "HS Boys Frosh Basketball game\nFrosh team\nHome game\nOpponent: North Valley Christian\nDismissal: 1:45pm\nGame time: 2:30pm\nMaster schedule: Vs.North Valley Christian 2:30pm",
         "location": "SCA",
         "teamKey": "HS|basketball|FROSH|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-30T02:31:39.750Z"
     },
     "3da866b6686f@sca-eagles.github.io": {
       "active": true,
