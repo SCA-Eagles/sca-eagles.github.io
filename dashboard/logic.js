@@ -5,7 +5,7 @@ const MONTHS = ['january','february','march','april','may','june','july','august
 // numbers could assign teams incorrectly after Excel columns were deleted.
 const FACILITY_COLS = {};
 const SUPPORTED_SHEETS = new Set(['Fall', 'Winter', 'Spring', 'Summer']);
-function detectFacilityColumns(sheet) {
+export function detectFacilityColumns(sheet) {
   const top=(sheet.rows||[]).slice(0,5);
   const notesRow=top.findIndex(row => {
     const vals=(row||[]).map(x=>String(x??'').replace(/\s+/g,' ').trim());

@@ -92,6 +92,7 @@ jobs:
             status.json \
             facilities.json \
             transportation.json \
+            transportation_all.json \
             schedule-changes.json \
             calendars/index.json \
             calendars/all.ics

@@ -10,6 +10,30 @@ import { buildCatalog, tagEvents, resolveTeam, isHostSiteNote } from '../dashboa
 
 const BASE = 'https://sca-eagles.github.io';
 const TIME_ZONE = 'America/Phoenix';
+// Documented sport-default durations (minutes) for RFC 5545 DTEND when a timed
+// game or practice has a start time without an explicit end time.
+export const DEFAULT_DURATION_MINUTES = {
+  baseball: 120,
+  softball: 120,
+  football: 120,
+  'flag football': 90,
+  basketball: 90,
+  volleyball: 90,
+  soccer: 90,
+  golf: 120,
+  track: 120,
+  'cross country': 120,
+  swim: 120,
+  wrestling: 120,
+  tennis: 120,
+  spiritline: 90,
+  cheer: 90,
+  default: 90
+};
+export function defaultDurationMinutes(e) {
+  const sport = String(e?.teamKey || '').split('|')[1] || '';
+  return DEFAULT_DURATION_MINUTES[sport] ?? DEFAULT_DURATION_MINUTES.default;
+}
 const athleteSport = /\b(?:football|volleyball|soccer|baseball|softball|basketball|golf|swim(?:ming)?|tennis|track|wrestling|cheer|spiritline)\b|cross[\s-]*country/i;
 const asText = x => String(x ?? '').replace(/\s+/g, ' ').trim();
 const compact = x => asText(x).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -108,7 +132,7 @@ function rangePieces(text) {
   const pieces = starts.map((at, i) => text.slice(i ? at : 0, starts[i + 1] ?? text.length));
   return pieces.every(p => parseRanges(p).length === 1) ? pieces.map(asText) : [text];
 }
-function programEvent(e, team, index) {
+function programEvent(e, team, index, gameSeq = 0) {
   const sourceText = asText(e.detail);
   if (!sourceText || /^(?:x|n\/a|none|-)$/i.test(sourceText)) return [];
   const isGame = isFixture(e);
@@ -123,7 +147,7 @@ function programEvent(e, team, index) {
     // this is reliable for subscriptions but not a substitute for event IDs.
     // A second time slot in the same cell gets its own UID; the first keeps
     // the UID it has always had.
-    const baseID = isGame ? `game|${team.key}|${e.date}|${subteam}|${opponent}|${side}` :
+    const baseID = isGame ? `game|${team.key}|${e.date}|${subteam}|${opponent}|${side}` + (gameSeq > 0 ? `|game${gameSeq + 1}` : '') :
       `practice|${team.key}|${e.date}|${e.location || ''}|${index}` + (part ? `|slot${part}` : '');
     const key = hash(baseID);
     return {key,uid:`${key}@sca-eagles.github.io`,date:e.date,start,end,isGame,
@@ -214,10 +238,14 @@ export function collectEvents(fac,tran) {
   // Use the original note cells, since the dashboard's summarized note text
   // intentionally collapses newlines and cannot safely identify each team.
   events.push(...notePractices(fac,catalog));
-  const staged=[];
+  const staged=[],unresolvedTeams=new Set();
   const transportFor=(day,key)=>events.filter(x=>x.date===day&&x.teamId===key&&x.source==='transportation'&&x.type==='game');
   for(const event of events){
-    if(!event.teamId||event.type==='note'||event.syntheticSafety||event.syntheticNote)continue;
+    if(event.type==='note'||event.syntheticSafety||event.syntheticNote)continue;
+    if(!event.teamId){
+      if(event.team&&athleteSport.test(event.team))unresolvedTeams.add(asText(event.team));
+      continue;
+    }
     const team=catalog.all.find(t=>t.key===event.teamId) || resolveTeam(event.team,catalog);
     if(!team || !athleteSport.test(team.label))continue;
     if(isFixture(event) && event.source==='facilities') {
@@ -247,11 +275,21 @@ export function collectEvents(fac,tran) {
   // same day from collapsing into one UID.
   staged.sort((a,b)=>a.event.date.localeCompare(b.event.date)||a.team.key.localeCompare(b.team.key)||
     (a.event.start??9999)-(b.event.start??9999)||a.event.detail.localeCompare(b.event.detail));
-  const sequence=new Map(),mapped=[];
+  const sequence=new Map(),gameSequence=new Map(),mapped=[];
   for(const {event,team} of staged){
     const indexKey=`${event.date}|${team.key}|${event.source}|${event.location}`;
     const idx=sequence.get(indexKey)||0;sequence.set(indexKey,idx+1);
-    mapped.push(...programEvent(event,team,idx));
+    let gSeq=0;
+    if(isFixture(event)){
+      const srcText=asText(event.detail);
+      const rawOpp=event.source==='transportation'?asText(event.opponent):gameOpponent(srcText);
+      const opp=rawOpp.replace(/\s+(?:home|away)$/i,'');
+      const sd=event.source==='transportation'?(event.side==='H'?'Home':event.side==='A'?'Away':''):sideOf(srcText);
+      const sub=subteamOf(event.team)||subteamOf(srcText);
+      const gKey=`${event.source}|${team.key}|${event.date}|${sub}|${opp}|${sd}`;
+      gSeq=gameSequence.get(gKey)||0;gameSequence.set(gKey,gSeq+1);
+    }
+    mapped.push(...programEvent(event,team,idx,gSeq));
   }
   const unique=new Map();
   // Prioritize the transportation version if a duplicate game survives.
@@ -264,10 +302,12 @@ export function collectEvents(fac,tran) {
     const t=resolveTeam(staged.find(x=>x.team.key===e.teamKey)?.event.team||'',catalog);
     if(t)teams.set(t.key,t);
   }}
-  return {events:[...unique.values()],teams:[...teams.values()].sort((a,b)=>a.label.localeCompare(b.label))};
+  const unresolved=[...unresolvedTeams].sort();
+  if(unresolved.length)console.warn('Unresolved athletic teams:',unresolved.join(', '));
+  return {events:[...unique.values()],teams:[...teams.values()].sort((a,b)=>a.label.localeCompare(b.label)),unresolvedTeams:unresolved};
 }
 
-function calendarICS(name,items,fetchedAt) {
+export function calendarICS(name,items,fetchedAt) {
   const updated=new Date(fetchedAt);
   const stamp=updated.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/g,'');
   const rows=[
@@ -289,7 +329,10 @@ function calendarICS(name,items,fetchedAt) {
         'STATUS:TENTATIVE');
     }else{
       rows.push(`DTSTART;TZID=${TIME_ZONE}:${localStamp(e.date,e.start)}`);
-      if(e.end!==null)rows.push(`DTEND;TZID=${TIME_ZONE}:${localStamp(e.date,e.end)}`);
+      const endTotal=e.end!==null?e.end:e.start+defaultDurationMinutes(e);
+      const endDate=endTotal>=1440?dayOffset(e.date,Math.floor(endTotal/1440)):e.date;
+      const endMins=endTotal%1440;
+      rows.push(`DTEND;TZID=${TIME_ZONE}:${localStamp(endDate,endMins)}`);
     }
     if(e.location)rows.push(property('LOCATION',escapeICS(e.location)));
     rows.push('END:VEVENT');

@@ -58,7 +58,9 @@ export async function shareLink(url,title){
   try{await navigator.clipboard.writeText(url);return 'Schedule link copied.';}catch{window.prompt('Copy this schedule link:',url);return '';}
 }
 export function validSnapshot(s){
-  return Boolean(s?.fac?.ok&&s?.tran?.ok&&s?.status?.fetchedAt&&s.status.schedules?.every(x=>x.ok)&&
+  if(!s?.fac?.ok||!s?.tran?.ok||!s?.status?.fetchedAt||!Array.isArray(s.status.schedules)||!s.status.schedules.length)return false;
+  if(s.status.stale===true&&typeof s.status.staleNotice==='string'&&s.status.staleNotice.length>0)return true;
+  return Boolean(s.status.schedules.every(x=>x.ok)&&
     s.fac.fetchedAt===s.status.fetchedAt&&s.tran.fetchedAt===s.status.fetchedAt);
 }
 export function readSnapshot(storage){try{const s=JSON.parse(storage.getItem(SNAPSHOT_KEY)||'null');return validSnapshot(s)?s:null;}catch{return null;}}

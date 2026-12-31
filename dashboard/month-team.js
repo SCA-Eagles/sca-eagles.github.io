@@ -6,9 +6,9 @@ import {displayTeam,displayDetail,displayTimeRange,badgeFor} from './display.js'
 // The Master AD facility column headers are the authoritative filter taxonomy.
 // Transportation supplies individual game details without adding JV/color choices
 // when an existing master column already represents the program.
-import {mondayFor, dayOffset, niceDate, parseRanges, parseTime, clock, processSchedules} from './logic.js';
+import {mondayFor, dayOffset, niceDate, parseRanges, parseTime, clock, processSchedules, detectFacilityColumns} from './logic.js';
 
-const sports=/flag\s*football|cross\s*country|volleyball|basketball|football|baseball|softball|soccer|golf|swim(?:ming)?|wrestling|tennis|track/i;
+const sports=/flag\s*football|cross[\s-]*country|volleyball|basketball|football|baseball|softball|soccer|golf|swim(?:ming)?|wrestling|tennis|track|spiritline|cheer/i;
 const tidy=x=>String(x??'').replace(/\s+/g,' ').trim();
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const local=day=>new Date(`${day}T12:00:00`);
@@ -16,19 +16,20 @@ export const monthStart=day=>`${day.slice(0,7)}-01`;
 export function moveMonth(day,diff){const d=local(monthStart(day));d.setMonth(d.getMonth()+diff);return iso(d);}
 export const monthTitle=day=>niceDate(monthStart(day),{month:'long',year:'numeric'});
 const schoolText=x=>/\b(?:MS|MIDDLE SCHOOL)\b/i.test(x)?'MS':/5\s*\/\s*6|5TH|6TH/i.test(x)?'EL':/\b(?:HS|HIGH SCHOOL)\b/i.test(x)?'HS':null;
-const sportText=x=>{const s=tidy(x).toLowerCase();return /\bflag\b/.test(s)?'flag football':s.match(sports)?.[0].replace(/\s+/g,' ')||'';};
+const sportText=x=>{const s=tidy(x).toLowerCase();if(/\bflag\b/.test(s))return 'flag football';const m=s.match(sports);return m?m[0].replace(/[\s-]+/g,' ').replace(/^swimming$/,'swim'):'';};
 function traits(raw){
-  const s=tidy(raw).replace(/\bJV\s*1\b/i,'JV').replace(/\b5\s*\/\s*6TH\b/i,'5/6');
+  const s=tidy(raw).replace(/\b(HS|MS)\s*-\s*/ig,'$1 ').replace(/\bJV\s*1\b/i,'JV').replace(/\b5\s*\/\s*6TH\b/i,'5/6');
   const sport=sportText(s);
   const school=schoolText(s)||(/\b(?:JV|VARSITY|FROSH|BOYS SOCCER|GIRLS SOCCER|GIRLS FLAG FOOTBALL)\b/i.test(s)?'HS':null);
-  const level=/\bJV\b/i.test(s)?'JV':/\bVARSITY\b/i.test(s)?'VARSITY':/\bFROSH\b/i.test(s)?'FROSH':'';
+  let level=/\bJV\b/i.test(s)?'JV':/\bVARSITY\b/i.test(s)?'VARSITY':/\bFROSH\b/i.test(s)?'FROSH':'';
+  if(sport==='swim'&&school==='HS'&&level==='VARSITY')level='';
   const gender=/\bGIRLS?\b/i.test(s)?'G':/\bBOYS?\b/i.test(s)?'B':'';
   const color=/\bWHITE\s*\/\s*GOLD\b/i.test(s)?'WHITE/GOLD':s.match(/\b(?:RED|BLUE|WHITE|GOLD)\b/i)?.[0].toUpperCase()||'';
   return {sport,school,level,gender,color};
 }
 const keyOf=t=>[t.school||'?',t.sport,t.level||'-',t.gender||'-',t.color||'-'].join('|');
 const friendly=s=>tidy(s).toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Hs|Ms|Jv)\b/g,x=>x.toUpperCase()).replace(/\b5\/6th\b/i,'5/6th').replace(/\bJv1\b/i,'JV');
-function nameFor(raw,t){const s=tidy(raw).replace(/\bJV\s*1\b/ig,'JV');return (/\b(?:HS|MS|5\/6|5TH|6TH)\b/i.test(s)?'':(t.school==='HS'?'HS ':t.school==='MS'?'MS ':''))+friendly(s);}
+function nameFor(raw,t){let s=tidy(raw).replace(/\b(HS|MS)\s*-\s*/ig,'$1 ').replace(/\bJV\s*1\b/ig,'JV');if(t.sport==='swim'&&t.school==='HS'&&!t.level)s=s.replace(/\bVarsity\s+/i,'');return (/\b(?:HS|MS|5\/6|5TH|6TH)\b/i.test(s)?'':(t.school==='HS'?'HS ':t.school==='MS'?'MS ':''))+friendly(s);}
 function isTeamHeader(text){const x=tidy(text);return sports.test(x)&&!/(?:FIELD NOTES|GYM NOTES|SCHEDULE|SCORE|FIELD SCHEDULE)/i.test(x);}
 function validSheetDates(sheet){
   const ds=(sheet.rows||[]).map(row=>String(row[0]||'')).filter(s=>/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),/i.test(s))
@@ -40,7 +41,7 @@ export function buildCatalog(facilities){
   for(const s of facilities.sheets||[]){
     if(!['Fall','Winter','Spring'].includes(s.name))continue;
     const dates=validSheetDates(s);if(!dates)continue;
-    const head=s.rows[s.name==='Spring'?0:1]||[];
+    let head=[];try{head=s.rows[detectFacilityColumns(s).labels]||[];}catch{head=(s.rows||[]).slice(0,4).find(r=>(r||[]).some(isTeamHeader))||[];}
     const teams=[];
     for(const raw of head){
       if(!isTeamHeader(raw))continue;

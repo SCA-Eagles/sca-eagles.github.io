@@ -1,0 +1,36 @@
+name: Keep scheduled workflows active
+
+# GitHub disables scheduled workflows after 60 days without a repository commit
+# (for example, during summer break when schedule data does not change).
+# This monthly guard makes a lightweight empty commit only if the last commit
+# is over 45 days old.
+on:
+  schedule:
+    - cron: '0 10 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Check days since last commit
+        run: |
+          last_epoch=$(git log -1 --format=%ct)
+          now_epoch=$(date +%s)
+          age_days=$(( (now_epoch - last_epoch) / 86400 ))
+          echo "Days since last commit: $age_days"
+          if [ "$age_days" -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep scheduled workflows active"
+            git push origin HEAD:main
+          else
+            echo "Recent commit within 45 days; no keepalive commit needed."
+          fi
