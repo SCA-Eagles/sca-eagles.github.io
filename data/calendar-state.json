@@ -9829,33 +9829,47 @@
       "sequence": 0,
       "modified": "2026-12-27T17:31:32.397Z"
     },
+    "9b346f920ed7@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-04",
+        "start": 1140,
+        "end": 1230,
+        "title": "HS Boys JV Basketball — Practice",
+        "description": "HS Boys JV Basketball practice\nMaster Schedule entry: 7:00pm-8:30pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|JV|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T17:01:13.695Z"
+    },
     "0f9956da9adc@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2027-01-04",
-        "start": 990,
-        "end": 1110,
+        "start": 1020,
+        "end": 1140,
         "title": "HS Boys Varsity Basketball — Practice",
-        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 5:00pm-7:00pm",
         "location": "Gym",
         "teamKey": "HS|basketball|VARSITY|B|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T17:01:13.695Z"
     },
     "b01f761bcdfe@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2027-01-04",
         "start": 900,
-        "end": 990,
+        "end": 1020,
         "title": "HS Girls Varsity Basketball — Practice",
-        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-5:00PM",
         "location": "Gym",
         "teamKey": "HS|basketball|VARSITY|G|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T17:01:13.695Z"
     },
     "2c87c2e139c6@sca-eagles.github.io": {
       "active": true,
@@ -12341,6 +12355,67 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "HS|basketball|JV|B|-",
+      "detectedAt": "2026-12-31T17:01:13.695Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-04",
+        "start": 1140,
+        "end": 1230,
+        "title": "HS Boys JV Basketball — Practice",
+        "description": "HS Boys JV Basketball practice\nMaster Schedule entry: 7:00pm-8:30pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|JV|B|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|VARSITY|B|-",
+      "detectedAt": "2026-12-31T17:01:13.695Z",
+      "before": {
+        "date": "2027-01-04",
+        "start": 990,
+        "end": 1110,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 4:30pm-6:30pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      },
+      "after": {
+        "date": "2027-01-04",
+        "start": 1020,
+        "end": 1140,
+        "title": "HS Boys Varsity Basketball — Practice",
+        "description": "HS Boys Varsity Basketball practice\nMaster Schedule entry: 5:00pm-7:00pm",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|B|-"
+      }
+    },
+    {
+      "kind": "updated",
+      "teamKey": "HS|basketball|VARSITY|G|-",
+      "detectedAt": "2026-12-31T17:01:13.695Z",
+      "before": {
+        "date": "2027-01-04",
+        "start": 900,
+        "end": 990,
+        "title": "HS Girls Varsity Basketball — Practice",
+        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-4:30PM",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      },
+      "after": {
+        "date": "2027-01-04",
+        "start": 900,
+        "end": 1020,
+        "title": "HS Girls Varsity Basketball — Practice",
+        "description": "HS Girls Varsity Basketball practice\nMaster Schedule entry: 3:00PM-5:00PM",
+        "location": "Gym",
+        "teamKey": "HS|basketball|VARSITY|G|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "MS|cross country|-|-|-",
