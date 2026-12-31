@@ -29,6 +29,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "f52312b56ed5@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-01",
+        "start": 540,
+        "end": 930,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 9am-3:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "80a184af40e3@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -42,6 +56,34 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "6e10aaa50580@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-02",
+        "start": 540,
+        "end": 930,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 9am-3:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
+    "63efe30a99d1@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-02",
+        "start": 1080,
+        "end": 1170,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 6-7:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "7c967880d560@sca-eagles.github.io": {
       "active": true,
@@ -57,6 +99,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "3ab0679bd69f@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-03",
+        "start": 540,
+        "end": 930,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 9am-3:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "66382024261e@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -70,6 +126,34 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "4371643a60ec@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-04",
+        "start": 540,
+        "end": 930,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 9am-3:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
+    "511979e29ccd@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-04",
+        "start": 1080,
+        "end": 1170,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 6-7:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "3265b8b4aa26@sca-eagles.github.io": {
       "active": true,
@@ -85,6 +169,34 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "ddadcbd826d2@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-05",
+        "start": 540,
+        "end": 930,
+        "title": "5th/6th Grade Girls Basketball — Practice",
+        "description": "5th/6th Grade Girls Basketball practice\nMaster Schedule entry: 9am-3:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|G|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
+    "38998caf3358@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-08",
+        "start": 420,
+        "end": 1050,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 7:00AM-5:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "abe39c54e312@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -98,6 +210,34 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "b34f78afbb7d@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-09",
+        "start": 420,
+        "end": 1050,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 7:00AM-5:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
+    "5d860fde51ae@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-09",
+        "start": 1080,
+        "end": 1170,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 6-7:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "a0fd81b9a137@sca-eagles.github.io": {
       "active": true,
@@ -113,6 +253,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "962d97374e26@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-10",
+        "start": 420,
+        "end": 1050,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 7:00AM-5:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "162a788a2f95@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -127,6 +281,34 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "4ed8706f7cd0@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-11",
+        "start": 420,
+        "end": 1050,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 7:00AM-5:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
+    "448ba7a5f3b7@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-11",
+        "start": 1080,
+        "end": 1170,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 6-7:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "4bd4b57ff390@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -140,6 +322,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "2e401f7f4932@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-12",
+        "start": 420,
+        "end": 1050,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 7:00AM-5:30PM",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "fcca02ca94fc@sca-eagles.github.io": {
       "active": true,
@@ -225,6 +421,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "2f983a7cb921@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-24",
+        "start": null,
+        "end": null,
+        "title": "Spiritline @ TSC Camp",
+        "description": "Spiritline game\nAway game\nOpponent: TSC Camp\nDismissal: TBD\nTransportation: Van K\nGame time: TBD",
+        "location": "Tempe",
+        "teamKey": "?|spiritline|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "34a4dfbe937b@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -239,6 +449,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "936ea149b5a1@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-25",
+        "start": null,
+        "end": null,
+        "title": "Spiritline @ TSC Camp",
+        "description": "Spiritline game\nAway game\nOpponent: TSC Camp\nDismissal: TBD\nTransportation: Van K\nGame time: TBD",
+        "location": "Tempe",
+        "teamKey": "?|spiritline|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "cfcab5c842b4@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -252,6 +476,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "b70eed1963ed@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-06-26",
+        "start": null,
+        "end": null,
+        "title": "Spiritline @ TSC Camp",
+        "description": "Spiritline game\nAway game\nOpponent: TSC Camp\nDismissal: TBD\nTransportation: 2 Vans\nGame time: TBD",
+        "location": "Tempe",
+        "teamKey": "?|spiritline|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "4051d377c0cc@sca-eagles.github.io": {
       "active": true,
@@ -294,6 +532,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "01a3a1501b69@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-08-04",
+        "start": null,
+        "end": null,
+        "title": "Spiritline @ TBD",
+        "description": "Spiritline game\nAway game\nOpponent: TBD\nDismissal: TBD",
+        "location": "Venue TBD",
+        "teamKey": "?|spiritline|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "84a12fc34555@sca-eagles.github.io": {
       "active": true,
@@ -1162,6 +1414,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "f62918f186d0@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-08-21",
+        "start": 1080,
+        "end": 1230,
+        "title": "5th Grade Boys Basketball — Practice",
+        "description": "5th Grade Boys Basketball practice\nMaster Schedule entry: 6:00pm-8:30pm",
+        "location": "Gym",
+        "teamKey": "EL|basketball|-|B|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "e053a3a3de91@sca-eagles.github.io": {
       "active": true,
@@ -3073,13 +3339,13 @@
         "date": "2026-09-17",
         "start": 1005,
         "end": null,
-        "title": "HS-Cross Country @ Valley Christian",
-        "description": "HS-Cross Country game\nAway game\nOpponent: Valley Christian\nDismissal: 2:30pm\nTransportation: Bus 2\nGame time: 4:45pm",
+        "title": "HS Cross Country @ Valley Christian",
+        "description": "HS Cross Country game\nAway game\nOpponent: Valley Christian\nDismissal: 2:30pm\nTransportation: Bus 2\nGame time: 4:45pm",
         "location": "Desert Foothills Park",
         "teamKey": "HS|cross country|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "2270f1259bb8@sca-eagles.github.io": {
       "active": true,
@@ -3801,13 +4067,13 @@
         "date": "2026-09-25",
         "start": null,
         "end": null,
-        "title": "HS-Cross Country @ Desert Twilight Festival",
-        "description": "HS-Cross Country game\nAway game\nOpponent: Desert Twilight Festival\nTransportation: Van D\nGame time: TBD",
+        "title": "HS Cross Country @ Desert Twilight Festival",
+        "description": "HS Cross Country game\nAway game\nOpponent: Desert Twilight Festival\nTransportation: Van D\nGame time: TBD",
         "location": "TBD",
         "teamKey": "HS|cross country|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "a1a586cecc14@sca-eagles.github.io": {
       "active": true,
@@ -4795,13 +5061,13 @@
         "date": "2026-10-09",
         "start": 540,
         "end": null,
-        "title": "HS-Cross Country @ TBD",
-        "description": "HS-Cross Country game\nAway game\nOpponent: TBD\nDismissal: 8:30am\nTransportation: Van D\nGame time: 9:00am",
+        "title": "HS Cross Country @ TBD",
+        "description": "HS Cross Country game\nAway game\nOpponent: TBD\nDismissal: 8:30am\nTransportation: Van D\nGame time: 9:00am",
         "location": "Gilbert CrossRoads Park",
         "teamKey": "HS|cross country|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "1d2fe69b367a@sca-eagles.github.io": {
       "active": true,
@@ -5727,19 +5993,19 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
-    "3e45e77cb24d@sca-eagles.github.io": {
+    "1fa625072314@sca-eagles.github.io": {
       "active": true,
       "value": {
         "date": "2026-10-27",
         "start": 990,
         "end": null,
-        "title": "HS-Varsity Swim — Varsity @ PCDS",
-        "description": "HS-Varsity Swim game\nVarsity team\nAway game\nOpponent: PCDS\nGame time: 4:30pm",
+        "title": "HS Swim — Varsity @ PCDS",
+        "description": "HS Swim game\nVarsity team\nAway game\nOpponent: PCDS\nGame time: 4:30pm",
         "location": "PCDS",
-        "teamKey": "HS|swim|VARSITY|-|-"
+        "teamKey": "HS|swim|-|-|-"
       },
       "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "50de7aaf1940@sca-eagles.github.io": {
       "active": true,
@@ -6195,13 +6461,13 @@
         "date": "2026-11-05",
         "start": 600,
         "end": null,
-        "title": "HS-Cross Country @ AIA Sectional-Crossroads",
-        "description": "HS-Cross Country game\nAway game\nOpponent: AIA Sectional-Crossroads\nDismissal: 8:00am\nTransportation: Van D\nGame time: 10:00AM",
+        "title": "HS Cross Country @ AIA Sectional-Crossroads",
+        "description": "HS Cross Country game\nAway game\nOpponent: AIA Sectional-Crossroads\nDismissal: 8:00am\nTransportation: Van D\nGame time: 10:00AM",
         "location": "Crossroads District Park",
         "teamKey": "HS|cross country|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "3e630530d936@sca-eagles.github.io": {
       "active": true,
@@ -6699,13 +6965,13 @@
         "date": "2026-11-14",
         "start": 560,
         "end": null,
-        "title": "HS-Cross Country @ State Meet",
-        "description": "HS-Cross Country game\nAway game\nOpponent: State Meet\nGame time: 9:20AM",
+        "title": "HS Cross Country @ State Meet",
+        "description": "HS Cross Country game\nAway game\nOpponent: State Meet\nGame time: 9:20AM",
         "location": "Cave Creek Golf Course",
         "teamKey": "HS|cross country|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "c534ea1c2e3d@sca-eagles.github.io": {
       "active": true,
@@ -8793,6 +9059,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "cf2427eacddc@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-09",
+        "start": 960,
+        "end": null,
+        "title": "MS Cross-Country @ Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Meet\nDismissal: 2:15PM\nTransportation: Van D\nGame time: 4:00PM",
+        "location": "Paseo Highlands Park",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "c972d016bb74@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -8975,6 +9255,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "e59263a9e07e@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-12",
+        "start": null,
+        "end": null,
+        "title": "HS Spiritline @ USA Spirit Regionals",
+        "description": "HS Spiritline game\nAway game\nOpponent: USA Spirit Regionals\nTransportation: Van K, Van D\nGame time: x",
+        "location": "Deer Valley High School",
+        "teamKey": "HS|spiritline|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "f8482e7bb8cb@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -9044,6 +9338,20 @@
       },
       "sequence": 2,
       "modified": "2026-12-14T19:31:28.303Z"
+    },
+    "329ffa93c82b@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2026-12-14",
+        "start": 900,
+        "end": null,
+        "title": "MS Cross-Country @ North Valley Christian Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: North Valley Christian Meet\nDismissal: 1:30PM\nTransportation: Van K\nGame time: 3:00PM",
+        "location": "Anthem Community Park",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "e1f0b022fc0e@sca-eagles.github.io": {
       "active": true,
@@ -9745,6 +10053,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "7af79e059995@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-06",
+        "start": 960,
+        "end": null,
+        "title": "MS Cross-Country @ Valley Christian Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Valley Christian Meet\nDismissal: 2:20PM\nTransportation: Van D\nGame time: 4:00PM",
+        "location": "Kiwanis Park",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "cb7a57ba4bc4@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -10417,6 +10739,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "93c6a064af4d@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-14",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ Gilbert Christian Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Gilbert Christian Meet",
+        "location": "Gilbert Youth Soccer Association",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "c4155ec8e379@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -10612,6 +10948,20 @@
       },
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
+    },
+    "b3ea6b7cee4d@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-19",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ Christ Greenfield Host",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Christ Greenfield Host",
+        "location": "Venue TBD",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
     },
     "6395df798e9c@sca-eagles.github.io": {
       "active": true,
@@ -11341,6 +11691,20 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "7324f7c19541@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-30",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ League Championship",
+        "description": "MS Cross-Country game\nAway game\nOpponent: League Championship",
+        "location": "Venue TBD",
+        "teamKey": "MS|cross country|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-31T01:31:11.073Z"
+    },
     "f5249eb11701@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -11705,6 +12069,21 @@
       "sequence": 0,
       "modified": "2026-12-02T00:39:58.229Z"
     },
+    "3e45e77cb24d@sca-eagles.github.io": {
+      "active": false,
+      "value": {
+        "date": "2026-10-27",
+        "start": 990,
+        "end": null,
+        "title": "HS-Varsity Swim — Varsity @ PCDS",
+        "description": "HS-Varsity Swim game\nVarsity team\nAway game\nOpponent: PCDS\nGame time: 4:30pm",
+        "location": "PCDS",
+        "teamKey": "HS|swim|VARSITY|-|-"
+      },
+      "sequence": 0,
+      "modified": "2026-12-02T00:39:58.229Z",
+      "removedAt": "2026-12-31T01:31:11.073Z"
+    },
     "d82625ea11ff@sca-eagles.github.io": {
       "active": false,
       "value": {
@@ -11962,6 +12341,66 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|cross country|-|-|-",
+      "detectedAt": "2026-12-31T01:31:11.073Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-06",
+        "start": 960,
+        "end": null,
+        "title": "MS Cross-Country @ Valley Christian Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Valley Christian Meet\nDismissal: 2:20PM\nTransportation: Van D\nGame time: 4:00PM",
+        "location": "Kiwanis Park",
+        "teamKey": "MS|cross country|-|-|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "MS|cross country|-|-|-",
+      "detectedAt": "2026-12-31T01:31:11.073Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-14",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ Gilbert Christian Meet",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Gilbert Christian Meet",
+        "location": "Gilbert Youth Soccer Association",
+        "teamKey": "MS|cross country|-|-|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "MS|cross country|-|-|-",
+      "detectedAt": "2026-12-31T01:31:11.073Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-19",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ Christ Greenfield Host",
+        "description": "MS Cross-Country game\nAway game\nOpponent: Christ Greenfield Host",
+        "location": "Venue TBD",
+        "teamKey": "MS|cross country|-|-|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "MS|cross country|-|-|-",
+      "detectedAt": "2026-12-31T01:31:11.073Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-30",
+        "start": null,
+        "end": null,
+        "title": "MS Cross-Country @ League Championship",
+        "description": "MS Cross-Country game\nAway game\nOpponent: League Championship",
+        "location": "Venue TBD",
+        "teamKey": "MS|cross country|-|-|-"
+      }
+    },
     {
       "kind": "updated",
       "teamKey": "HS|basketball|VARSITY|B|-",
