@@ -12475,52 +12475,6 @@
         "location": "Venue TBD",
         "teamKey": "MS|cross country|-|-|-"
       }
-    },
-    {
-      "kind": "updated",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-28T22:31:39.969Z",
-      "before": {
-        "date": "2026-12-29",
-        "start": null,
-        "end": null,
-        "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
-        "location": "TBD",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      },
-      "after": {
-        "date": "2026-12-29",
-        "start": null,
-        "end": null,
-        "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
-        "location": "ALA Gilbert North",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      }
-    },
-    {
-      "kind": "updated",
-      "teamKey": "HS|basketball|VARSITY|B|-",
-      "detectedAt": "2026-12-28T22:31:39.969Z",
-      "before": {
-        "date": "2026-12-30",
-        "start": null,
-        "end": null,
-        "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
-        "location": "TBD",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      },
-      "after": {
-        "date": "2026-12-30",
-        "start": null,
-        "end": null,
-        "title": "HS Boys Varsity Basketball — Varsity @ New Year Classic",
-        "description": "HS Boys Varsity Basketball game\nVarsity team\nAway game\nOpponent: New Year Classic\nTransportation: Van K\nGame time: TBD\nMaster schedule: at Tournament",
-        "location": "ALA Gilbert North",
-        "teamKey": "HS|basketball|VARSITY|B|-"
-      }
     }
   ]
 }
