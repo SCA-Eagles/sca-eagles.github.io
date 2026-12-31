@@ -21,6 +21,7 @@ let monthFocus=monthStart(selected),monthModel={events:[]};
 let teamFilter=initial.team,teamChoices=[],lastTeamOptions='';
 let lastFetched='';
 let lastChecked='';
+let lastGood='';
 let statusStale=false,statusNotice='';
 let loading=false;
 let familyEvents=[];
@@ -84,12 +85,14 @@ function rebuild(){
   lastFetched=status.fetchedAt;
   lastChecked=status.lastCheckedAt||status.fetchedAt;
   statusStale=Boolean(status.stale||status.schedules?.some(x=>!x.ok||x.stale));
+  lastGood=status.schedules?.filter(x=>!x.ok||x.stale).map(x=>x.fetchedAt).filter(Boolean).sort()[0]||lastFetched;
   statusNotice=status.staleNotice||status.notice||'';
   recentChanges=changes?.fetchedAt===lastFetched?changes.entries||[]:[];
 }
 function setFreshness(offline=false){
   const age=Date.now()-Date.parse(lastChecked),stale=offline||statusStale||!Number.isFinite(age)||age<0||age>90*60000;
-  const date=lastChecked?new Date(lastChecked).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'}):'unknown';
+  const displayStamp=statusStale&&lastGood?lastGood:lastChecked;
+  const date=displayStamp?new Date(displayStamp).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'}):'unknown';
   $('freshness').textContent=(offline?'Offline / saved schedule · ':statusStale?'⚠ Showing saved schedule · ':stale?'⚠ Schedule may be outdated · ':'Updated ')+date+' AZ';
   $('freshness').classList.toggle('stale',stale);
   if(offline)setNotice('Showing the last complete published schedule saved on this device. It may have changed.');

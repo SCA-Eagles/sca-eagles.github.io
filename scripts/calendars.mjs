@@ -243,7 +243,7 @@ export function collectEvents(fac,tran) {
   for(const event of events){
     if(event.type==='note'||event.syntheticSafety||event.syntheticNote)continue;
     if(!event.teamId){
-      if(event.team&&athleteSport.test(event.team))unresolvedTeams.add(asText(event.team));
+      if(event.sheet!=='Summer'&&event.team&&athleteSport.test(event.team))unresolvedTeams.add(asText(event.team));
       continue;
     }
     const team=catalog.all.find(t=>t.key===event.teamId) || resolveTeam(event.team,catalog);
@@ -357,5 +357,5 @@ export async function generateCalendars(fac,tran,siteDir,fetchedAt,previousState
   await fs.writeFile(path.join(folder,'index.json'),JSON.stringify(manifest,null,2));
   console.log(`Published ${manifest.teams.length} team calendar subscriptions and ${all.length} athletics events`);
   await fs.writeFile(path.join(siteDir,'schedule-changes.json'),JSON.stringify({fetchedAt,entries:history,teams:teams.map(({key,label,traits})=>({key,label,traits}))},null,2));
-  return {manifest,state};
+  return {manifest,state,unresolvedTeams:collected.unresolvedTeams};
 }

@@ -17,13 +17,19 @@ const headers = {
   'cache-control': 'no-cache'
 };
 
+function formatPhoenixTimestamp(iso){
+  const ms=Date.parse(iso);
+  if(!Number.isFinite(ms))return String(iso||'unknown');
+  return new Date(ms).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Phoenix'})+' AZ';
+}
+
 function downloadableUrl(url){const u=new URL(url);u.searchParams.set('download','1');return u.toString();}
 
 export async function fetchWorkbook(url){
   if(!url)throw new Error('Missing workbook source secret');
   const cookieFetch=makeFetchCookie(fetch,new CookieJar());
-  const landing=await cookieFetch(url,{headers:{...headers,accept:'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'},redirect:'follow'});
-  const response=await cookieFetch(downloadableUrl(url),{headers:{...headers,referer:landing.url||url},redirect:'follow'});
+  const landing=await cookieFetch(url,{headers:{...headers,accept:'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'},redirect:'follow',signal:AbortSignal.timeout(30000)});
+  const response=await cookieFetch(downloadableUrl(url),{headers:{...headers,referer:landing.url||url},redirect:'follow',signal:AbortSignal.timeout(30000)});
   if(!response.ok)throw new Error(`Workbook download failed with HTTP ${response.status}`);
   const bytes=Buffer.from(await response.arrayBuffer());
   if(bytes.length<4||bytes[0]!==0x50||bytes[1]!==0x4b)throw new Error('Workbook link did not return an XLSX file');
@@ -141,13 +147,20 @@ export async function runRefresh({
           await fs.writeFile(path.join(siteDir,'transportation_all.json'),JSON.stringify(prevAll,null,2));
         }
         statuses.push({key,label:source.label,ok:false,stale:true,fetchedAt:prev.fetchedAt,lastAttemptAt:fetchedAt,error:safeMessage});
-        staleReasons.push(`${source.label} could not refresh (${safeMessage}); showing last good data from ${prev.fetchedAt}`);
+        staleReasons.push(`${source.label} could not refresh (${safeMessage}); showing last good data from ${formatPhoenixTimestamp(prev.fetchedAt)}`);
       }else{
         statuses.push({key,label:source.label,ok:false,fetchedAt,error:safeMessage});
         throw new Error(`${source.label} refresh failed with no last good data: ${safeMessage}`);
       }
     }
   }
+
+  const fac=JSON.parse(await fs.readFile(path.join(siteDir,'facilities.json'),'utf8'));
+  const tran=JSON.parse(await fs.readFile(path.join(siteDir,'transportation.json'),'utf8'));
+  let previousState=null;
+  try{previousState=JSON.parse(await fs.readFile(path.join(dataDir,'calendar-state.json'),'utf8'));}catch(err){if(err.code!=='ENOENT')throw err;}
+  const {state,unresolvedTeams=[]}=await generateCalendars(fac,tran,siteDir,fetchedAt,previousState);
+  if(unresolvedTeams.length)notices.push(`Unresolved athletic team(s) omitted from calendars: ${unresolvedTeams.join(', ')}`);
 
   const stale=statuses.some(s=>!s.ok);
   const staleNotice=stale?staleReasons.join(' · '):null;
@@ -157,6 +170,7 @@ export async function runRefresh({
     fetchedAt,
     lastCheckedAt,
     stale,
+    unresolvedTeams,
     ...(staleNotice?{staleNotice}:{}),
     ...(notice?{notice}:{}),
     schedules:statuses
@@ -165,11 +179,6 @@ export async function runRefresh({
   await fs.writeFile(path.join(dataDir,'status.json'),JSON.stringify(statusPayload,null,2));
   await fs.writeFile(path.join(siteDir,'.nojekyll'),'');
 
-  const fac=JSON.parse(await fs.readFile(path.join(siteDir,'facilities.json'),'utf8'));
-  const tran=JSON.parse(await fs.readFile(path.join(siteDir,'transportation.json'),'utf8'));
-  let previousState=null;
-  try{previousState=JSON.parse(await fs.readFile(path.join(dataDir,'calendar-state.json'),'utf8'));}catch(err){if(err.code!=='ENOENT')throw err;}
-  const {state}=await generateCalendars(fac,tran,siteDir,fetchedAt,previousState);
   if(!skipGameLocations)await generateGameLocations(siteDir);
   await fs.writeFile(path.join(dataDir,'calendar-state.json'),JSON.stringify(state,null,2));
 

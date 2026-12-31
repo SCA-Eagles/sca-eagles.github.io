@@ -23,6 +23,9 @@ export function publishedFreshnessErrors(status, now = Date.now(), deadline = FR
   if (!Array.isArray(status?.schedules) || status.schedules.length !== 2 || status.schedules.some(s => !s.ok)) {
     errors.push('Published sources did not both report success');
   }
+  if (Array.isArray(status?.unresolvedTeams) && status.unresolvedTeams.length > 0) {
+    errors.push('Published schedule has unresolved athletic teams: ' + status.unresolvedTeams.join(', '));
+  }
   return errors;
 }
 

@@ -241,7 +241,7 @@ export function processSchedules(facilities,transportation,monday){
           const ranges=parseRanges(detail);
           const timeOnly=/^\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)\s*$/i.test(detail);
           const type=isGame(detail)?'game':ranges.length||timeOnly?'practice':'event';
-          const ev={date,team,detail,type,location:location==='gym'?'Gym':'Field',source:'facilities',group:groupOf(team),start:ranges[0]?.start??parseTime(detail),ranges};
+          const ev={date,team,detail,type,location:location==='gym'?'Gym':'Field',source:'facilities',sheet:sheet.name,group:groupOf(team),start:ranges[0]?.start??parseTime(detail),ranges};
           if(location==='field')ev.fieldArea=cfg.baseball.has(c)?'baseball':'main';
           events.push(ev);
         }
