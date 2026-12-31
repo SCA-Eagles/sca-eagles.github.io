@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Compare staged data/ files against HEAD, ignoring freshness timestamps in JSON.
 // Exit 0: real content changed, a file is new/deleted, or JSON is unparseable.
-// Exit 1: staged data/ is unchanged, or differs only in fetchedAt/lastCheckedAt timestamps.
+// Exit 1: staged data/ is unchanged, or differs only in fetchedAt/lastCheckedAt/lastAttemptAt timestamps.
 // Exit 2: unexpected error.
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
-const TIMESTAMP_KEYS = new Set(['fetchedAt', 'lastCheckedAt']);
+const TIMESTAMP_KEYS = new Set(['fetchedAt', 'lastCheckedAt', 'lastAttemptAt']);
 
 function git(args, encoding = 'utf8') {
   return execFileSync('git', args, {encoding, stdio: ['ignore', 'pipe', 'pipe']});

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { collectEvents } from '../scripts/calendars.mjs';
 import { runRefresh } from '../scripts/refresh.mjs';
 import { publishedFreshnessErrors } from '../scripts/check-health.mjs';
+import { stripFreshnessTimestamps } from '../scripts/data-changed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
@@ -125,7 +126,7 @@ function findUndeclaredAssignments(src) {
 
   // Find bare statement-level assignments: start of line or after ; or { or }
   const undeclared = [];
-  for (const m of cleaned.matchAll(/(?:^|[;{}])\s*([A-Za-z_$][\w$]*)\s*(?:[+\-*/%]?=)(?!=)/gm)) {
+  for (const m of cleaned.matchAll(/(?:^|[;{})])\s*([A-Za-z_$][\w$]*)\s*(?:[+\-*/%]?=)(?![=>])/gm)) {
     const name = m[1];
     if (['return', 'case', 'throw', 'await', 'export', 'default', 'else', 'yield'].includes(name)) continue;
     if (!declared.has(name)) undeclared.push(name);
@@ -292,4 +293,76 @@ test('D-N10: staleNotice formats last-good timestamp in America/Phoenix (not raw
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });
   }
+});
+
+test('G12 / D-R3-2 / D-P1: stripFreshnessTimestamps ignores lastAttemptAt on repeated stale status.json snapshots', () => {
+  const snapA = {
+    fetchedAt: '2026-12-31T08:01:13.543Z',
+    lastCheckedAt: '2026-12-31T13:01:00.000Z',
+    lastAttemptAt: '2026-12-31T13:01:00.000Z',
+    stale: true,
+    staleNotice: 'Showing last good schedule from 1:01 AM AZ',
+    events: 862,
+    unresolvedTeams: [],
+  };
+  const snapB = {
+    ...snapA,
+    lastCheckedAt: '2026-12-31T14:01:00.000Z',
+    lastAttemptAt: '2026-12-31T14:01:00.000Z',
+  };
+  assert.equal(
+    JSON.stringify(stripFreshnessTimestamps(snapA)),
+    JSON.stringify(stripFreshnessTimestamps(snapB)),
+    'Identical stale status snapshots differing only in lastAttemptAt must compare equal'
+  );
+  assert.equal('lastAttemptAt' in stripFreshnessTimestamps(snapA), false, 'lastAttemptAt must be stripped');
+
+  const realChange = { ...snapB, events: 863 };
+  assert.notEqual(
+    JSON.stringify(stripFreshnessTimestamps(snapA)),
+    JSON.stringify(stripFreshnessTimestamps(realChange)),
+    'Real content changes must still be detected'
+  );
+});
+
+test('G12 / D-R3-3 / D-P2: dashboard/sw.js precaches every shipped JS/CSS asset and refreshes cache on network success', async () => {
+  const swSrc = await fs.readFile(path.join(ROOT, 'dashboard', 'sw.js'), 'utf8');
+  const assetsMatch = swSrc.match(/const\s+assets\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(assetsMatch, 'dashboard/sw.js must define const assets = [...]');
+  const listed = new Set([...assetsMatch[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
+
+  const dashEntries = await fs.readdir(path.join(ROOT, 'dashboard'));
+  const shipped = dashEntries.filter(f => (f.endsWith('.js') || f.endsWith('.css')) && f !== 'sw.js').sort();
+  assert.ok(shipped.length >= 15, `Expected >=15 JS/CSS files in dashboard/, got ${shipped.length}`);
+  for (const file of shipped) {
+    assert.ok(listed.has(`./${file}`), `dashboard/sw.js assets is missing shipped file ./${file}`);
+  }
+
+  // Must refresh cache on successful network fetch and bump CACHE past the old -v2i shell
+  assert.match(swSrc, /c\.put\(\s*req\s*,\s*res\.clone\(\)\s*\)/, 'dashboard/sw.js must refresh cache with c.put(req, res.clone()) on network success');
+  const cacheMatch = swSrc.match(/const\s+CACHE\s*=\s*'([^']+)'/);
+  assert.ok(cacheMatch, 'dashboard/sw.js must define const CACHE');
+  assert.ok(!cacheMatch[1].endsWith('-v2i'), 'dashboard/sw.js CACHE version must be bumped past the old -v2i shell');
+});
+
+test('G12 / D-P3: scripts/game-locations.mjs and scripts/check-health.mjs pass AbortSignal.timeout on every fetch()', async () => {
+  for (const rel of ['scripts/game-locations.mjs', 'scripts/check-health.mjs']) {
+    const src = await fs.readFile(path.join(ROOT, rel), 'utf8');
+    const calls = [...src.matchAll(/\bfetch\(([^\n]+)/g)];
+    assert.ok(calls.length >= 1, `Expected at least 1 fetch() call in ${rel}`);
+    for (const [idx, m] of calls.entries()) {
+      assert.match(
+        m[1],
+        /AbortSignal\.timeout\(/,
+        `fetch() call #${idx + 1} in ${rel} must pass signal: AbortSignal.timeout(...)`
+      );
+    }
+  }
+});
+
+test('G12 / D-P4: findUndeclaredAssignments catches braceless if(cond)leak=true; assignments', async () => {
+  const src = await fs.readFile(path.join(ROOT, 'dashboard', 'app.js'), 'utf8');
+  const mutated = src + '\nif(loading)undeclaredLeak=true;\n';
+  const caught = findUndeclaredAssignments(mutated);
+  assert.ok(caught.includes('undeclaredLeak'), 'Linter must catch braceless if(loading)undeclaredLeak=true;');
 });
