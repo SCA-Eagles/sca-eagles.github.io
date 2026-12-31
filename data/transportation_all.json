@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation_all",
   "label": "Transportation Schedule (All Rows)",
-  "fetchedAt": "2026-12-31T01:31:11.073Z",
+  "fetchedAt": "2026-12-31T02:01:11.112Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -19,16 +19,6 @@
           "H/A",
           "Venue",
           "Transportation"
-        ],
-        [
-          "Tuesday, January 13, 2026",
-          "Garcia",
-          "",
-          "",
-          "",
-          "",
-          "Phoenix Art Musuem",
-          "Van K, Van D"
         ],
         [
           "Wednesday, June 24, 2026",
@@ -2759,6 +2749,16 @@
           "A",
           "Gilbert Christian Greenfield",
           ""
+        ],
+        [
+          "Wednesday, January 13, 2027",
+          "Garcia",
+          "",
+          "",
+          "",
+          "",
+          "Phoenix Art Musuem",
+          "Van K, Van D"
         ],
         [
           "Wednesday, January 13, 2027",
