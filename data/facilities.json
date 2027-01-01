@@ -2,7 +2,7 @@
   "ok": true,
   "source": "facilities",
   "label": "Field & Gym Schedule",
-  "fetchedAt": "2027-01-01T19:31:12.462Z",
+  "fetchedAt": "2027-01-01T21:31:17.855Z",
   "sheetNames": [
     "Winter",
     "Spring",
@@ -1108,7 +1108,7 @@
         [
           "Monday, January 04, 2027",
           "6:00pm-7:30pm",
-          "",
+          "3:15PM-5:00PM",
           "",
           "3:00PM-4:30PM",
           "",
@@ -1129,7 +1129,7 @@
         [
           "Tuesday, January 05, 2027",
           "vs. Scottsdale Prep\r\n6pm",
-          "",
+          "3:15PM-5:00PM",
           "x",
           "3:00PM-4:30PM",
           "",
@@ -1150,7 +1150,7 @@
         [
           "Wednesday, January 06, 2027",
           "6:00pm-7:30pm",
-          "3:00PM-4:30PM",
+          "3:15PM-5:00PM",
           "at PVCP\r\n4pm",
           "",
           "",
