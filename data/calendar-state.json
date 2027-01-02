@@ -9913,6 +9913,20 @@
       "sequence": 0,
       "modified": "2026-12-02T22:31:13.434Z"
     },
+    "1f83d3509582@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-04",
+        "start": 900,
+        "end": 975,
+        "title": "MS Softball — Practice (Cages)",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:15PM (Cages)",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2027-01-02T01:31:10.849Z"
+    },
     "f7236f647746@sca-eagles.github.io": {
       "active": true,
       "value": {
@@ -10010,6 +10024,20 @@
       },
       "sequence": 0,
       "modified": "2027-01-01T19:31:12.462Z"
+    },
+    "11edd1de919e@sca-eagles.github.io": {
+      "active": true,
+      "value": {
+        "date": "2027-01-05",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00pm-4:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      },
+      "sequence": 0,
+      "modified": "2027-01-02T01:31:10.849Z"
     },
     "c9c41777ac60@sca-eagles.github.io": {
       "active": true,
@@ -10130,12 +10158,12 @@
         "start": 960,
         "end": null,
         "title": "MS Softball @ Paradise Valley Christian Prep",
-        "description": "MS Softball game\nAway game\nOpponent: Paradise Valley Christian Prep\nDismissal: 2:30PM\nTransportation: Bus 5\nGame time: 4:00PM\nMaster schedule: at PVCP 4pm",
+        "description": "MS Softball game\nAway game\nOpponent: Paradise Valley Christian Prep\nDismissal: 2:20PM\nTransportation: Bus 5\nGame time: 4:00PM\nMaster schedule: at PVCP 4pm",
         "location": "Paradise Valley Christian Prep",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 1,
-      "modified": "2026-12-22T22:31:20.450Z"
+      "sequence": 2,
+      "modified": "2027-01-02T01:31:10.849Z"
     },
     "ab2c3b411a54@sca-eagles.github.io": {
       "active": true,
@@ -10242,12 +10270,12 @@
         "start": 930,
         "end": null,
         "title": "MS Softball vs Christ Greenfield",
-        "description": "MS Softball game\nHome game\nOpponent: Christ Greenfield\nDismissal: 2:20PM\nGame time: 3:30PM\nMaster schedule: vs. Christ Greenfield 3:30pm",
+        "description": "MS Softball game\nHome game\nOpponent: Christ Greenfield\nDismissal: 2:15PM\nGame time: 3:30PM\nMaster schedule: vs. Christ Greenfield 3:30pm",
         "location": "SCA",
         "teamKey": "MS|softball|-|-|-"
       },
-      "sequence": 0,
-      "modified": "2026-12-02T00:39:58.229Z"
+      "sequence": 1,
+      "modified": "2027-01-02T01:31:10.849Z"
     },
     "afb4a2569e6b@sca-eagles.github.io": {
       "active": true,
@@ -12398,6 +12426,36 @@
     }
   },
   "entries": [
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2027-01-02T01:31:10.849Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-04",
+        "start": 900,
+        "end": 975,
+        "title": "MS Softball — Practice (Cages)",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00PM-4:15PM (Cages)",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
+    {
+      "kind": "added",
+      "teamKey": "MS|softball|-|-|-",
+      "detectedAt": "2027-01-02T01:31:10.849Z",
+      "before": null,
+      "after": {
+        "date": "2027-01-05",
+        "start": 900,
+        "end": 990,
+        "title": "MS Softball — Practice",
+        "description": "MS Softball practice\nMaster Schedule entry: 3:00pm-4:30pm",
+        "location": "Field",
+        "teamKey": "MS|softball|-|-|-"
+      }
+    },
     {
       "kind": "added",
       "teamKey": "HS|soccer|-|G|-",

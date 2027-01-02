@@ -2,7 +2,7 @@
   "ok": true,
   "source": "transportation_all",
   "label": "Transportation Schedule (All Rows)",
-  "fetchedAt": "2027-01-01T21:31:17.855Z",
+  "fetchedAt": "2027-01-02T01:31:10.849Z",
   "sheetNames": [
     "2026-2027 Transportation"
   ],
@@ -2543,7 +2543,7 @@
         [
           "Wednesday, January 06, 2027",
           "MS Softball",
-          "2:30PM",
+          "2:20PM",
           "4:00PM",
           "Paradise Valley Christian Prep",
           "A",
@@ -2553,7 +2553,7 @@
         [
           "Thursday, January 07, 2027",
           "MS Softball",
-          "2:20PM",
+          "2:15PM",
           "3:30PM",
           "Christ Greenfield",
           "H",
